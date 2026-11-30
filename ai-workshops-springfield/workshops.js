@@ -18,8 +18,13 @@
    is publicly reachable at its own URL whatever its status says.
 
    Container contract, on the grid:
-     data-workshop-grid="active"   This month + Upcoming (+ a link to the archive)
+     data-workshop-grid="active"   This month + Upcoming + Past (series history)
      data-workshop-grid="past"     Past only (the archive page)
+
+   The link to the archive is static markup in the listing page, a sibling of
+   the grid, not built here: grid.replaceWith() below would discard anything
+   inside the grid, and the archive must stay reachable with JavaScript off
+   and while the archive is still empty.
 */
 (() => {
   'use strict';
