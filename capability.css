@@ -1,0 +1,38 @@
+/* Capability pages: the six destinations of the How We Help tiles.
+
+   New file, linked only by those six pages, so no existing stylesheet changes
+   and no cache marker moves. Everything is namespaced .cap- and applies only
+   where the markup opts in.
+
+   These pages were 166-207 words each with no card, image or icon between
+   them. They are not text-heavy; they were visually undifferentiated. The
+   treatment is a brand glyph and a numbered identity in the hero, and the
+   bullet list rendered as marked rows - no photography, because none relevant
+   exists and inventing it is not an option. */
+
+.cap-hero-row{display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.cap-hero-copy{flex:1 1 420px;min-width:0}
+.cap-glyph{flex:0 0 auto;width:128px;height:128px;display:block;
+  background:var(--gold-glow,rgba(184,148,95,.07));border:1px solid var(--border,rgba(184,148,95,.16));
+  border-radius:16px;padding:14px}
+.cap-no{display:inline-block;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.18em;
+  color:var(--gold);border:1px solid var(--border);border-radius:999px;padding:.3rem .8rem;margin-bottom:.9rem}
+
+/* The bullets become marked rows: easier to scan, and each one reads as a
+   distinct thing the work covers rather than a run of text. */
+.content-list.cap-list{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:.85rem}
+.content-list.cap-list>li{position:relative;padding:1rem 1.15rem 1rem 3rem;margin:0;
+  background:var(--bg-card,#1c2945);border:1px solid var(--border,rgba(184,148,95,.16));
+  border-radius:10px;line-height:1.6}
+.content-list.cap-list>li::before{content:"";position:absolute;left:1.15rem;top:1.45rem;
+  width:9px;height:9px;border-radius:50%;background:var(--gold);opacity:.9}
+
+@media(max-width:820px){
+  .cap-hero-row{gap:1.4rem}
+  .cap-glyph{width:96px;height:96px;padding:11px;border-radius:13px}
+}
+@media(max-width:520px){
+  .cap-glyph{width:76px;height:76px;padding:9px}
+  .content-list.cap-list>li{padding:.9rem 1rem .9rem 2.6rem}
+  .content-list.cap-list>li::before{left:1rem;top:1.3rem}
+}
