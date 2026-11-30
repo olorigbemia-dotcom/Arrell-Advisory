@@ -1,0 +1,38 @@
+/* Contents and reading progress for the two long-form reports.
+   New file, so no existing stylesheet changes and no cache marker moves.
+   Everything is namespaced .rnav- and inert until report-nav.js adds the
+   markup, so a page that merely links this file looks no different. */
+
+/* Reading progress: a hairline across the very top. */
+.rnav-progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;background:transparent;pointer-events:none}
+.rnav-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold,#BAA378),var(--gold-bright,#D4C098));transition:width .12s linear}
+
+/* Desktop: a fixed contents column beside the text, only where there is room. */
+.rnav{display:none}
+@media(min-width:1280px){
+  .rnav{display:block;position:fixed;top:50%;transform:translateY(-50%);left:24px;width:210px;z-index:40;
+    max-height:78vh;overflow-y:auto;padding-right:6px}
+  .rnav-title{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+    color:var(--gold,#BAA378);margin:0 0 .7rem}
+  .rnav ol{list-style:none;margin:0;padding:0;counter-reset:rnav}
+  .rnav li{counter-increment:rnav;margin:0 0 .45rem}
+  .rnav a{display:block;font-size:.76rem;line-height:1.35;text-decoration:none;
+    color:var(--text-muted,#778498);border-left:2px solid transparent;padding:.18rem 0 .18rem .6rem;
+    transition:color .2s,border-color .2s}
+  .rnav a:hover{color:var(--text-primary,#E8E4DD)}
+  .rnav a[aria-current="true"]{color:var(--gold-bright,#D4C098);border-left-color:var(--gold-bright,#D4C098)}
+}
+
+/* Narrow screens: a collapsed contents list at the top of the report. */
+.rnav-compact{display:block;margin:0 0 2rem;border:1px solid var(--border-subtle,rgba(186,163,120,.12));
+  border-radius:10px;background:var(--bg-card,#111B2E)}
+@media(min-width:1280px){.rnav-compact{display:none}}
+.rnav-compact>summary{cursor:pointer;padding:.85rem 1.1rem;font-size:.8rem;letter-spacing:.1em;
+  text-transform:uppercase;font-weight:700;color:var(--gold,#BAA378)}
+.rnav-compact ol{list-style:none;margin:0;padding:0 1.1rem 1rem}
+.rnav-compact li{margin:0 0 .55rem}
+.rnav-compact a{font-size:.9rem;line-height:1.45;text-decoration:none;color:var(--text-secondary,#9BA3B2)}
+.rnav-compact a:hover{color:var(--text-primary,#E8E4DD)}
+
+@media(prefers-reduced-motion:reduce){.rnav-progress>span{transition:none}}
+@media print{.rnav,.rnav-compact,.rnav-progress{display:none!important}}
