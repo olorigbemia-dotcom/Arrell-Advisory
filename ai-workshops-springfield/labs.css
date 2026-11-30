@@ -72,3 +72,15 @@
   .labfacil{grid-template-columns:1fr;gap:22px}
   .labfacil-photo{max-width:168px}
 }
+
+/* --- Monthly grouping ----------------------------------------------------
+   Headings inserted by workshops.js when it groups the cards. A past workshop
+   is dimmed but stays fully clickable: its page must remain reachable, and
+   registration.js already disables its form. */
+.labgroup-heading{font-family:var(--serif);font-weight:600;font-size:1.6rem;color:var(--lab-gold);margin:44px 0 18px}
+.labgroup-heading:first-child{margin-top:0}
+.labcard.is-past{opacity:.74}
+.labcard.is-past:hover{opacity:1}
+.labempty{color:var(--lab-muted)}
+.labarchive-link{display:inline-block;margin-top:28px}
+@media(max-width:800px){.labgroup-heading{font-size:1.35rem;margin:32px 0 14px}}
