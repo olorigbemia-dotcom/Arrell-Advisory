@@ -62,3 +62,13 @@
   .labhero-photo{object-position:70% 26%}
   .labcard.is-visual{min-height:460px}
 }
+
+/* --- Facilitator ---------------------------------------------------------
+   New class names used only by this page's facilitator section, so the other
+   24 pages sharing labs.css are unaffected. */
+.labfacil{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:center}
+.labfacil-photo{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid #ffffff26}
+@media(max-width:800px){
+  .labfacil{grid-template-columns:1fr;gap:22px}
+  .labfacil-photo{max-width:168px}
+}
