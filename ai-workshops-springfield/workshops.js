@@ -18,7 +18,7 @@
    is publicly reachable at its own URL whatever its status says.
 
    Container contract, on the grid:
-     data-workshop-grid="active"   This month + Upcoming + Past (series history)
+     data-workshop-grid="active"   This month + Upcoming only
      data-workshop-grid="past"     Past only (the archive page)
 
    The link to the archive is static markup in the listing page, a sibling of
@@ -61,7 +61,9 @@
   }
 
   const LABELS = { current: 'This month', upcoming: 'Upcoming workshops', past: 'Past workshops' };
-  const order = mode === 'past' ? ['past'] : ['current', 'upcoming', 'past'];
+  // The listing carries only what a visitor can still register for; concluded
+  // workshops belong to the archive, which keeps its own copy of each card.
+  const order = mode === 'past' ? ['past'] : ['current', 'upcoming'];
 
   const out = document.createDocumentFragment();
   let shown = 0;
