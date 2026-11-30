@@ -1,5 +1,5 @@
 /* Outcome-first brand system; preserves the established navy, gold and typefaces. */
-:root{--text-2:#b9bcc3;--text-3:#a0a6b0;--border:rgba(255,255,255,.15)}
+:root{--text-2:#b9bcc3;--text-3:#a0a6b0;--border:rgba(184,148,95,.16)}
 .skip-link{position:fixed;top:-100px;left:20px;z-index:1000;background:var(--gold);color:var(--bg);padding:12px}.skip-link:focus{top:12px}
 :focus-visible{outline:3px solid #e6bf83;outline-offset:5px}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 .adoption-site{font-weight:400}.adoption-site nav{padding:1.15rem 3vw}.nav-brand{flex-direction:column;align-items:flex-start}.nav-brand-type{margin:0;font-size:.57rem;color:var(--text-2)}.nav-links{gap:1.25rem}.nav-links a{font-size:.68rem;letter-spacing:.035em}

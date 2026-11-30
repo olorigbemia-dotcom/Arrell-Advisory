@@ -16,11 +16,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=1">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="/adoption.css?v=5"></head>
+<link rel="stylesheet" href="/adoption.css?v=6"></head>
 <body>
 
 <!-- NAV -->
@@ -48,16 +48,16 @@
     <div class="sc">
       <form class="contact-form book-form" id="bookForm" novalidate>
 
-        <label for="bk-name">Full Name <span style="color:#c75050">*</span></label>
+        <label for="bk-name">Full Name <span style="color:#d55656">*</span></label>
         <input type="text" id="bk-name" name="full_name" autocomplete="name" required>
 
-        <label for="bk-title">Title / Role <span style="color:#c75050">*</span></label>
+        <label for="bk-title">Title / Role <span style="color:#d55656">*</span></label>
         <input type="text" id="bk-title" name="title_role" autocomplete="organization-title" required>
 
-        <label for="bk-org">Organization <span style="color:#c75050">*</span></label>
+        <label for="bk-org">Organization <span style="color:#d55656">*</span></label>
         <input type="text" id="bk-org" name="organization" autocomplete="organization" required>
 
-        <label for="bk-email">Email Address <span style="color:#c75050">*</span></label>
+        <label for="bk-email">Email Address <span style="color:#d55656">*</span></label>
         <input type="email" id="bk-email" name="email" autocomplete="email" required>
 
         <label>Type of Engagement <span style="font-weight:300;text-transform:none;letter-spacing:0;color:var(--text-3)">(select all that apply)</span></label>
@@ -146,7 +146,7 @@
 
         <div style="display:flex;align-items:flex-start;gap:0.65rem;margin:0.25rem 0 1.5rem">
           <input type="checkbox" id="bk-consent" style="margin-top:3px;flex-shrink:0;accent-color:var(--gold);width:16px;height:16px;cursor:pointer">
-          <label for="bk-consent" style="font-size:0.82rem;color:var(--text-3);line-height:1.6;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:300">I consent to Arrell Advisory processing this information to respond to my inquiry. Data is handled in accordance with the <a href="/privacy" style="color:var(--text-2);border-bottom:1px solid var(--border)">Privacy Policy</a>. <span style="color:#c75050">*</span></label>
+          <label for="bk-consent" style="font-size:0.82rem;color:var(--text-3);line-height:1.6;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:300">I consent to Arrell Advisory processing this information to respond to my inquiry. Data is handled in accordance with the <a href="/privacy" style="color:var(--text-2);border-bottom:1px solid var(--border)">Privacy Policy</a>. <span style="color:#d55656">*</span></label>
         </div>
 
         <button type="submit" class="btn-primary" id="bk-submit" style="cursor:pointer;width:100%;justify-content:center">Submit Inquiry <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></button>

@@ -1,8 +1,10 @@
 :root {
-  --bg: #080c14; --bg2: #0e1420; --bg-card: #0d1219; --bg-card-h: #111820;
-  --text: #e8e4de; --text-2: #8a8b8e; --text-3: #5c5e63;
+  --bg: #080c14; --bg2: #172239; --bg-card: #1c2945; --bg-card-h: #202f4f;
+  --text: #e8e4de; --text-2: #b9bcc3; --text-3: #a0a6b0;
   --gold: #b8945f; --gold-s: rgba(184,148,95,0.12); --gold-h: #d4aa6a;
-  --gold-b: rgba(184,148,95,0.2); --border: rgba(255,255,255,0.06);
+  --gold-b: rgba(184,148,95,0.2); --border: rgba(184,148,95,0.16);
+  --gold-line: rgba(184,148,95,0.30);
+  --gold-glow: rgba(184,148,95,0.07);
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Outfit', system-ui, sans-serif;
 }
@@ -522,3 +524,16 @@ footer{padding:2.5rem 3rem;border-top:1px solid var(--border);display:flex;justi
   .priority-card-art{width:calc(100% + 3rem);margin:-2rem -1.5rem 1.5rem}
   .btn-outline{padding:0.9rem 1.75rem}
 }
+
+/* ============================================================
+   SECTION DIFFERENTIATION AND WARMTH
+   The four surfaces used to sit within 1.10:1 of each other, which is below
+   the point at which a boundary can be seen, so the page read as one
+   continuous dark field. The ladder in :root fixes the lightness part; these
+   rules give the eye an edge to find and put warmth into the alternation so it
+   does not read as merely "lighter grey". Colours are the existing gold only.
+============================================================ */
+section + section{border-top:1px solid rgba(184,148,95,0.09)}
+.bg-alt{background:
+  radial-gradient(ellipse 130% 85% at 50% 0%,var(--gold-glow),transparent 72%),
+  var(--bg2)}

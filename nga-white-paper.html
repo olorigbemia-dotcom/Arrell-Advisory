@@ -15,22 +15,22 @@
     --border-active: rgba(186, 163, 120, 0.35);
     --gold: #BAA378;
     --gold-bright: #D4C098;
-    --gold-dim: #8A7A5A;
+    --gold-dim: #92815F;
     --text-primary: #E8E4DD;
     --text-secondary: #9BA3B2;
-    --text-muted: #5E6878;
+    --text-muted: #778498;
     --accent-teal: #4A90A4;
     --accent-green: #6A8F6E;
     --accent-purple: #9B7DB8;
     --accent-amber: #C49A5C;
-    --accent-warn: #C45C4A;
+    --accent-warn: #DA6652;
     --phase-1: #4A90A4;
     --phase-2: #6A8F6E;
     --phase-3: #9B7DB8;
     --phase-4: #C49A5C;
     --tier-1: #4A90A4;
     --tier-2: #C49A5C;
-    --tier-3: #C45C4A;
+    --tier-3: #DA6652;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1440,6 +1440,12 @@
     .section { page-break-inside: avoid; }
     .visual-block { page-break-inside: avoid; }
   }
+
+/* Unclassed content links were falling back to the browser default blue,
+   which measures 2:1 on this background. */
+a:not([class]){color:var(--gold-bright);text-decoration:none;border-bottom:1px solid var(--border-active);padding-bottom:1px;transition:color .25s,border-color .25s}
+a:not([class]):hover{color:#fff;border-color:var(--gold-bright)}
+/* report-content-link */
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
