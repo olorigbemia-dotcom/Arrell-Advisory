@@ -92,7 +92,7 @@ var AA_ML_FORM_ID = '189648362613507643'; // string, not a number: exceeds Numbe
       var response = await fetch(endpoint() +
         '?fields[email]=' + encodeURIComponent(email) +
         '&ml-submit=1' +
-        '&anticsrf=true', { signal: controller.signal });
+        '&anticsrf=true', { signal: controller.signal, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' });
 
       if (!response.ok) throw new Error('Request failed: ' + response.status);
       return await response.json();
