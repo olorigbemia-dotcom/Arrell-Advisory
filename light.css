@@ -226,3 +226,56 @@ body.theme-light{
     linear-gradient(90deg,rgba(245,240,230,.97) 0%,rgba(245,240,230,.92) 26%,
                     rgba(245,240,230,.62) 40%,rgba(245,240,230,.12) 62%,rgba(245,240,230,0) 78%)}
 }
+
+/* ---- A. typography hierarchy -------------------------------------------
+   Cormorant Garamond is loaded at 400/500/600/700, so the weight comes from
+   the real cut rather than synthetic bolding, keeping the editorial
+   character while giving the hierarchy actual weight. */
+.theme-light .hero-bleed h1{font-weight:700;letter-spacing:-.02em;line-height:1.06}
+.theme-light .hero-bleed h1 em{font-weight:700;font-style:normal;color:var(--gold-ink)}
+.theme-light .band-blue h1 em{color:var(--gold)}
+.theme-light .sh{font-weight:600;letter-spacing:-.015em}
+
+/* B. supporting statements: a sensible measure, and no forced stacking.
+   The earlier 22ch cap was what broke the small-team line across three
+   rows; headings now get a measure that holds them on one line at desktop
+   and wrap naturally below that. */
+.theme-light main > section > .sc > .sh,
+.theme-light main > section > div > .sh{max-width:30ch;text-wrap:balance}
+.theme-light .sh-oneline{max-width:none;white-space:nowrap}
+@media(max-width:1050px){
+  .theme-light .sh-oneline{white-space:normal;max-width:24ch}
+}
+.theme-light .hero-bleed .lead{max-width:34rem}
+.theme-light main > section > .sc > .sh + .lead,
+.theme-light main > section > div > .sh + .lead{max-width:58ch}
+
+/* The centred-measure rule above is more specific than .sh-oneline, so the
+   one-line heading needs to match it to win. */
+.theme-light main > section > .sc > .sh.sh-oneline,
+.theme-light main > section > div > .sh.sh-oneline{
+  max-width:none;white-space:nowrap}
+@media(max-width:1050px){
+  .theme-light main > section > .sc > .sh.sh-oneline,
+  .theme-light main > section > div > .sh.sh-oneline{
+    white-space:normal;max-width:24ch}
+}
+
+/* The readiness dimensions were styled for a light surface and now sit in a
+   blue band, where they measured 1.37:1. */
+.theme-light .band-blue .dimension-map li{border-color:rgba(184,148,95,.34)}
+.theme-light .band-blue .dim-name{color:#FFFFFF}
+.theme-light .band-blue .dim-n{color:var(--gold)}
+.theme-light .band-blue .quote-plain p,
+.theme-light .band-blue blockquote{color:#E6E9EE}
+.theme-light .band-blue figcaption strong{color:#FFFFFF}
+.theme-light .band-blue figcaption span{color:#C8CED8}
+.theme-light .band-blue .offer-name{color:#FFFFFF}
+.theme-light .band-blue .offer-note{color:#C8CED8}
+.theme-light .band-blue .offer{border-bottom-color:rgba(245,240,230,.18)}
+.theme-light .band-blue .offer-list{border-top-color:rgba(245,240,230,.18)}
+.theme-light .band-blue .offer:hover,.theme-light .band-blue .offer:focus-visible{background:rgba(184,148,95,.18)}
+.theme-light .band-blue .offer-go{color:var(--gold)}
+.theme-light .band-blue .ed-date,.theme-light .band-blue .dim-name{color:#E6E9EE}
+.theme-light .band-blue .disclose summary{color:#FFFFFF;border-color:rgba(245,240,230,.4)}
+.theme-light .band-blue .disclose summary:hover{background:rgba(184,148,95,.2);border-color:var(--gold)}
