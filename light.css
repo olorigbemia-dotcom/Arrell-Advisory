@@ -1,0 +1,281 @@
+/* ============================================================
+   Arrell Advisory — light theme, corrected direction.
+
+   Scoped to <body class="theme-light">. Custom properties set on body
+   cascade to everything inside it, so the 279 var() uses in styles.css and
+   the 157 in adoption.css follow these values with no edit to either file,
+   and the other 63 pages are untouched.
+
+   Palette (as specified):
+     ivory      #F5F0E6   dominant background
+     blue       #172239   contrast sections, brand elements   (already --bg2)
+     gold       #B8945F   accents                             (already --gold)
+     near-black #0A0F19   deepest surface                     (already --bg)
+     body text  #303A43
+     white      #FFFFFF   selected content surfaces
+
+   Gold and contrast, measured:
+     gold on ivory 2.49:1 and on white 2.82:1 -> fails every threshold, so
+     gold never carries text on light surfaces here.
+     gold on blue 5.62:1 and on near-black 6.79:1 -> passes, so on the blue
+     sections the true brand gold is used for text as-is.
+     --gold-ink #785D35 is the same hue (35.7deg) and saturation darkened to
+     5.41:1 on ivory, used only where gold text must sit on a light surface.
+   ============================================================ */
+
+body.theme-light{
+  --bg:#F5F0E6; --bg2:#F5F0E6; --bg-card:#FFFFFF; --bg-card-h:#FBF8F2;
+  --blue:#172239; --near-black:#0A0F19;
+  --text:#303A43; --text-2:#4A5663; --text-3:#5C6874;
+  --gold:#B8945F; --gold-ink:#785D35; --gold-h:#785D35;
+  --gold-s:rgba(184,148,95,0.12); --gold-b:rgba(23,34,57,0.22);
+  --border:rgba(23,34,57,0.14); --gold-line:rgba(184,148,95,0.5);
+  --gold-glow:rgba(184,148,95,0.08);
+  background:var(--bg); color:var(--text);
+}
+
+/* Separation is whitespace and a deliberate light/blue rhythm, not rules
+   under every section. */
+.theme-light section + section{border-top:none}
+.theme-light section{padding:clamp(4.5rem,9vw,7.5rem) 6vw}
+.theme-light .bg-alt{background:var(--bg)}
+
+/* ---- the blue sections: used sparingly, for rhythm ---- */
+.theme-light .band-blue{background:var(--blue);color:#F0EDE6}
+.theme-light .band-blue h2,.theme-light .band-blue h3{color:#FFFFFF}
+.theme-light .band-blue .lead,.theme-light .band-blue p{color:#D5D9E0}
+.theme-light .band-blue .sl,.theme-light .band-blue .eyebrow{color:var(--gold)}
+.theme-light .band-blue .text-link{color:#FFFFFF}
+.theme-light .band-blue .btn-primary{background:var(--gold);color:var(--near-black);border-color:var(--gold)}
+.theme-light .band-blue .btn-primary:hover{background:#c9a673;border-color:#c9a673}
+
+/* ---- navigation ---- */
+.theme-light #nav,.theme-light nav#nav{background:rgba(245,240,230,.93);
+  border-bottom:1px solid rgba(23,34,57,.10);backdrop-filter:saturate(1.1) blur(10px)}
+.theme-light .nav-brand-name{color:var(--blue)}
+.theme-light .nav-brand-type,.theme-light .nav-links a{color:var(--text-2)}
+.theme-light .nav-links a:hover,.theme-light .nav-links a[aria-current]{color:var(--blue)}
+.theme-light .nav-cta{background:var(--blue);color:#fff;border:1px solid var(--blue)}
+.theme-light .nav-cta:hover{background:#0f1829;border-color:#0f1829}
+
+/* ---- one primary action, stated once per section ---- */
+.theme-light .btn-primary{background:var(--blue);color:#fff;border:1px solid var(--blue)}
+.theme-light .btn-primary:hover{background:#0f1829;border-color:#0f1829}
+.theme-light .btn-secondary{border:1px solid rgba(23,34,57,.3);color:var(--blue);background:transparent}
+.theme-light .btn-secondary:hover{border-color:var(--blue);background:rgba(23,34,57,.05)}
+.theme-light h1 em,.theme-light .sh em{color:var(--gold-ink);font-style:normal}
+.theme-light .sl,.theme-light .eyebrow{color:var(--gold-ink)}
+.theme-light .text-link,.theme-light .inline-link{color:var(--blue)}
+.theme-light .text-link:hover,.theme-light .inline-link:hover{color:var(--gold-ink)}
+
+/* focus ring: the inherited light gold measures 1.5:1 on ivory, under the
+   3:1 a focus indicator needs; blue reaches 13.96:1 */
+.theme-light :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.theme-light .band-blue :focus-visible{outline-color:var(--gold)}
+
+.theme-light footer{background:var(--near-black);color:#D7DAE0}
+.theme-light footer a{color:#D7DAE0}
+
+/* ---- editorial: Recent training & speaking ---- */
+.ed-lead{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2.4rem;
+  align-items:center;margin:1.6rem 0 2.4rem}
+.ed-figure{margin:0;overflow:hidden}
+.ed-figure img{display:block;width:100%;height:auto}
+.ed-lead-copy h3,.ed-list h3{font-family:var(--serif);font-weight:500;color:var(--blue);
+  margin:.4rem 0 .5rem;line-height:1.25}
+.ed-lead-copy h3{font-size:1.7rem}
+.ed-list h3{font-size:1.18rem}
+.ed-lead-copy p,.ed-list p{color:var(--text-2);line-height:1.7;margin:0}
+.ed-date{margin:.55rem 0 0;font-size:.88rem;color:var(--text-3)}
+.proof-kind{display:block;font-family:var(--sans);font-size:.68rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink)}
+.ed-list{list-style:none;margin:0 0 1.6rem;padding:1.8rem 0 0;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;border-top:1px solid rgba(23,34,57,.12)}
+
+/* ---- cohorts ---- */
+.cohort-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:3rem;align-items:center}
+.cohort-figure{margin:0;overflow:hidden}
+.cohort-figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 42%}
+
+/* ---- Beyond Training: a list, not cards ---- */
+.beyond-sub{margin-bottom:.4rem}
+.offer-list{list-style:none;margin:2rem 0 1.6rem;padding:0;border-top:1px solid rgba(23,34,57,.14)}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;
+  gap:.5rem 1.5rem;padding:1.15rem .3rem;text-decoration:none;
+  border-bottom:1px solid rgba(23,34,57,.14);transition:background .15s ease,padding .15s ease}
+.offer:hover,.offer:focus-visible{background:rgba(184,148,95,.12);padding-left:.8rem}
+.offer-name{font-family:var(--serif);font-size:1.28rem;font-weight:500;color:var(--blue);line-height:1.25}
+.offer-note{grid-column:1;font-size:.9rem;color:var(--text-2)}
+.offer-go{grid-column:2;grid-row:1/3;align-self:center;color:var(--gold-ink);font-size:1.05rem}
+
+/* ---- testimonials: plain, not cards ---- */
+.quote-plain{background:none;border:none;border-left:2px solid var(--gold);
+  padding:.2rem 0 .2rem 1.4rem;margin:0}
+.quote-plain p{color:var(--text);line-height:1.75}
+.theme-light .band-blue .quote-plain{border-left-color:var(--gold)}
+
+@media(max-width:900px){
+  .ed-lead,.cohort-layout{grid-template-columns:1fr;gap:1.5rem}
+  .ed-list{grid-template-columns:1fr;gap:1.5rem}
+  .cohort-figure img{aspect-ratio:16/10}
+}
+.ed-flyer-note{margin-top:.5rem;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+
+/* Inside a blue band the tiles are part of the band, not cards sitting on it:
+   a white card surface here collided with the band's light text and produced
+   white-on-white. Transparent tiles also drop card chrome the brief asks to
+   reduce. */
+.theme-light .band-blue .training-tile,
+.theme-light .band-blue .quote-plain,
+.theme-light .band-blue .content-card{background:transparent;border:none;box-shadow:none}
+.theme-light .band-blue .training-tile{border-top:1px solid rgba(184,148,95,.35);padding-top:1.1rem}
+.theme-light .band-blue .training-tile h3{color:#fff}
+.theme-light .band-blue .training-tile p{color:#D5D9E0}
+.theme-light .band-blue .training-tile .eyebrow{color:var(--gold)}
+
+
+/* ---- full-bleed photographic hero --------------------------------------
+   The photographer's credit sits at 82.7-85.7% of frame height, so every
+   crop below is top-anchored and keeps less than 82%: the credit falls
+   outside the frame at every width, without editing the file. The original
+   JPEG is untouched on disk and never scaled non-uniformly. */
+.theme-light .home-hero.hero-bleed{
+  position:relative;isolation:isolate;max-width:none;margin:0;display:flex;
+  align-items:center;min-height:0;padding:clamp(9rem,14vw,12rem) 6vw clamp(5rem,8vw,7rem)!important}
+.hero-bleed-media{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero-bleed-media img{position:absolute;top:0;left:0;width:100%;height:auto;
+  display:block;object-fit:none}
+/* desktop: container ~2:1 shows the top 75% of the frame */
+.theme-light .home-hero.hero-bleed{aspect-ratio:2/1}
+.hero-bleed-scrim{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(245,240,230,.97) 0%,rgba(245,240,230,.93) 30%,
+                  rgba(245,240,230,.70) 48%,rgba(245,240,230,.16) 74%,rgba(245,240,230,0) 100%)}
+.theme-light .hero-bleed .hero-copy{position:relative;max-width:40rem}
+.theme-light .hero-bleed h1{color:var(--blue);font-size:clamp(2.3rem,3.5vw,3.8rem);margin-bottom:1.4rem}
+.theme-light .hero-bleed .lead{color:var(--text);margin-bottom:1.5rem;max-width:33rem}
+
+@media(max-width:900px){
+  /* Stacked at phone width: the photograph takes its own block above the copy
+     instead of sitting behind it. The block is 1.25:1 while the frame is
+     1.497:1 and the image is scaled to 150% and pulled left, so the crop
+     takes the sides and the bottom. That keeps her the focal point and keeps
+     the credit line, at 82.7% of frame height, out of shot. */
+  .theme-light .home-hero.hero-bleed{aspect-ratio:auto;min-height:0;display:block;
+    padding:7rem 0 3rem!important}
+  .hero-bleed-media{position:relative;inset:auto;z-index:auto;aspect-ratio:1.25;width:100%}
+  .hero-bleed-media img{width:150%;left:-25%;top:0}
+  .hero-bleed-scrim{display:none}
+  .theme-light .hero-bleed .hero-copy{max-width:none;padding:2rem 6vw 0}
+  .theme-light .hero-bleed .lead{max-width:none}
+}
+
+/* ---- centred section headings -----------------------------------------
+   The heading and its introductory line centre; content below keeps its own
+   alignment, because centring lists, cards and buttons would cost more in
+   readability than it gains. */
+.theme-light main > section > .sc > .sh,
+.theme-light main > section > .sc > .beyond-sub,
+.theme-light main > section > div > .sh{
+  text-align:center;max-width:22ch;margin-left:auto;margin-right:auto}
+.theme-light main > section > .sc > .sh + .lead,
+.theme-light main > section > div > .sh + .lead{
+  text-align:center;max-width:60ch;margin-left:auto;margin-right:auto}
+.theme-light .cohort-layout .sh,.theme-light .cohort-layout .sh + .lead{
+  text-align:left;margin-left:0;max-width:none}
+.theme-light main > section > .sc > .btn-row,
+.theme-light main > section > div > .btn-row{justify-content:center}
+
+/* ---- disclosure: more participant feedback ---------------------------- */
+.disclose{margin:1.6rem auto 0;max-width:62rem}
+.disclose summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--sans);font-size:.92rem;font-weight:600;color:var(--blue);
+  padding:.7rem 1.1rem;border:1px solid rgba(23,34,57,.25);border-radius:999px;
+  transition:background .18s ease,border-color .18s ease}
+.disclose summary::-webkit-details-marker{display:none}
+.disclose summary:hover{background:rgba(184,148,95,.14);border-color:var(--blue)}
+.disclose summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.disclose-icon{width:.62rem;height:.62rem;border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);
+  transition:transform .2s ease}
+.disclose[open] .disclose-icon{transform:rotate(-135deg) translate(-2px,-2px)}
+.disclose-body{margin-top:1.6rem}
+.disclose[open] .disclose-body{animation:discloseIn .24s ease both}
+@keyframes discloseIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.disclose summary{margin:0 auto;display:flex;width:max-content}
+
+/* ---- interaction feedback on linked offerings ------------------------- */
+.offer-go{transition:transform .18s ease}
+.offer:hover .offer-go,.offer:focus-visible .offer-go{transform:translateX(4px)}
+.theme-light .training-tile{transition:transform .2s ease,border-color .2s ease}
+.theme-light .band-blue .training-tile:hover,
+.theme-light .band-blue .training-tile:focus-visible{transform:translateY(-3px);
+  border-top-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){
+  .offer,.offer-go,.training-tile,.disclose-body,.disclose-icon{transition:none;animation:none}
+}
+
+/* The copy must never sit over her. The frame is scaled to 125% and anchored
+   left, which moves her right of the text column, and the copy is capped so
+   it always ends before she begins. Both are checked at every width. */
+@media(min-width:901px){
+  .hero-bleed-media img{width:125%;left:0}
+  .theme-light .hero-bleed .hero-copy{max-width:min(30rem,33vw)}
+  .theme-light .hero-bleed .lead{max-width:none}
+  .hero-bleed-scrim{background:
+    linear-gradient(90deg,rgba(245,240,230,.97) 0%,rgba(245,240,230,.92) 26%,
+                    rgba(245,240,230,.62) 40%,rgba(245,240,230,.12) 62%,rgba(245,240,230,0) 78%)}
+}
+
+/* ---- A. typography hierarchy -------------------------------------------
+   Cormorant Garamond is loaded at 400/500/600/700, so the weight comes from
+   the real cut rather than synthetic bolding, keeping the editorial
+   character while giving the hierarchy actual weight. */
+.theme-light .hero-bleed h1{font-weight:700;letter-spacing:-.02em;line-height:1.06}
+.theme-light .hero-bleed h1 em{font-weight:700;font-style:normal;color:var(--gold-ink)}
+.theme-light .band-blue h1 em{color:var(--gold)}
+.theme-light .sh{font-weight:600;letter-spacing:-.015em}
+
+/* B. supporting statements: a sensible measure, and no forced stacking.
+   The earlier 22ch cap was what broke the small-team line across three
+   rows; headings now get a measure that holds them on one line at desktop
+   and wrap naturally below that. */
+.theme-light main > section > .sc > .sh,
+.theme-light main > section > div > .sh{max-width:30ch;text-wrap:balance}
+.theme-light .sh-oneline{max-width:none;white-space:nowrap}
+@media(max-width:1050px){
+  .theme-light .sh-oneline{white-space:normal;max-width:24ch}
+}
+.theme-light .hero-bleed .lead{max-width:34rem}
+.theme-light main > section > .sc > .sh + .lead,
+.theme-light main > section > div > .sh + .lead{max-width:58ch}
+
+/* The centred-measure rule above is more specific than .sh-oneline, so the
+   one-line heading needs to match it to win. */
+.theme-light main > section > .sc > .sh.sh-oneline,
+.theme-light main > section > div > .sh.sh-oneline{
+  max-width:none;white-space:nowrap}
+@media(max-width:1050px){
+  .theme-light main > section > .sc > .sh.sh-oneline,
+  .theme-light main > section > div > .sh.sh-oneline{
+    white-space:normal;max-width:24ch}
+}
+
+/* The readiness dimensions were styled for a light surface and now sit in a
+   blue band, where they measured 1.37:1. */
+.theme-light .band-blue .dimension-map li{border-color:rgba(184,148,95,.34)}
+.theme-light .band-blue .dim-name{color:#FFFFFF}
+.theme-light .band-blue .dim-n{color:var(--gold)}
+.theme-light .band-blue .quote-plain p,
+.theme-light .band-blue blockquote{color:#E6E9EE}
+.theme-light .band-blue figcaption strong{color:#FFFFFF}
+.theme-light .band-blue figcaption span{color:#C8CED8}
+.theme-light .band-blue .offer-name{color:#FFFFFF}
+.theme-light .band-blue .offer-note{color:#C8CED8}
+.theme-light .band-blue .offer{border-bottom-color:rgba(245,240,230,.18)}
+.theme-light .band-blue .offer-list{border-top-color:rgba(245,240,230,.18)}
+.theme-light .band-blue .offer:hover,.theme-light .band-blue .offer:focus-visible{background:rgba(184,148,95,.18)}
+.theme-light .band-blue .offer-go{color:var(--gold)}
+.theme-light .band-blue .ed-date,.theme-light .band-blue .dim-name{color:#E6E9EE}
+.theme-light .band-blue .disclose summary{color:#FFFFFF;border-color:rgba(245,240,230,.4)}
+.theme-light .band-blue .disclose summary:hover{background:rgba(184,148,95,.2);border-color:var(--gold)}
