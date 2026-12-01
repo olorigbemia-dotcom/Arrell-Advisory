@@ -1,4 +1,4 @@
-# Navigation and homepage review
+# Mobile navigation review
 
 Homepage follows Training & Workshops (business labs, individual learning, organizational training), Advisory & Consulting (services and assessment), Explore Arrell Advisory (insights, work, about, proof), followed by strategy CTA. Existing workshop registration destinations remain intact. Shared navigation script and stylesheet provide desktop disclosures, mobile navigation, and contextual workshop links. Root pages using scripts.js load the module; independent workshop pages load it directly. Redirect stubs remain untouched. Physical browser QA and deployment are pending.
 # Mobile navigation review
