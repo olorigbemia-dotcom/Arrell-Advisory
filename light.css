@@ -1,172 +1,157 @@
 /* ============================================================
-   Arrell Advisory — light theme token layer.
+   Arrell Advisory — light theme, corrected direction.
 
-   Scoped to <body class="theme-light"> so it re-themes only the pages that
-   opt in. Custom properties set on body cascade to everything inside it, so
-   the 279 var() uses in styles.css and the 157 in adoption.css follow these
-   values with no edits to either file.
+   Scoped to <body class="theme-light">. Custom properties set on body
+   cascade to everything inside it, so the 279 var() uses in styles.css and
+   the 157 in adoption.css follow these values with no edit to either file,
+   and the other 63 pages are untouched.
 
-   The token NAMES are deliberately the existing ones. Rolling this out site
-   wide later is a matter of moving this block into the :root of styles.css,
-   not of rewriting selectors.
+   Palette (as specified):
+     ivory      #F5F0E6   dominant background
+     blue       #172239   contrast sections, brand elements   (already --bg2)
+     gold       #B8945F   accents                             (already --gold)
+     near-black #0A0F19   deepest surface                     (already --bg)
+     body text  #303A43
+     white      #FFFFFF   selected content surfaces
 
-   Contrast, measured against the surfaces each token is used on:
-     --text   #303A43 on ivory 10.20:1 · on light blue 9.30:1 · on white 11.59:1
-     --text-2 #4A5663 on ivory  6.90:1
-     --text-3 #5C6874 on ivory  5.934:1   (was 3.02:1 in an earlier dark build)
-     --gold-ink #776037 on ivory 5.26:1 · on white 5.98:1 · on light blue 4.80:1
-
-   The brand gold #B89A65 reaches only 2.36:1 on ivory, which fails even the
-   3:1 non-text threshold, so it is never used for text or for any mark that
-   carries meaning here: it fills, divides and decorates only. Gold text uses
-   --gold-ink, the same hue (38.3deg) and saturation, darkened until it passes.
+   Gold and contrast, measured:
+     gold on ivory 2.49:1 and on white 2.82:1 -> fails every threshold, so
+     gold never carries text on light surfaces here.
+     gold on blue 5.62:1 and on near-black 6.79:1 -> passes, so on the blue
+     sections the true brand gold is used for text as-is.
+     --gold-ink #785D35 is the same hue (35.7deg) and saturation darkened to
+     5.41:1 on ivory, used only where gold text must sit on a light surface.
    ============================================================ */
 
 body.theme-light{
-  /* surfaces */
-  --bg:#F5F0E6;              /* ivory, dominant */
-  --bg2:#DCE8F0;             /* light blue, alternating sections */
-  --bg-card:#FFFFFF;         /* content surfaces */
-  --bg-card-h:#F7FAFC;
-  --surface-soft:#C7D9E6;    /* soft secondary blue */
-
-  /* ink */
-  --text:#303A43;
-  --text-2:#4A5663;
-  --text-3:#5C6874;
-  --deep:#243B53;
-
-  /* gold: decorative fill vs accessible ink */
-  --gold:#B89A65;
-  --gold-ink:#776037;
-  --gold-h:#776037;
-  --gold-s:rgba(184,154,101,0.14);
-  --gold-b:rgba(36,59,83,0.22);
-  --border:rgba(36,59,83,0.16);
-  --gold-line:rgba(184,154,101,0.55);
-  --gold-glow:rgba(184,154,101,0.10);
+  --bg:#F5F0E6; --bg2:#F5F0E6; --bg-card:#FFFFFF; --bg-card-h:#FBF8F2;
+  --blue:#172239; --near-black:#0A0F19;
+  --text:#303A43; --text-2:#4A5663; --text-3:#5C6874;
+  --gold:#B8945F; --gold-ink:#785D35; --gold-h:#785D35;
+  --gold-s:rgba(184,148,95,0.12); --gold-b:rgba(23,34,57,0.22);
+  --border:rgba(23,34,57,0.14); --gold-line:rgba(184,148,95,0.5);
+  --gold-glow:rgba(184,148,95,0.08);
+  background:var(--bg); color:var(--text);
 }
 
-/* ---- rules whose colours are hardcoded dark and cannot follow a token ---- */
-body.theme-light{background:var(--bg);color:var(--text)}
-.theme-light section + section{border-top:1px solid rgba(36,59,83,0.10)}
-.theme-light .bg-alt{background:
-  radial-gradient(ellipse 130% 85% at 50% 0%,rgba(184,154,101,.10),transparent 72%),
-  var(--bg2)}
+/* Separation is whitespace and a deliberate light/blue rhythm, not rules
+   under every section. */
+.theme-light section + section{border-top:none}
+.theme-light section{padding:clamp(4.5rem,9vw,7.5rem) 6vw}
+.theme-light .bg-alt{background:var(--bg)}
 
-/* navigation sits on ivory, not on a dark field */
-.theme-light #nav,.theme-light nav#nav{background:rgba(245,240,230,.92);
-  border-bottom:1px solid rgba(36,59,83,.12);backdrop-filter:saturate(1.1) blur(10px)}
-.theme-light .nav-brand-name{color:var(--deep)}
+/* ---- the blue sections: used sparingly, for rhythm ---- */
+.theme-light .band-blue{background:var(--blue);color:#F0EDE6}
+.theme-light .band-blue h2,.theme-light .band-blue h3{color:#FFFFFF}
+.theme-light .band-blue .lead,.theme-light .band-blue p{color:#D5D9E0}
+.theme-light .band-blue .sl,.theme-light .band-blue .eyebrow{color:var(--gold)}
+.theme-light .band-blue .text-link{color:#FFFFFF}
+.theme-light .band-blue .btn-primary{background:var(--gold);color:var(--near-black);border-color:var(--gold)}
+.theme-light .band-blue .btn-primary:hover{background:#c9a673;border-color:#c9a673}
+
+/* ---- navigation ---- */
+.theme-light #nav,.theme-light nav#nav{background:rgba(245,240,230,.93);
+  border-bottom:1px solid rgba(23,34,57,.10);backdrop-filter:saturate(1.1) blur(10px)}
+.theme-light .nav-brand-name{color:var(--blue)}
 .theme-light .nav-brand-type,.theme-light .nav-links a{color:var(--text-2)}
-.theme-light .nav-links a:hover,.theme-light .nav-links a[aria-current]{color:var(--deep)}
+.theme-light .nav-links a:hover,.theme-light .nav-links a[aria-current]{color:var(--blue)}
+.theme-light .nav-cta{background:var(--blue);color:#fff;border:1px solid var(--blue)}
+.theme-light .nav-cta:hover{background:#0f1829;border-color:#0f1829}
 
-/* primary action: deep blue on ivory reads at 11.5:1 with white text */
-.theme-light .btn-primary{background:var(--deep);color:#fff;border:1px solid var(--deep)}
-.theme-light .btn-primary:hover{background:#1b2d41;border-color:#1b2d41}
-.theme-light .btn-secondary{border:1px solid rgba(36,59,83,.35);color:var(--deep);background:transparent}
-.theme-light .btn-secondary:hover{border-color:var(--deep);background:rgba(36,59,83,.05)}
-
-/* headline emphasis: gold ink, never the decorative gold */
+/* ---- one primary action, stated once per section ---- */
+.theme-light .btn-primary{background:var(--blue);color:#fff;border:1px solid var(--blue)}
+.theme-light .btn-primary:hover{background:#0f1829;border-color:#0f1829}
+.theme-light .btn-secondary{border:1px solid rgba(23,34,57,.3);color:var(--blue);background:transparent}
+.theme-light .btn-secondary:hover{border-color:var(--blue);background:rgba(23,34,57,.05)}
 .theme-light h1 em,.theme-light .sh em{color:var(--gold-ink);font-style:normal}
 .theme-light .sl,.theme-light .eyebrow{color:var(--gold-ink)}
-.theme-light .text-link,.theme-light .inline-link{color:var(--deep)}
+.theme-light .text-link,.theme-light .inline-link{color:var(--blue)}
 .theme-light .text-link:hover,.theme-light .inline-link:hover{color:var(--gold-ink)}
 
-/* cards and panels become white surfaces with a blue-ink hairline */
-.theme-light .situation-card,.theme-light .training-tile,.theme-light .quote-card,
-.theme-light .insight-card,.theme-light .content-card{
-  background:var(--bg-card);border:1px solid rgba(36,59,83,.14)}
+/* focus ring: the inherited light gold measures 1.5:1 on ivory, under the
+   3:1 a focus indicator needs; blue reaches 13.96:1 */
+.theme-light :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.theme-light .band-blue :focus-visible{outline-color:var(--gold)}
 
-.theme-light footer{background:var(--deep);color:#E9EEF3;border-top:none}
-.theme-light footer a{color:#E9EEF3}
+.theme-light footer{background:var(--near-black);color:#D7DAE0}
+.theme-light footer a{color:#D7DAE0}
 
-/* ---- full-bleed photographic hero ------------------------------------- */
-/* The photograph is bright (mean luminance 146-173) and Dr. Adetayo sits in
-   the right third, so the copy takes the left and the scrim is ivory rather
-   than a dark veil: it keeps the page's light direction instead of
-   reintroducing a navy panel, and deep blue on it measures above 9:1. */
-.theme-light .home-hero.hero-full{
-  position:relative;isolation:isolate;display:block;max-width:none;margin:0;
-  min-height:clamp(30rem,78vh,46rem);display:flex;align-items:center;
-  padding:9rem 6vw 5rem!important;overflow:hidden}
-.hero-full-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  object-position:76% center;z-index:-2}
-.hero-full-scrim{position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(90deg,rgba(245,240,230,.98) 0%,rgba(245,240,230,.95) 34%,
-                  rgba(245,240,230,.72) 56%,rgba(245,240,230,.18) 82%,rgba(245,240,230,.06) 100%)}
-.theme-light .hero-full .hero-copy{max-width:46rem;position:relative}
-.theme-light .hero-full h1{color:var(--deep)}
-.theme-light .hero-full .lead{color:var(--text)}
-
+/* ---- hero: copy on ivory, photograph bleeding off the right edge ---------
+   The proof carries the photographer's watermark at 84% of frame height, so
+   the image is never cropped: it keeps its full aspect and the watermark
+   stays intact. The same composition takes the licensed original by
+   overwriting img/hero-speaking.svg - no markup or CSS change. */
+.theme-light .home-hero.hero-split{
+  max-width:none;margin:0;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  gap:clamp(2rem,5vw,4.5rem);align-items:center;min-height:0;
+  padding:clamp(8rem,13vw,11rem) 0 clamp(4rem,7vw,6rem) 6vw!important}
+.hero-split .hero-copy{max-width:34rem}
+.theme-light .hero-split h1{color:var(--blue);font-size:clamp(2.4rem,3.6vw,3.9rem);margin-bottom:1.5rem}
+.theme-light .hero-split .lead{color:var(--text);margin-bottom:1.6rem}
+.hero-figure{margin:0}
+.hero-figure img{display:block;width:100%;height:auto}
 @media(max-width:900px){
-  /* copy stacks over the frame, so the scrim turns vertical and the crop
-     shifts to keep her in shot rather than cropping her out */
-  .hero-full-img{object-position:72% 28%}
-  .hero-full-scrim{background:
-    linear-gradient(180deg,rgba(245,240,230,.72) 0%,rgba(245,240,230,.88) 34%,
-                    rgba(245,240,230,.97) 58%,rgba(245,240,230,.99) 100%)}
-  .theme-light .home-hero.hero-full{padding:8rem 6vw 3.5rem!important;
-    align-items:flex-end;min-height:clamp(34rem,86vh,48rem)}
+  .theme-light .home-hero.hero-split{grid-template-columns:1fr;gap:2rem;
+    padding:7.5rem 0 3rem!important}
+  .hero-split .hero-copy{padding:0 6vw;max-width:none;order:2}
+  .hero-figure{order:1}
 }
 
-/* ---- editorial: Recent training & speaking ----------------------------- */
-/* Lighter and more compact than the hero: one lead item carrying the only
-   genuine image we hold for it, the rest as a quiet three-up. */
-.theme-light .editorial{background:var(--bg)}
-.ed-lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.4rem;
-  align-items:center;margin:1.8rem 0 2.4rem}
-.ed-figure{margin:0;border:1px solid rgba(36,59,83,.14);background:var(--bg-card);overflow:hidden}
-.ed-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.ed-lead-copy h3{font-family:var(--serif);font-size:1.75rem;font-weight:500;line-height:1.2;
-  color:var(--deep);margin:.5rem 0 .6rem}
-.ed-lead-copy p{color:var(--text-2);line-height:1.7;margin:0}
-.proof-kind{display:block;font-family:var(--sans);font-size:.7rem;font-weight:700;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink)}
-.ed-list{list-style:none;margin:0 0 1.8rem;padding:1.8rem 0 0;display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;
-  border-top:1px solid rgba(36,59,83,.12)}
-.ed-list h3{font-family:var(--serif);font-size:1.22rem;font-weight:500;color:var(--deep);
-  margin:.45rem 0 .45rem;line-height:1.25}
-.ed-list p{color:var(--text-2);font-size:.93rem;line-height:1.65;margin:0}
-
-/* ---- cohorts: AI Ready Leaders ---------------------------------------- */
-.cohort-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
-  gap:3rem;align-items:center}
-.cohort-figure{margin:0;overflow:hidden;border:1px solid rgba(36,59,83,.14)}
-.cohort-figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
-  object-position:center 42%}
-
-/* ---- Beyond training: a linked list, not cards ------------------------- */
-.offer-list{list-style:none;margin:1.8rem 0 1.6rem;padding:0;
-  border-top:1px solid rgba(36,59,83,.14)}
-.offer-list li{margin:0}
-.offer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;
-  gap:.6rem 1.5rem;padding:1.15rem .4rem;text-decoration:none;
-  border-bottom:1px solid rgba(36,59,83,.14);transition:background .15s ease,padding .15s ease}
-.offer:hover,.offer:focus-visible{background:rgba(184,154,101,.10);padding-left:.9rem}
-.offer-name{font-family:var(--serif);font-size:1.3rem;font-weight:500;color:var(--deep);line-height:1.25}
-.offer-note{grid-column:1;font-size:.92rem;color:var(--text-2)}
-.offer-go{grid-column:2;grid-row:1/3;align-self:center;color:var(--gold-ink);font-size:1.1rem}
-
-@media(max-width:900px){
-  .ed-lead{grid-template-columns:1fr;gap:1.4rem}
-  .ed-list{grid-template-columns:1fr;gap:1.6rem}
-  .cohort-layout{grid-template-columns:1fr;gap:1.6rem}
-  .cohort-figure img{aspect-ratio:16/10}
-  .offer{grid-template-columns:minmax(0,1fr) auto}
-}
-
-/* The gold nav button carried ivory text at 2.36:1. Deep blue with white
-   reaches 11.5:1 and matches the primary action elsewhere; the gold stays as
-   the hover tint, where it decorates rather than carries the label. */
-.theme-light .nav-cta{background:var(--deep);color:#fff;border:1px solid var(--deep)}
-.theme-light .nav-cta:hover{background:#1b2d41;border-color:#1b2d41;color:#fff}
-
-/* The focus ring is a light gold chosen for a navy page: on ivory it measures
-   1.53:1, below the 3:1 a focus indicator needs. Deep blue reaches 10:1 on
-   every light surface here. */
-.theme-light :focus-visible{outline:3px solid var(--deep);outline-offset:2px}
-.theme-light .btn-primary:focus-visible,.theme-light .nav-cta:focus-visible{
-  outline:3px solid var(--deep);outline-offset:3px;box-shadow:0 0 0 2px #fff}
+/* ---- editorial: Recent training & speaking ---- */
+.ed-lead{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2.4rem;
+  align-items:center;margin:1.6rem 0 2.4rem}
+.ed-figure{margin:0;overflow:hidden}
+.ed-figure img{display:block;width:100%;height:auto}
+.ed-lead-copy h3,.ed-list h3{font-family:var(--serif);font-weight:500;color:var(--blue);
+  margin:.4rem 0 .5rem;line-height:1.25}
+.ed-lead-copy h3{font-size:1.7rem}
+.ed-list h3{font-size:1.18rem}
+.ed-lead-copy p,.ed-list p{color:var(--text-2);line-height:1.7;margin:0}
 .ed-date{margin:.55rem 0 0;font-size:.88rem;color:var(--text-3)}
+.proof-kind{display:block;font-family:var(--sans);font-size:.68rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink)}
+.ed-list{list-style:none;margin:0 0 1.6rem;padding:1.8rem 0 0;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;border-top:1px solid rgba(23,34,57,.12)}
+
+/* ---- cohorts ---- */
+.cohort-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:3rem;align-items:center}
+.cohort-figure{margin:0;overflow:hidden}
+.cohort-figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 42%}
+
+/* ---- Beyond Training: a list, not cards ---- */
+.beyond-sub{margin-bottom:.4rem}
+.offer-list{list-style:none;margin:2rem 0 1.6rem;padding:0;border-top:1px solid rgba(23,34,57,.14)}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;
+  gap:.5rem 1.5rem;padding:1.15rem .3rem;text-decoration:none;
+  border-bottom:1px solid rgba(23,34,57,.14);transition:background .15s ease,padding .15s ease}
+.offer:hover,.offer:focus-visible{background:rgba(184,148,95,.12);padding-left:.8rem}
+.offer-name{font-family:var(--serif);font-size:1.28rem;font-weight:500;color:var(--blue);line-height:1.25}
+.offer-note{grid-column:1;font-size:.9rem;color:var(--text-2)}
+.offer-go{grid-column:2;grid-row:1/3;align-self:center;color:var(--gold-ink);font-size:1.05rem}
+
+/* ---- testimonials: plain, not cards ---- */
+.quote-plain{background:none;border:none;border-left:2px solid var(--gold);
+  padding:.2rem 0 .2rem 1.4rem;margin:0}
+.quote-plain p{color:var(--text);line-height:1.75}
+.theme-light .band-blue .quote-plain{border-left-color:var(--gold)}
+
+@media(max-width:900px){
+  .ed-lead,.cohort-layout{grid-template-columns:1fr;gap:1.5rem}
+  .ed-list{grid-template-columns:1fr;gap:1.5rem}
+  .cohort-figure img{aspect-ratio:16/10}
+}
+.ed-flyer-note{margin-top:.5rem;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+
+/* Inside a blue band the tiles are part of the band, not cards sitting on it:
+   a white card surface here collided with the band's light text and produced
+   white-on-white. Transparent tiles also drop card chrome the brief asks to
+   reduce. */
+.theme-light .band-blue .training-tile,
+.theme-light .band-blue .quote-plain,
+.theme-light .band-blue .content-card{background:transparent;border:none;box-shadow:none}
+.theme-light .band-blue .training-tile{border-top:1px solid rgba(184,148,95,.35);padding-top:1.1rem}
+.theme-light .band-blue .training-tile h3{color:#fff}
+.theme-light .band-blue .training-tile p{color:#D5D9E0}
+.theme-light .band-blue .training-tile .eyebrow{color:var(--gold)}
