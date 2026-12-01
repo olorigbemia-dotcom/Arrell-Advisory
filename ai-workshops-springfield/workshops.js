@@ -77,7 +77,13 @@
     const row = document.createElement('div');
     row.className = 'labgrid';
     for (const c of cards) {
-      if (key === 'past') c.classList.add('is-past');
+      if (key === 'past') {
+        c.classList.add('is-past');
+        // a concluded workshop keeps its page, but never an active
+        // registration call to action
+        const cta = c.querySelector('a.btn-primary');
+        if (cta) { cta.textContent = 'View workshop'; cta.classList.remove('btn-primary'); cta.classList.add('text-link'); }
+      }
       row.appendChild(c);
       shown++;
     }
