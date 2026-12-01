@@ -407,10 +407,8 @@ body.leaders.theme-light{background:var(--bg);color:var(--text)}
     rgba(245,240,230,.06) 70%,
     rgba(245,240,230,0) 84%)}
 
-/* A deeper, less dominant gold from the same ramp (hue 35.7deg), 6.46:1 on
-   ivory against the previous 5.41:1. Scoped to this page so the approved
-   homepage is untouched. */
-.leaders.theme-light{--gold-ink:#6A522F}
+/* Gold is one value site-wide: this page inherits --gold-ink #785D35 from
+   the shared token block, the same as the homepage, at 5.41:1 on ivory. */
 
 @media(max-width:900px){
   .leaders.theme-light .leaders-hero-copy > *,
