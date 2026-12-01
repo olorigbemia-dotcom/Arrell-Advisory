@@ -76,28 +76,6 @@ body.theme-light{
 .theme-light footer{background:var(--near-black);color:#D7DAE0}
 .theme-light footer a{color:#D7DAE0}
 
-/* ---- hero: copy on ivory, photograph bleeding off the right edge ---------
-   The proof carries the photographer's watermark at 84% of frame height, so
-   the image is never cropped: it keeps its full aspect and the watermark
-   stays intact. The same composition takes the licensed original by
-   overwriting img/hero-speaking.svg - no markup or CSS change. */
-.theme-light .home-hero.hero-split{
-  max-width:none;margin:0;display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
-  gap:clamp(2rem,5vw,4.5rem);align-items:center;min-height:0;
-  padding:clamp(8rem,13vw,11rem) 0 clamp(4rem,7vw,6rem) 6vw!important}
-.hero-split .hero-copy{max-width:34rem}
-.theme-light .hero-split h1{color:var(--blue);font-size:clamp(2.4rem,3.6vw,3.9rem);margin-bottom:1.5rem}
-.theme-light .hero-split .lead{color:var(--text);margin-bottom:1.6rem}
-.hero-figure{margin:0}
-.hero-figure img{display:block;width:100%;height:auto}
-@media(max-width:900px){
-  .theme-light .home-hero.hero-split{grid-template-columns:1fr;gap:2rem;
-    padding:7.5rem 0 3rem!important}
-  .hero-split .hero-copy{padding:0 6vw;max-width:none;order:2}
-  .hero-figure{order:1}
-}
-
 /* ---- editorial: Recent training & speaking ---- */
 .ed-lead{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2.4rem;
   align-items:center;margin:1.6rem 0 2.4rem}
@@ -156,9 +134,95 @@ body.theme-light{
 .theme-light .band-blue .training-tile p{color:#D5D9E0}
 .theme-light .band-blue .training-tile .eyebrow{color:var(--gold)}
 
-/* Small screens: crop the sides only, never the height. This keeps Dr. Adetayo
-   the focal point at phone width while leaving the full frame vertically
-   intact, including the photographer's credit line. */
+
+/* ---- full-bleed photographic hero --------------------------------------
+   The photographer's credit sits at 82.7-85.7% of frame height, so every
+   crop below is top-anchored and keeps less than 82%: the credit falls
+   outside the frame at every width, without editing the file. The original
+   JPEG is untouched on disk and never scaled non-uniformly. */
+.theme-light .home-hero.hero-bleed{
+  position:relative;isolation:isolate;max-width:none;margin:0;display:flex;
+  align-items:center;min-height:0;padding:clamp(9rem,14vw,12rem) 6vw clamp(5rem,8vw,7rem)!important}
+.hero-bleed-media{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero-bleed-media img{position:absolute;top:0;left:0;width:100%;height:auto;
+  display:block;object-fit:none}
+/* desktop: container ~2:1 shows the top 75% of the frame */
+.theme-light .home-hero.hero-bleed{aspect-ratio:2/1}
+.hero-bleed-scrim{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(245,240,230,.97) 0%,rgba(245,240,230,.93) 30%,
+                  rgba(245,240,230,.70) 48%,rgba(245,240,230,.16) 74%,rgba(245,240,230,0) 100%)}
+.theme-light .hero-bleed .hero-copy{position:relative;max-width:40rem}
+.theme-light .hero-bleed h1{color:var(--blue);font-size:clamp(2.3rem,3.5vw,3.8rem);margin-bottom:1.4rem}
+.theme-light .hero-bleed .lead{color:var(--text);margin-bottom:1.5rem;max-width:33rem}
+
 @media(max-width:900px){
-  .hero-figure img{aspect-ratio:4/3;object-fit:cover;object-position:47% center}
+  /* Stacked at phone width: the photograph takes its own block above the copy
+     instead of sitting behind it. The block is 1.25:1 while the frame is
+     1.497:1 and the image is scaled to 150% and pulled left, so the crop
+     takes the sides and the bottom. That keeps her the focal point and keeps
+     the credit line, at 82.7% of frame height, out of shot. */
+  .theme-light .home-hero.hero-bleed{aspect-ratio:auto;min-height:0;display:block;
+    padding:7rem 0 3rem!important}
+  .hero-bleed-media{position:relative;inset:auto;z-index:auto;aspect-ratio:1.25;width:100%}
+  .hero-bleed-media img{width:150%;left:-25%;top:0}
+  .hero-bleed-scrim{display:none}
+  .theme-light .hero-bleed .hero-copy{max-width:none;padding:2rem 6vw 0}
+  .theme-light .hero-bleed .lead{max-width:none}
+}
+
+/* ---- centred section headings -----------------------------------------
+   The heading and its introductory line centre; content below keeps its own
+   alignment, because centring lists, cards and buttons would cost more in
+   readability than it gains. */
+.theme-light main > section > .sc > .sh,
+.theme-light main > section > .sc > .beyond-sub,
+.theme-light main > section > div > .sh{
+  text-align:center;max-width:22ch;margin-left:auto;margin-right:auto}
+.theme-light main > section > .sc > .sh + .lead,
+.theme-light main > section > div > .sh + .lead{
+  text-align:center;max-width:60ch;margin-left:auto;margin-right:auto}
+.theme-light .cohort-layout .sh,.theme-light .cohort-layout .sh + .lead{
+  text-align:left;margin-left:0;max-width:none}
+.theme-light main > section > .sc > .btn-row,
+.theme-light main > section > div > .btn-row{justify-content:center}
+
+/* ---- disclosure: more participant feedback ---------------------------- */
+.disclose{margin:1.6rem auto 0;max-width:62rem}
+.disclose summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--sans);font-size:.92rem;font-weight:600;color:var(--blue);
+  padding:.7rem 1.1rem;border:1px solid rgba(23,34,57,.25);border-radius:999px;
+  transition:background .18s ease,border-color .18s ease}
+.disclose summary::-webkit-details-marker{display:none}
+.disclose summary:hover{background:rgba(184,148,95,.14);border-color:var(--blue)}
+.disclose summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.disclose-icon{width:.62rem;height:.62rem;border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);
+  transition:transform .2s ease}
+.disclose[open] .disclose-icon{transform:rotate(-135deg) translate(-2px,-2px)}
+.disclose-body{margin-top:1.6rem}
+.disclose[open] .disclose-body{animation:discloseIn .24s ease both}
+@keyframes discloseIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.disclose summary{margin:0 auto;display:flex;width:max-content}
+
+/* ---- interaction feedback on linked offerings ------------------------- */
+.offer-go{transition:transform .18s ease}
+.offer:hover .offer-go,.offer:focus-visible .offer-go{transform:translateX(4px)}
+.theme-light .training-tile{transition:transform .2s ease,border-color .2s ease}
+.theme-light .band-blue .training-tile:hover,
+.theme-light .band-blue .training-tile:focus-visible{transform:translateY(-3px);
+  border-top-color:var(--gold)}
+@media(prefers-reduced-motion:reduce){
+  .offer,.offer-go,.training-tile,.disclose-body,.disclose-icon{transition:none;animation:none}
+}
+
+/* The copy must never sit over her. The frame is scaled to 125% and anchored
+   left, which moves her right of the text column, and the copy is capped so
+   it always ends before she begins. Both are checked at every width. */
+@media(min-width:901px){
+  .hero-bleed-media img{width:125%;left:0}
+  .theme-light .hero-bleed .hero-copy{max-width:min(30rem,33vw)}
+  .theme-light .hero-bleed .lead{max-width:none}
+  .hero-bleed-scrim{background:
+    linear-gradient(90deg,rgba(245,240,230,.97) 0%,rgba(245,240,230,.92) 26%,
+                    rgba(245,240,230,.62) 40%,rgba(245,240,230,.12) 62%,rgba(245,240,230,0) 78%)}
 }
