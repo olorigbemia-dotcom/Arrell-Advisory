@@ -1,1 +1,192 @@
-.waitlist-form{max-width:760px}.waitlist-form fieldset{margin:24px 0;padding:16px;border:1px solid #ffffff40;border-radius:8px}.waitlist-form legend{font-weight:600;padding:0 8px}.waitlist-form .wait-choice{display:flex;align-items:flex-start;gap:10px;min-height:32px;margin:8px 0}.waitlist-form select{display:block;width:100%;background:#080c14;color:white;border:1px solid #737982;padding:12px;border-radius:5px;font:inherit}.waitlist-form input[type=checkbox]{width:19px;height:19px;flex:none}.waitlist-form .consent{display:block}.waitlist-form .consent input{vertical-align:middle;margin-right:8px}.waitlist-form select:focus-visible{outline:3px solid #e3c28f;outline-offset:3px}.waitlist-form .status:empty{display:none}
+/* Business Labs and training use the public homepage palette. */
+.workshop-hero-media,
+.workshop-hero-scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.workshop-hero-media {
+  object-fit: cover;
+  object-position: 57% 47%;
+  filter: blur(5px) saturate(.73);
+  transform: scale(1.035);
+}
+
+.workshop-hero-scrim {
+  background: linear-gradient(100deg, rgba(10, 15, 25, .94), rgba(23, 34, 57, .75) 53%, rgba(23, 34, 57, .55));
+}
+
+.business-labs-nav {
+  position: sticky;
+  padding: .85rem max(5vw, 1rem);
+}
+
+.business-labs .skip-link {
+  position: fixed;
+  z-index: 110;
+  top: .75rem;
+  left: .75rem;
+  padding: .55rem .9rem;
+  background: #fff;
+  color: var(--blue);
+  transform: translateY(-150%);
+}
+
+.business-labs .skip-link:focus { transform: none; }
+.business-labs-nav .nav-brand-name { font-size: clamp(1.2rem, 3vw, 1.55rem); }
+.business-labs-nav-links { display: flex; flex-wrap: wrap; gap: .4rem clamp(.65rem, 3vw, 1.5rem); }
+.business-labs-nav-links a { color: var(--blue); text-decoration: none; font-weight: 500; }
+.business-labs-nav-links a:hover { text-decoration: underline; }
+
+.business-labs section,
+.training-page.theme-light section { padding: clamp(3.2rem, 7vw, 6rem) max(5vw, 1rem); }
+
+.business-labs section[id],
+.training-page section[id] { scroll-margin-top: 6rem; }
+
+.business-labs-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: clamp(30rem, 49vw, 42rem);
+  background: var(--blue);
+  color: #fff;
+}
+
+.business-labs-hero-copy { width: 100%; position: relative; }
+
+.business-labs h1,
+.business-labs h2,
+.business-labs h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--blue);
+}
+
+.business-labs h1 {
+  max-width: 15ch;
+  color: #fff;
+  font-size: clamp(3rem, 6.4vw, 5.65rem);
+  margin: .6rem 0 1rem;
+}
+
+.business-labs h2 { font-size: clamp(2.5rem, 4.9vw, 4rem); margin-bottom: .7rem; }
+.business-labs h3 { font-size: clamp(1.8rem, 2.6vw, 2.25rem); margin: .55rem 0; }
+.business-labs .eyebrow { font-size: .79rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+.business-labs-hero .eyebrow { color: #f0ce9c; }
+.business-labs .lead { font-size: clamp(1.05rem, 1.75vw, 1.24rem); line-height: 1.6; }
+.business-labs-hero .lead { max-width: 34rem; color: #f0ede6; margin-bottom: 1.55rem; }
+.business-labs-hero .btn-primary { background: var(--gold); border-color: var(--gold); color: #0a0f19; }
+.business-labs-hero .btn-primary:hover { background: #d7b17b; border-color: #d7b17b; }
+.business-labs-hero :focus-visible { outline-color: #f0ce9c; }
+.business-labs-hero-facts { margin-top: 1.25rem; color: #f0ede6; }
+.section-intro { max-width: 46rem; }
+
+.business-labs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.35rem, 3.2vw, 3.25rem);
+  margin-top: clamp(1.8rem, 4vw, 3.25rem);
+}
+
+.business-labs-grid article { padding-top: 1rem; border-top: 2px solid var(--gold); }
+
+.business-labs-signup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.business-labs-signup .lead { margin: 1rem 0; }
+.business-labs-form-card { background: #fff; color: var(--blue); padding: clamp(1rem, 3vw, 2.25rem); }
+.business-labs .business-labs-form-card p { color: var(--text); }
+.waitlist-form { display: grid; gap: 1rem; }
+.waitlist-form[hidden] { display: none; }
+.waitlist-form label { display: block; font-weight: 500; line-height: 1.45; }
+.waitlist-form .field-hint { color: var(--text-2); font-size: .88rem; font-weight: 400; }
+.waitlist-form input:not([type="checkbox"]):not([type="hidden"]),
+.waitlist-form select {
+  display: block;
+  width: 100%;
+  min-height: 2.9rem;
+  margin-top: .28rem;
+  padding: .57rem .7rem;
+  border: 1px solid #737e8d;
+  border-radius: .2rem;
+  color: #172239;
+  background: #fff;
+  font: inherit;
+}
+
+.business-labs .business-labs-form-card :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.waitlist-form .waitlist-consent { display: flex; align-items: flex-start; gap: .6rem; font-size: .94rem; }
+.waitlist-form input[type="checkbox"] { flex: 0 0 auto; width: 1.22rem; height: 1.22rem; margin-top: .12rem; accent-color: var(--blue); }
+.waitlist-form .btn-primary { justify-self: start; text-align: left; }
+.waitlist-form button:disabled { cursor: wait; opacity: .65; }
+.waitlist-status:not(:empty) { border-left: 3px solid var(--gold); padding-left: .7rem; margin-top: .9rem; }
+.waitlist-help { font-size: .85rem; margin-top: .9rem; }
+.waitlist-help a { text-underline-offset: .16em; }
+
+.business-labs-facilitator-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 40rem);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3.3rem);
+}
+
+.business-labs-facilitator img { width: 100%; max-width: 12rem; height: auto; border-radius: .25rem; }
+.business-labs-facilitator h2 { margin-top: .25rem; }
+.business-labs-facilitator .lead { margin-bottom: .4rem; }
+.business-labs-facilitator .text-link { display: inline-block; margin-top: .7rem; }
+.business-labs-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .65rem 2rem; padding: 1.3rem max(5vw, 1rem); font-size: .91rem; }
+
+.training-page.theme-light .training-hero {
+  min-height: clamp(31rem, 55vw, 44rem);
+  padding-top: clamp(7.5rem, 12vw, 10rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+  background: var(--blue);
+  color: #fff;
+}
+
+.training-page .training-hero .workshop-hero-media { z-index: -2; }
+.training-page .training-hero .workshop-hero-scrim { z-index: -1; }
+.training-page.theme-light .training-hero h1 { font-size: clamp(3rem, 6vw, 5.55rem); max-width: 15ch; color: #fff; }
+.training-page.theme-light .training-hero-copy p { color: #f0ede6; }
+.training-page.theme-light .training-hero-copy .sl { color: #f0ce9c; margin-bottom: .8rem; }
+.training-page.theme-light .training-hero .btn-primary { background: var(--gold); border-color: var(--gold); color: var(--near-black); }
+.training-page.theme-light .training-hero .btn-primary:hover { background: #d7b17b; }
+.training-page.theme-light .training-hero a:focus-visible { outline-color: #f0ce9c; }
+.training-page.theme-light .training-quicklinks a { color: var(--blue); }
+.training-page.theme-light .training-testimonials { background: #faf7f0; }
+.training-page.theme-light .training-formats { background: var(--bg); }
+.training-page.theme-light .training-journey .journey-readout p { color: #d5d9e0; }
+.training-page.theme-light .training-journey .orbit-step:focus-visible { outline-color: #f0ce9c; }
+.training-page.theme-light .training-close { background: var(--blue); }
+.training-page.theme-light .training-close .btn-ghost { color: #fff; }
+.training-page.theme-light .training-close .training-close-copy { color: #d5d9e0; max-width: 40rem; margin: 0 auto 2rem; text-align: center; }
+.training-page.theme-light #business-labs { background: #fffcf6; }
+.training-labs-summary { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+.training-labs-summary .sh { margin: .4rem 0 .65rem; }
+.training-labs-summary .sb { margin-bottom: 0; }
+.training-labs-summary .btn-primary { flex-shrink: 0; }
+
+@media (max-width: 750px) {
+  .workshop-hero-scrim { background: linear-gradient(105deg, rgba(10, 15, 25, .93), rgba(23, 34, 57, .76)); }
+  .business-labs-grid, .business-labs-signup-grid { grid-template-columns: 1fr; }
+  .training-page.theme-light .training-hero { padding: 8.5rem max(5vw, 1rem) 4rem !important; }
+  .training-labs-summary { align-items: flex-start; flex-direction: column; gap: 1.4rem; }
+}
+
+@media (max-width: 410px) {
+  .business-labs-nav { flex-wrap: wrap; gap: .35rem 1rem; }
+  .business-labs-nav-links a { font-size: .85rem; }
+  .business-labs-facilitator-grid { grid-template-columns: 1fr; }
+  .g-recaptcha { transform: scale(.88); transform-origin: top left; width: max-content; margin-bottom: -.55rem; }
+}

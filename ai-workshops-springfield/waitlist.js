@@ -1,16 +1,69 @@
-/* Dedicated MailerLite form; never subscribe workshop leads to the general newsletter. */
-(()=>{'use strict';
-const ACCOUNT='1271838',FORM=''; // Set to the dedicated embedded form ID from MailerLite.
-const form=document.querySelector('#interest-form');if(!form)return;
-const status=form.querySelector('[role=status]'),button=form.querySelector('button');
-if(!FORM){status.textContent='Online waitlist signup is not available yet. Please contact hello@arrelladvisory.com.';return;}
-button.disabled=false;
-form.addEventListener('submit',async e=>{e.preventDefault();if(button.disabled||!form.reportValidity())return;
-const fd=new FormData(form);if(fd.get('website'))return;
-const fields={email:String(fd.get('email')).trim(),name:String(fd.get('name')).trim(),lab_business:fd.get('business'),lab_role:fd.get('role'),lab_price:fd.get('price'),lab_task:fd.get('task'),lab_consent:'Agreed to Business Labs email updates'};
-for(const k of ['topics','days','times']){const values=fd.getAll(k);if(!values.length){status.textContent='Please select at least one option for each required group.';form.querySelector('[name="'+k+'"]').focus();return;}fields['lab_'+k]=values.join('; ');}
-const body=new URLSearchParams();for(const [k,v] of Object.entries(fields))body.set('fields['+k+']',v||'');body.set('ml-submit','1');body.set('anticsrf','true');
-button.disabled=true;form.setAttribute('aria-busy','true');status.textContent='Submitting your interest…';
-const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
-try{const res=await fetch('https://assets.mailerlite.com/jsonp/'+ACCOUNT+'/forms/'+FORM+'/subscribe',{method:'POST',body,signal:controller.signal});const result=await res.json();if(!res.ok||(result.success!==true&&result.success!=='true'))throw Error();form.reset();status.textContent='Thank you! Please check your inbox for any confirmation instructions. Waitlist members receive a 48-hour priority registration window in January. No payment is required today.';}catch{status.textContent='We could not confirm your submission. Your responses are still here. Please try again or contact hello@arrelladvisory.com.';}finally{clearTimeout(timer);button.disabled=false;form.removeAttribute('aria-busy');}
-});})();
+(() => {
+  'use strict';
+
+  const form = document.querySelector('#interest-form');
+  if (!form) return;
+
+  const status = document.querySelector('#waitlist-status');
+  const button = form.querySelector('button[type="submit"]');
+  const consent = form.elements.namedItem('fields[lab_consent]');
+  const name = form.elements.namedItem('fields[name]');
+
+  // Load the provider's spam check when visitors start using the form.
+  // No MailerLite visitor-tracking script is needed for this POST.
+  form.addEventListener('focusin', () => {
+    const script = document.createElement('script');
+    script.src = 'https://www.google.com/recaptcha/api.js';
+    script.async = true;
+    script.addEventListener('error', () => {
+      status.textContent = 'The verification could not load. Please use the hosted form below.';
+    });
+    document.head.append(script);
+  }, { once: true });
+
+  name.addEventListener('input', () => name.setCustomValidity(''));
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled || !consent.checked || !form.reportValidity()) return;
+
+    if (!name.value.trim()) {
+      name.setCustomValidity('Enter your name.');
+      name.reportValidity();
+      return;
+    }
+
+    const body = new URLSearchParams(new FormData(form));
+    if (!body.get('g-recaptcha-response')) {
+      status.textContent = 'Complete the verification above, then try again.';
+      return;
+    }
+
+    body.set('fields[name]', name.value.trim());
+    body.set('fields[email]', body.get('fields[email]').trim());
+    body.set('ajax', '1');
+    button.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    status.textContent = 'Submitting…';
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(form.action, { method: 'POST', body, signal: controller.signal });
+      const result = await response.json();
+      if (!response.ok || (result.success !== true && result.success !== 'true')) {
+        throw new Error('Signup was not accepted');
+      }
+      form.reset();
+      form.hidden = true;
+      status.textContent = 'Thanks for signing up. Check your inbox to confirm your email.';
+    } catch {
+      status.textContent = 'We couldn’t confirm your signup. Please try again or open the hosted form below.';
+      window.grecaptcha?.reset();
+    } finally {
+      clearTimeout(timeout);
+      button.disabled = false;
+      form.removeAttribute('aria-busy');
+    }
+  });
+})();

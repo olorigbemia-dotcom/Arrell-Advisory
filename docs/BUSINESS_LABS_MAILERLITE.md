@@ -1,8 +1,9 @@
-# MailerLite activation — Q1 2027 Business Labs
-Use existing account 1271838. Do not reuse newsletter form 189648362613507643: its group and consent purpose differ.
-1. Create group Arrell Advisory — Q1 2027 Business Labs Waitlist.
-2. Create text custom fields with exact keys lab_business, lab_role, lab_topics, lab_days, lab_times, lab_price, lab_task, lab_consent. Use built-in name and email. Multi-select answers are joined with semicolons. Topic values: assistant, marketing, sales, other.
-3. Create dedicated embedded form assigned only to the new group; add all fields and configure consent, confirmation and double opt-in as appropriate. Copy its public numeric form ID into FORM in waitlist.js. Do not add API tokens to the public repo.
-4. Verify POST support against the actual embed and that every field is retained; the existing newsletter uses GET for email only. If POST is unsupported, use the provider's supported native embedded form rather than placing free-text business details in query URLs.
-5. Configure a welcome email after confirmed subscription; announce January registration and the 48-hour exclusive window. Configure actual priority registration separately before opening it.
-6. Test with an authorized test address, verify group membership and every custom field, repeat submission behavior, mobile layout and QR route, then merge. Keep existing newsletter untouched. No database service needed.
+# Q1 2027 Business Labs waitlist
+
+The public page at /ai-workshops-springfield/ uses MailerLite account 1271838 and dedicated form 205672304752986108. The form adds people only to the Arrell Advisory | Springfield AI Business Labs | Priority Waiting List group.
+
+- A signup covers the series. The form sends name, email, required email consent (lab_consent), and optional investment preference (lab_price). Investment ranges are survey answers.
+- The site posts to the provider's public form endpoint. Google reCAPTCHA loads when a visitor engages with the form. The hosted form uses the same group and serves as a fallback.
+- Each former workshop URL redirects to the waitlist. Restore workshop content from Git history when registration is ready to open and confirm the priority window before announcing it.
+
+To verify a full signup with an authorized test inbox, confirm the email and check that the subscriber and investment preference appear in the dedicated group. The newsletter uses a separate form.
