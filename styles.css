@@ -216,12 +216,26 @@ footer{padding:2.5rem 3rem;border-top:1px solid var(--border);display:flex;justi
 .footer-links a:hover{color:var(--gold)}
 .footer-sep{width:3px;height:3px;border-radius:50%;background:var(--text-3);opacity:0.4}
 
-/* MOBILE MENU */
-.mobile-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8,12,20,0.97);z-index:99;justify-content:center;align-items:center;flex-direction:column;gap:2rem}
+/* MOBILE MENU — opaque, independently scrollable, accessible on light and dark pages */
+.mobile-overlay{display:none;position:fixed;inset:0;z-index:10000;background:#F5F0E6;color:#172239;overflow:hidden;overscroll-behavior:contain;flex-direction:column;gap:0;align-items:stretch;justify-content:flex-start;font-family:var(--sans);text-align:left}
 .mobile-overlay.active{display:flex}
-.mobile-overlay a{font-family:var(--serif);font-size:1.6rem;font-weight:400;color:var(--text);text-decoration:none;cursor:pointer;transition:color 0.3s}
-.mobile-overlay a:hover{color:var(--gold)}
-.mobile-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:var(--text-2);font-size:1.5rem;cursor:pointer;padding:0.5rem;line-height:1}
+.mobile-overlay .mobile-menu-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:calc(.75rem + env(safe-area-inset-top,0px)) max(1.25rem,env(safe-area-inset-right,0px)) .75rem max(1.25rem,env(safe-area-inset-left,0px));border-bottom:1px solid #d7cdbb;background:#F5F0E6}
+.mobile-overlay .mobile-menu-brand{font-family:var(--serif);font-weight:600;font-size:1.55rem;letter-spacing:.01em}
+.mobile-overlay .mobile-close{position:static;display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #c9c2b6;border-radius:4px;background:transparent;color:#172239;font:400 1.8rem/1 var(--sans);cursor:pointer;padding:0}
+.mobile-overlay .mobile-menu-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:.5rem max(1.25rem,env(safe-area-inset-right,0px)) .75rem max(1.25rem,env(safe-area-inset-left,0px))}
+.mobile-overlay .mobile-menu-group{border-bottom:1px solid #d7cdbb;padding:.7rem 0 .5rem}
+.mobile-overlay .mobile-menu-group:last-child{border-bottom:0}
+.mobile-overlay .mobile-menu-label{color:#66583f;font:600 .72rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.12em;margin:.25rem 0}
+.mobile-overlay .mobile-menu-link{display:flex;align-items:center;justify-content:space-between;gap:.7rem;min-height:44px;padding:.5rem .25rem;color:#172239;text-decoration:none;font:500 1.04rem/1.4 var(--sans);border-radius:3px}
+.mobile-overlay .mobile-menu-link:hover,.mobile-overlay .mobile-menu-link[aria-current="page"]{background:#e8e1d5;color:#172239}
+.mobile-overlay .mobile-menu-arrow{color:#66583f;flex:none;font-size:1.3rem;line-height:1}
+.mobile-overlay .mobile-menu-footer{flex:none;background:#F5F0E6;border-top:1px solid #d7cdbb;padding:.85rem max(1.25rem,env(safe-area-inset-right,0px)) calc(.85rem + env(safe-area-inset-bottom,0px)) max(1.25rem,env(safe-area-inset-left,0px))}
+.mobile-overlay .mobile-menu-cta{display:flex;min-height:48px;align-items:center;justify-content:center;background:#172239;color:#fff;text-decoration:none;font:600 1rem/1.35 var(--sans);padding:.7rem 1rem;border-radius:4px;text-align:center}
+.mobile-overlay .mobile-menu-cta:hover{background:#0A0F19;color:#fff}
+.mobile-overlay :focus-visible{outline:3px solid #785D35;outline-offset:2px}
+.mobile-overlay:not(.mobile-menu-enhanced)>a{color:#172239;font-family:var(--sans);padding:.65rem 1.25rem;min-height:44px;text-decoration:none}
+.mobile-overlay:not(.mobile-menu-enhanced){overflow-y:auto}
+@media(max-width:768px){#nav .mobile-toggle{min-width:44px;min-height:44px;align-items:center;justify-content:center}}
 
 /* MISSOURI REPORT */
 .portfolio-hero{padding:8rem 3rem 3rem;text-align:center}
