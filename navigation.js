@@ -25,8 +25,8 @@ function aaMobileLink(label, href, className, arrow) {
   a.href = href;
   a.className = className;
   a.textContent = label;
-  var here = aaNavPath(location.pathname), target = aaNavPath(href);
-  if (here === target) a.setAttribute('aria-current','page');
+  var here = aaNavPath(location.pathname), target = aaNavPath(new URL(href,location.origin).pathname);
+  if (here === target && href.indexOf('#') === -1) a.setAttribute('aria-current','page');
   if (arrow) {
     var icon = document.createElement('span');
     icon.className = 'mobile-menu-arrow';
