@@ -1,0 +1,53 @@
+/* MOBILE MENU — opaque, independently scrollable, accessible on light and dark pages */
+.mobile-overlay{display:none;position:fixed;inset:0;z-index:10000;background:#F5F0E6;color:#172239;overflow:hidden;overscroll-behavior:contain;flex-direction:column;gap:0;align-items:stretch;justify-content:flex-start;font-family:var(--sans);text-align:left}
+.mobile-overlay.active{display:flex}
+.mobile-overlay .mobile-menu-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:calc(.75rem + env(safe-area-inset-top,0px)) max(1.25rem,env(safe-area-inset-right,0px)) .75rem max(1.25rem,env(safe-area-inset-left,0px));border-bottom:1px solid #d7cdbb;background:#F5F0E6}
+.mobile-overlay .mobile-menu-brand{font-family:var(--serif);font-weight:600;font-size:1.55rem;letter-spacing:.01em}
+.mobile-overlay .mobile-close{position:static;display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #c9c2b6;border-radius:4px;background:transparent;color:#172239;font:400 1.8rem/1 var(--sans);cursor:pointer;padding:0}
+.mobile-overlay .mobile-menu-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:.5rem max(1.25rem,env(safe-area-inset-right,0px)) .75rem max(1.25rem,env(safe-area-inset-left,0px))}
+.mobile-overlay .mobile-menu-group{border-bottom:1px solid #d7cdbb;padding:.7rem 0 .5rem}
+.mobile-overlay .mobile-menu-group:last-child{border-bottom:0}
+.mobile-overlay .mobile-menu-label{color:#66583f;font:600 .72rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.12em;margin:.25rem 0}
+.mobile-overlay .mobile-menu-link{display:flex;align-items:center;justify-content:space-between;gap:.7rem;min-height:44px;padding:.5rem .25rem;color:#172239;text-decoration:none;font:500 1.04rem/1.4 var(--sans);border-radius:3px}
+.mobile-overlay .mobile-menu-link:hover,.mobile-overlay .mobile-menu-link[aria-current="page"]{background:#e8e1d5;color:#172239}
+.mobile-overlay .mobile-menu-arrow{color:#66583f;flex:none;font-size:1.3rem;line-height:1}
+.mobile-overlay .mobile-menu-footer{flex:none;background:#F5F0E6;border-top:1px solid #d7cdbb;padding:.85rem max(1.25rem,env(safe-area-inset-right,0px)) calc(.85rem + env(safe-area-inset-bottom,0px)) max(1.25rem,env(safe-area-inset-left,0px))}
+.mobile-overlay .mobile-menu-cta{display:flex;min-height:48px;align-items:center;justify-content:center;background:#172239;color:#fff;text-decoration:none;font:600 1rem/1.35 var(--sans);padding:.7rem 1rem;border-radius:4px;text-align:center}
+.mobile-overlay .mobile-menu-cta:hover{background:#0A0F19;color:#fff}
+.mobile-overlay :focus-visible{outline:3px solid #785D35;outline-offset:2px}
+.mobile-overlay:not(.mobile-menu-enhanced)>a{color:#172239;font-family:var(--sans);padding:.65rem 1.25rem;min-height:44px;text-decoration:none}
+.mobile-overlay:not(.mobile-menu-enhanced){overflow-y:auto}
+@media(max-width:768px){#nav .mobile-toggle{min-width:44px;min-height:44px;align-items:center;justify-content:center}}
+
+
+/* Shared desktop and workshop navigation; explicit colours also support dark-content pages. */
+nav.aa-site-nav, .theme-light nav.aa-site-nav, .labs nav.aa-site-nav {
+  background:#F5F0E6; color:#172239; border-bottom:1px solid #d7cdbb;
+  padding:.7rem max(3vw,1rem); gap:1rem; flex-wrap:nowrap;
+}
+nav.aa-site-nav .nav-brand { flex-shrink:0; }
+nav.aa-site-nav .nav-brand-name { color:#172239; font-size:clamp(1.2rem,2vw,1.55rem); }
+nav.aa-site-nav .nav-brand-type { display:none; }
+.aa-site-nav .aa-desktop-nav { display:flex; align-items:center; gap:clamp(.65rem,1.65vw,1.6rem); }
+.aa-site-nav .aa-nav-disclosure { position:relative; }
+.aa-site-nav .aa-nav-disclosure summary { cursor:pointer; display:flex; align-items:center; gap:.4rem; list-style:none; font:500 .9rem/1.3 var(--sans); color:#172239; min-height:44px; white-space:nowrap; }
+.aa-site-nav .aa-nav-disclosure summary::-webkit-details-marker { display:none; }
+.aa-site-nav .aa-nav-disclosure summary::after { content:'⌄'; font-size:1.1rem; }
+.aa-site-nav .aa-nav-current summary, .aa-site-nav .aa-nav-disclosure[open] summary { color:#785D35; }
+.aa-site-nav .aa-nav-panel { position:absolute; top:100%; left:0; min-width:15rem; background:#fff; color:#172239; border:1px solid #d7cdbb; box-shadow:0 9px 28px #17223918; padding:.35rem; }
+.aa-site-nav .aa-nav-link { display:block; color:#172239; font:500 .91rem/1.4 var(--sans); padding:.75rem; min-height:44px; text-decoration:none; }
+.aa-site-nav .aa-nav-link:hover,.aa-site-nav .aa-nav-link[aria-current="page"] { background:#F5F0E6; color:#172239; }
+.aa-site-nav .aa-nav-cta { color:white; background:#172239; border-radius:4px; padding:.8rem 1rem; min-height:44px; display:flex; align-items:center; text-decoration:none; white-space:nowrap; font:600 .88rem/1.3 var(--sans); }
+.aa-site-nav .aa-nav-cta:hover { background:#0A0F19; color:#fff; }
+.aa-site-nav :focus-visible,.aa-context-links :focus-visible { outline:3px solid #785D35; outline-offset:3px; }
+.aa-site-nav .mobile-toggle { display:none; min-height:44px; min-width:44px; padding:6px; border:none; background:none; align-items:center; justify-content:center; flex-direction:column; gap:5px; cursor:pointer; }
+.aa-site-nav .mobile-toggle span { display:block; width:23px; height:2px; background:#172239; }
+.aa-context-links { display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; align-items:center; justify-content:flex-end; background:#F5F0E6; color:#172239; border-bottom:1px solid #d7cdbb; padding:.15rem max(3vw,1rem); }
+.aa-context-links .aa-context-link { color:#172239; min-height:44px; display:flex; align-items:center; font:500 .9rem/1.4 var(--sans); text-decoration:underline; text-underline-offset:.2em; }
+@media(max-width:1100px) {
+  .aa-site-nav .aa-desktop-nav { display:none; }
+  .aa-site-nav .mobile-toggle { display:flex; }
+}
+@media(max-width:480px){ .aa-context-links { justify-content:flex-start; } }
+.mobile-overlay .mobile-menu-link,.mobile-overlay .mobile-menu-brand,.mobile-overlay .mobile-menu-cta { text-transform:none; letter-spacing:normal; }
+.mobile-overlay .mobile-menu-brand { color:#172239; }
