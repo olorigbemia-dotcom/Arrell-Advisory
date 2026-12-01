@@ -15,7 +15,7 @@
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),20000);
     try {
-      const response=await fetch('https://formsubmit.co/ajax/hello@arrelladvisory.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:controller.signal});
+      const response=await fetch('https://formsubmit.co/ajax/hello@arrelladvisory.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:controller.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
       if(!response.ok)throw new Error('Request failed');
       const result=await response.json();
       if(result.success!==true && result.success!=='true')throw new Error('Submission not accepted');
