@@ -279,3 +279,105 @@ body.theme-light{
 .theme-light .band-blue .ed-date,.theme-light .band-blue .dim-name{color:#E6E9EE}
 .theme-light .band-blue .disclose summary{color:#FFFFFF;border-color:rgba(245,240,230,.4)}
 .theme-light .band-blue .disclose summary:hover{background:rgba(184,148,95,.2);border-color:var(--gold)}
+
+/* ============================================================
+   AI Ready Leaders listing — the homepage visual system, scoped.
+
+   The page loads labs.css, which is 26 pages' worth of hard-coded dark
+   styling under .labs, so nothing there is edited. These rules override it
+   for this page only, via the .leaders.theme-light pair on <body>.
+   ============================================================ */
+body.leaders.theme-light{background:var(--bg);color:var(--text)}
+.leaders.theme-light .labs,.leaders.theme-light section{background:transparent}
+.leaders.theme-light .labwrap{max-width:1160px}
+.leaders.theme-light section{padding:clamp(4.5rem,9vw,7.5rem) 0}
+
+/* alternating rhythm, as on the homepage */
+.leaders.theme-light .leaders-who{background:var(--blue);color:#F0EDE6}
+.leaders.theme-light .leaders-who h2{color:#fff}
+.leaders.theme-light .leaders-who p{color:#D5D9E0}
+.leaders.theme-light .leaders-who .eyebrow{color:var(--gold)}
+.leaders.theme-light #workshops{background:var(--bg);border-top:none}
+.leaders.theme-light .leaders-facilitator{background:var(--blue);color:#F0EDE6}
+.leaders.theme-light .leaders-facilitator h2{color:#fff}
+.leaders.theme-light .leaders-facilitator p{color:#D5D9E0}
+.leaders.theme-light .leaders-facilitator .eyebrow{color:var(--gold)}
+.leaders.theme-light .leaders-facilitator a{color:#fff}
+.leaders.theme-light .faq{background:var(--bg)}
+
+/* ink and type on the ivory sections */
+.leaders.theme-light h1,.leaders.theme-light h2,.leaders.theme-light h3{font-family:var(--serif)}
+.leaders.theme-light #workshops h2,.leaders.theme-light .faq h2{color:var(--blue);font-weight:600}
+.leaders.theme-light #workshops .lead,.leaders.theme-light .faq p{color:var(--text-2)}
+.leaders.theme-light #workshops .eyebrow{color:var(--gold-ink)}
+.leaders.theme-light .faq details{border-bottom:1px solid rgba(23,34,57,.16)}
+.leaders.theme-light .faq summary{color:var(--blue)}
+
+/* workshop cards become white surfaces on ivory */
+.leaders.theme-light .labcard{background:#fff;border:1px solid rgba(23,34,57,.14);border-radius:10px}
+.leaders.theme-light .labcard h3{color:var(--blue)}
+.leaders.theme-light .labcard p{color:var(--text-2)}
+.leaders.theme-light .labcard .date{color:var(--gold-ink)!important}
+.leaders.theme-light .labcard .eyebrow{color:var(--gold-ink)}
+.leaders.theme-light .labcard .btn-primary{background:var(--blue);color:#fff;border-radius:4px}
+.leaders.theme-light .labcard .btn-primary:hover{background:#0f1829}
+.leaders.theme-light .leaders-filter label{color:var(--text-2)}
+.leaders.theme-light .leaders-filter select{background:#fff;color:var(--text);
+  border:1px solid rgba(23,34,57,.25);padding:.5rem .6rem;border-radius:4px;font:inherit}
+.leaders.theme-light #filter-status{color:var(--text-2)}
+.leaders.theme-light a:focus-visible,.leaders.theme-light button:focus-visible,
+.leaders.theme-light select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.leaders.theme-light .leaders-who :focus-visible,
+.leaders.theme-light .leaders-facilitator :focus-visible{outline-color:var(--gold)}
+
+/* ---- AI Ready Leaders: full-bleed hero -------------------------------
+   No card, no box, no square container: the photograph fills the hero and
+   the copy sits on an ivory scrim, matching the homepage treatment. The
+   source is a 1:1 frame, so object-fit keeps its proportions and the crop
+   is taken from the sides rather than stretching it. */
+.leaders.theme-light .labhero.leaders-bleed{
+  position:relative;isolation:isolate;overflow:hidden;border-bottom:none;
+  background:none;display:flex;align-items:center;
+  padding:clamp(9rem,13vw,11.5rem) 0 clamp(4.5rem,7vw,6.5rem)!important;
+  min-height:clamp(28rem,56vh,38rem)}
+.leaders-bleed-media{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.leaders-bleed-media img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.leaders-bleed-scrim{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(245,240,230,.97) 0%,rgba(245,240,230,.93) 32%,
+                  rgba(245,240,230,.72) 52%,rgba(245,240,230,.22) 76%,rgba(245,240,230,.05) 100%)}
+.leaders.theme-light .leaders-hero-copy{position:relative;max-width:1160px}
+.leaders.theme-light .leaders-bleed h1{color:var(--blue);font-weight:700;max-width:18ch}
+.leaders.theme-light .leaders-bleed h1 em{color:var(--gold-ink);font-style:normal;font-weight:700}
+.leaders.theme-light .leaders-bleed .lead{color:var(--text);max-width:40rem}
+.leaders.theme-light .leaders-bleed .eyebrow{color:var(--gold-ink)}
+.leaders.theme-light .leaders-bleed .tags{color:var(--text-2)}
+.leaders.theme-light .leaders-bleed .btn-primary{background:var(--blue);color:#fff;border-radius:4px}
+.leaders.theme-light .leaders-bleed .btn-primary:hover{background:#0f1829}
+@media(max-width:900px){
+  .leaders.theme-light .labhero.leaders-bleed{align-items:flex-end;min-height:30rem;
+    padding:7.5rem 0 3rem!important}
+  .leaders-bleed-media img{object-position:50% 32%}
+  .leaders-bleed-scrim{background:
+    linear-gradient(180deg,rgba(245,240,230,.45) 0%,rgba(245,240,230,.80) 40%,
+                    rgba(245,240,230,.97) 66%,rgba(245,240,230,1) 84%)}
+}
+
+/* labs.css styles this page's nav and footer for a dark background; on ivory
+   the brand mark measured 1.23:1 and the footer 1.49:1. */
+.leaders.theme-light .labnav{background:rgba(245,240,230,.94);
+  border-bottom:1px solid rgba(23,34,57,.12);backdrop-filter:saturate(1.1) blur(10px)}
+.leaders.theme-light .labnav .nav-brand-name{color:var(--blue)}
+.leaders.theme-light .labnav .nav-brand-type{color:var(--text-2)}
+.leaders.theme-light .labnavlinks a{color:var(--text-2)}
+.leaders.theme-light .labnavlinks a:hover{color:var(--blue)}
+.leaders.theme-light .labfooter{background:var(--near-black);color:#D7DAE0}
+.leaders.theme-light .labfooter a{color:#D7DAE0}
+.leaders.theme-light .skip-link:focus{background:#fff;color:var(--blue)}
+
+/* Links inside the ivory sections inherit labs.css's light gold (#E3C28F),
+   which measures 1.49:1 on ivory. */
+.leaders.theme-light #workshops a:not(.btn-primary),
+.leaders.theme-light .faq a,
+.leaders.theme-light .labhero a:not(.btn-primary){color:var(--blue);text-decoration:underline}
+.leaders.theme-light #workshops a:not(.btn-primary):hover,
+.leaders.theme-light .faq a:hover{color:var(--gold-ink)}
