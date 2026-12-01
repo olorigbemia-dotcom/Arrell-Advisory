@@ -46,120 +46,15 @@ function initReveals() {
   }
 }
 
-// Mobile navigation: one shared menu, independent of legacy per-page link lists.
-var aaMobileState = null;
-var aaMobileGroups = [
-  ['Training & workshops', [
-    ['AI Business Labs','/ai-workshops-springfield/'],
-    ['AI Ready Leaders','/ai-ready-leaders/'],
-    ['Organizational Training','/training']
-  ]],
-  ['Advisory & consulting', [
-    ['Advisory Services','/how-we-help'],
-    ['AI Readiness Assessment','/ai-transformation-readiness-assessment'],
-    ['Our Approach','/methodology']
-  ]],
-  ['Explore Arrell Advisory', [
-    ['Insights','/insights'],['Our Work','/our-work'],['About','/principal']
-  ]]
-];
-function aaNavPath(path) {
-  return path.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, '') || '/';
-}
-function aaMobileLink(label, href, className, arrow) {
-  var a = document.createElement('a');
-  a.href = href;
-  a.className = className;
-  a.textContent = label;
-  var here = aaNavPath(location.pathname), target = aaNavPath(href);
-  if (here === target) a.setAttribute('aria-current','page');
-  if (arrow) {
-    var icon = document.createElement('span');
-    icon.className = 'mobile-menu-arrow';
-    icon.setAttribute('aria-hidden','true');
-    icon.textContent = '›';
-    a.appendChild(icon);
-  }
-  return a;
-}
-function aaPrepareMobileMenu(menu) {
-  if (menu.classList.contains('mobile-menu-enhanced')) return;
-  var header = document.createElement('div');
-  header.className = 'mobile-menu-header';
-  var brand = aaMobileLink('Arrell Advisory','/','mobile-menu-brand',false);
-  brand.setAttribute('aria-label','Arrell Advisory — Home');
-  brand.style.textDecoration = 'none';
-  var close = document.createElement('button');
-  close.type = 'button';
-  close.className = 'mobile-close';
-  close.setAttribute('aria-label','Close navigation');
-  close.textContent = '×';
-  close.addEventListener('click',closeMobileMenu);
-  header.append(brand,close);
-  var scroll = document.createElement('div');
-  scroll.className = 'mobile-menu-scroll';
-  aaMobileGroups.forEach(function(group) {
-    var block = document.createElement('div');
-    block.className = 'mobile-menu-group';
-    var title = document.createElement('p');
-    title.className = 'mobile-menu-label';
-    title.textContent = group[0];
-    block.appendChild(title);
-    group[1].forEach(function(item) { block.appendChild(aaMobileLink(item[0],item[1],'mobile-menu-link',true)); });
-    scroll.appendChild(block);
-  });
-  var footer = document.createElement('div');
-  footer.className = 'mobile-menu-footer';
-  footer.appendChild(aaMobileLink('Book a Strategy Call','/strategy','mobile-menu-cta',false));
-  menu.replaceChildren(header,scroll,footer);
-  menu.classList.add('mobile-menu-enhanced');
-  menu.addEventListener('click',function(e) { if (e.target.closest('a[href]')) closeMobileMenu(false); });
-}
-function openMobileMenu() {
-  var menu = document.getElementById('mobileMenu');
-  if (!menu || aaMobileState) return;
-  aaPrepareMobileMenu(menu);
-  // The overlay must not inherit a transformed or clipped page container.
-  if (menu.parentNode !== document.body) document.body.appendChild(menu);
-  var toggle = document.querySelector('.mobile-toggle');
-  var siblings = Array.from(document.body.children).filter(function(el) { return el !== menu && !/^(SCRIPT|STYLE|LINK)$/.test(el.tagName); });
-  aaMobileState = { bodyOverflow: document.body.style.overflow, rootOverflow: document.documentElement.style.overflow, siblings: siblings.map(function(el){ return [el,el.inert]; }), toggle: toggle };
-  menu.inert = false;
-  menu.classList.add('active');
-  document.body.style.overflow = 'hidden';
-  document.documentElement.style.overflow = 'hidden';
-  if (toggle) toggle.setAttribute('aria-expanded','true');
-  aaMobileState.siblings.forEach(function(pair) { pair[0].inert = true; });
-  menu.querySelector('.mobile-menu-scroll').scrollTop = 0;
-  menu.querySelector('.mobile-close').focus({preventScroll:true});
-}
-function closeMobileMenu(restoreFocus) {
-  var menu = document.getElementById('mobileMenu');
-  if (!menu || !aaMobileState) return;
-  var state = aaMobileState;
-  aaMobileState = null;
-  state.siblings.forEach(function(pair) { pair[0].inert = pair[1]; });
-  document.body.style.overflow = state.bodyOverflow;
-  document.documentElement.style.overflow = state.rootOverflow;
-  menu.classList.remove('active');
-  menu.inert = true;
-  if (state.toggle) {
-    state.toggle.setAttribute('aria-expanded','false');
-    if (restoreFocus !== false && state.toggle.getClientRects().length) state.toggle.focus({preventScroll:true});
-  }
-}
-document.addEventListener('keydown',function(e) {
-  var menu = document.getElementById('mobileMenu');
-  if (!menu || !aaMobileState) return;
-  if (e.key === 'Escape') { e.preventDefault(); closeMobileMenu(); return; }
-  if (e.key !== 'Tab') return;
-  var items = menu.querySelectorAll('a[href],button:not([disabled])');
-  var first = items[0],last = items[items.length-1];
-  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-});
-window.addEventListener('resize',function() { if (window.innerWidth > 768 && aaMobileState) closeMobileMenu(false); });
-window.addEventListener('pageshow',function(e) { if (e.persisted && aaMobileState) closeMobileMenu(false); });
+// Shared navigation loads independently of analytics and workshop forms.
+window.openMobileMenu = function() { window.aaNavOpenRequested = true; };
+(function() {
+  if (document.querySelector('script[data-aa-navigation]')) return;
+  var script = document.createElement('script');
+  script.src = '/navigation.js?v=1';
+  script.setAttribute('data-aa-navigation','');
+  document.head.appendChild(script);
+})();
 
 /* ============================================================
    CURRENT PAGE MARKER
