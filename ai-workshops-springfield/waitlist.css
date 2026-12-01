@@ -190,3 +190,13 @@
   .business-labs-facilitator-grid { grid-template-columns: 1fr; }
   .g-recaptcha { transform: scale(.88); transform-origin: top left; width: max-content; margin-bottom: -.55rem; }
 }
+
+/* Required survey inputs. */
+.waitlist-form .required-mark { color: #b42318; font-weight: 700; }
+.waitlist-form .waitlist-options { border: 0; padding: 0; margin: 0; min-width: 0; }
+.waitlist-form .waitlist-options legend { padding: 0; font-weight: 500; line-height: 1.45; }
+.waitlist-form .waitlist-options .field-hint { margin: .25rem 0 .55rem; }
+.waitlist-form .waitlist-choice { display: flex; align-items: flex-start; gap: .6rem; margin: .45rem 0; min-height: 32px; font-size: .94rem; font-weight: 400; }
+.waitlist-form textarea { display: block; width: 100%; min-height: 6rem; margin-top: .28rem; padding: .57rem .7rem; border: 1px solid #737e8d; border-radius: .2rem; color: #172239; background: #fff; font: inherit; resize: vertical; }
+#wl-other-price-wrap { margin-top: .7rem; }
+#wl-other-price-wrap[hidden] { display: none; }

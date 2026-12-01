@@ -21,8 +21,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=1">
   <link rel="stylesheet" href="/light.css?v=4">
-  <link rel="stylesheet" href="/ai-workshops-springfield/waitlist.css?v=2">
-  <script src="/ai-workshops-springfield/waitlist.js?v=2" defer></script>
+  <link rel="stylesheet" href="/ai-workshops-springfield/waitlist.css?v=3">
+  <script src="/ai-workshops-springfield/waitlist.js?v=3" defer></script>
 <link rel="stylesheet" href="/navigation.css?v=1" data-aa-navigation-css><script src="/navigation.js?v=1" defer data-aa-navigation></script></head>
 <body class="theme-light business-labs">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -41,7 +41,7 @@
       <img class="workshop-hero-media" src="/img/business-labs-workshop.webp" alt="" width="1448" height="1086" fetchpriority="high" decoding="async">
       <div class="workshop-hero-scrim" aria-hidden="true"></div>
       <div class="sc business-labs-hero-copy">
-        <p class="eyebrow">January–March 2027 · Springfield, Missouri</p>
+        <p class="eyebrow">January–March 2027 · Springfield / Greene County, Missouri</p>
         <h1>AI Business Implementation Labs</h1>
         <p class="lead">Bring a real business task. Build an AI workflow you can use, with clear points for human review and approval.</p>
         <a class="btn-primary" href="#waitlist">Join the priority waitlist <span aria-hidden="true">↗</span></a>
@@ -77,39 +77,87 @@
       <div class="sc business-labs-signup-grid">
         <div>
           <h2 id="waitlist-title">Get priority access.</h2>
-          <p class="lead">Sign up once for updates about all three labs. You’ll get the schedule and a 48-hour window to register before registration opens to the public.</p>
-          <p>Joining the waitlist is free. You can choose which labs to attend when registration opens.</p>
+          <p class="lead">Registration opens in January 2027. Waitlist members receive a 48-hour priority registration window. Limited to 15 participants per lab.</p>
         </div>
         <div class="business-labs-form-card">
+          <noscript><p>Please enable JavaScript to join the waitlist, or contact hello@arrelladvisory.com.</p></noscript>
           <form class="waitlist-form" id="interest-form" method="post" action="https://assets.mailerlite.com/jsonp/1271838/forms/205672304752986108/subscribe">
             <div>
-              <label for="wl-name">Full name</label>
+              <label for="wl-name">Full name <span class="required-mark" aria-hidden="true">*</span></label>
               <input id="wl-name" name="fields[name]" autocomplete="name" maxlength="120" required>
             </div>
             <div>
-              <label for="wl-email">Email address</label>
+              <label for="wl-email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
               <input id="wl-email" name="fields[email]" type="email" autocomplete="email" maxlength="254" required>
             </div>
             <div>
-              <label for="wl-price">Reasonable investment per person <span class="field-hint">(optional)</span></label>
-              <p id="wl-price-help" class="field-hint">For one three-hour lab. Your answer helps us plan.</p>
-              <select id="wl-price" name="fields[lab_price]" aria-describedby="wl-price-help">
-                <option value="">Select a range</option>
+              <label for="wl-business">Business or organization name <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="wl-business" name="fields[lab_business]" autocomplete="organization" maxlength="160" placeholder="Enter N/A if not applicable" required>
+            </div>
+            <div>
+              <label for="wl-role">Which best describes you? <span class="required-mark" aria-hidden="true">*</span></label>
+              <select id="wl-role" name="fields[lab_role]" required>
+                <option value="">Select one</option>
+                <option>Small business owner</option>
+                <option>Entrepreneur or independent professional</option>
+                <option>Business manager or team leader</option>
+                <option>Business employee</option>
+                <option>Aspiring business owner</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <fieldset class="waitlist-options" data-required-group="topics">
+              <legend>Which workshops are you interested in? <span class="required-mark" aria-hidden="true">*</span></legend>
+              <p class="field-hint">Select all that apply.</p>
+              <label class="waitlist-choice"><input type="checkbox" name="choice_topics" value="Build Your AI-Powered Business Assistant"><span>Build Your AI-Powered Business Assistant</span></label>
+              <label class="waitlist-choice"><input type="checkbox" name="choice_topics" value="Build Your Automated Marketing System"><span>Build Your Automated Marketing System</span></label>
+              <label class="waitlist-choice"><input type="checkbox" name="choice_topics" value="Turn More Inquiries into Customers with AI"><span>Turn More Inquiries into Customers with AI</span></label>
+              <label class="waitlist-choice"><input type="checkbox" name="choice_topics" value="Other AI business workflows"><span>Other AI business workflows</span></label>
+            </fieldset>
+            <fieldset class="waitlist-options" data-required-group="days">
+              <legend>Which weekdays work best for you? <span class="required-mark" aria-hidden="true">*</span></legend>
+              <p class="field-hint">Select all that apply.</p>
+              <label class="waitlist-choice"><input type="checkbox" name="choice_days" value="Monday"><span>Monday</span></label>
+              <label class="waitlist-choice"><input type="checkbox" name="choice_days" value="Tuesday"><span>Tuesday</span></label>
+              <label class="waitlist-choice"><input type="checkbox" name="choice_days" value="Wednesday"><span>Wednesday</span></label>
+              <label class="waitlist-choice"><input type="checkbox" name="choice_days" value="Thursday"><span>Thursday</span></label>
+              <label class="waitlist-choice"><input type="checkbox" name="choice_days" value="Friday"><span>Friday</span></label>
+            </fieldset>
+            <fieldset class="waitlist-options" data-required-group="times">
+              <legend>What time of day works best for you? <span class="required-mark" aria-hidden="true">*</span></legend>
+              <p class="field-hint">Select all that apply.</p>
+              <label class="waitlist-choice"><input type="checkbox" name="choice_times" value="Morning"><span>Morning</span></label>
+              <label class="waitlist-choice"><input type="checkbox" name="choice_times" value="Afternoon"><span>Afternoon</span></label>
+              <label class="waitlist-choice"><input type="checkbox" name="choice_times" value="Evening"><span>Evening</span></label>
+            </fieldset>
+            <div>
+              <label for="wl-price">What are you willing to invest to have AI automate repetitive tasks? <span class="required-mark" aria-hidden="true">*</span></label>
+              <select id="wl-price" name="fields[lab_price]" required>
+                <option value="">Select an amount</option>
                 <option>$100–$189</option>
                 <option>$189–$399</option>
+                <option value="other">Other</option>
               </select>
+              <div id="wl-other-price-wrap" hidden>
+                <label for="wl-other-price">Enter a specific amount (USD) <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="wl-other-price" type="number" inputmode="decimal" min="0" step="0.01" disabled>
+              </div>
+            </div>
+            <div>
+              <label for="wl-task">What business task would you like AI to help simplify or automate? <span class="required-mark" aria-hidden="true">*</span></label>
+              <textarea id="wl-task" name="fields[lab_task]" rows="3" maxlength="1000" required></textarea>
             </div>
             <label class="waitlist-consent">
               <input type="checkbox" name="fields[lab_consent]" value="Agreed to Q1 2027 Business Labs email updates" required>
-              <span>I agree to receive email updates from Arrell Advisory about the Q1 Business Labs and priority registration. <strong>(required)</strong></span>
+              <span>I agree to receive email updates from Arrell Advisory about the Q1 Business Labs and priority registration. <span class="required-mark" aria-hidden="true">*</span></span>
             </label>
             <div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"></div>
             <input type="hidden" name="ml-submit" value="1">
             <input type="hidden" name="anticsrf" value="true">
-            <button class="btn-primary" type="submit">Join the waitlist</button>
+            <button class="btn-primary" type="submit" disabled>Join the waitlist</button>
           </form>
           <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite"></p>
-          <p class="waitlist-help"><a href="/privacy">Privacy policy</a> <span aria-hidden="true">·</span> <a href="https://preview.mailerlite.io/forms/1271838/205672304752986108/share">Open the hosted form</a></p>
+          <p class="waitlist-help"><a href="/privacy">Privacy policy</a></p>
         </div>
       </div>
     </section>
