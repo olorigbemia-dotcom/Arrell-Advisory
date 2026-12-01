@@ -200,3 +200,12 @@
 .waitlist-form textarea { display: block; width: 100%; min-height: 6rem; margin-top: .28rem; padding: .57rem .7rem; border: 1px solid #737e8d; border-radius: .2rem; color: #172239; background: #fff; font: inherit; resize: vertical; }
 #wl-other-price-wrap { margin-top: .7rem; }
 #wl-other-price-wrap[hidden] { display: none; }
+
+/* Practical attendance requirements. */
+.business-labs .business-labs-requirements { background: #fff; }
+.business-labs-requirements-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2rem); margin-top: 1.5rem; }
+.business-labs-requirements-grid article { border-top: 2px solid #B8945F; padding-top: .85rem; }
+.business-labs .business-labs-requirements-grid h3 { font-size: clamp(1.35rem, 2vw, 1.85rem); margin: .2rem 0 .6rem; }
+.business-labs-requirements-grid p { color: #303A43; }
+@media (max-width: 850px) { .business-labs-requirements-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .business-labs-requirements-grid { grid-template-columns: 1fr; } }

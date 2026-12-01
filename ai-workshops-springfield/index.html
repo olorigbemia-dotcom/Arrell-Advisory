@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=1">
   <link rel="stylesheet" href="/light.css?v=4">
-  <link rel="stylesheet" href="/ai-workshops-springfield/waitlist.css?v=4">
+  <link rel="stylesheet" href="/ai-workshops-springfield/waitlist.css?v=5">
   <script src="/ai-workshops-springfield/waitlist.js?v=3" defer></script>
 <link rel="stylesheet" href="/navigation.css?v=1" data-aa-navigation-css><script src="/navigation.js?v=1" defer data-aa-navigation></script></head>
 <body class="theme-light business-labs">
@@ -45,7 +45,7 @@
         <h1>AI Business Implementation Labs</h1>
         <p class="lead">Bring a real business task. Build an AI workflow you can use, with clear points for human review and approval.</p>
         <a class="btn-primary" href="#waitlist">Join the priority waitlist <span aria-hidden="true">↗</span></a>
-        <p class="business-labs-hero-facts">In person · Three hours per lab · No coding required</p>
+        <p class="business-labs-hero-facts">In person · Three hours per lab · No coding required<br>Laptop and paid AI subscription required</p>
       </div>
     </section>
 
@@ -68,6 +68,30 @@
             <p class="eyebrow">March 2027</p>
             <h3>Turn More Inquiries into Customers with AI</h3>
             <p>Have AI draft replies, track leads, and prepare customer follow-ups.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="requirements" class="business-labs-requirements" aria-labelledby="requirements-title">
+      <div class="sc">
+        <h2 id="requirements-title">Workshop requirements</h2>
+        <div class="business-labs-requirements-grid">
+          <article>
+            <h3>In-person attendance</h3>
+            <p>Springfield / Greene County, Missouri.</p>
+          </article>
+          <article>
+            <h3>Laptop required</h3>
+            <p>Bring your laptop for hands-on implementation.</p>
+          </article>
+          <article>
+            <h3>Paid AI subscription required</h3>
+            <p>An active, eligible paid AI subscription is required to build and test your AI workflows during the workshop.</p>
+          </article>
+          <article>
+            <h3>Three-hour practical workshop</h3>
+            <p>No coding or technical experience required.</p>
           </article>
         </div>
       </div>
@@ -152,6 +176,10 @@
               <label for="wl-task">What business task would you like AI to help simplify or automate? <span class="required-mark" aria-hidden="true">*</span></label>
               <textarea id="wl-task" name="fields[lab_task]" rows="3" maxlength="1000" required></textarea>
             </div>
+            <label class="waitlist-consent">
+              <input type="checkbox" name="fields[lab_requirements]" value="Acknowledged in-person attendance, laptop and paid AI subscription requirements" required>
+              <span>I understand that these are in-person workshops and that a laptop and an eligible paid AI subscription are required. <span class="required-mark" aria-hidden="true">*</span></span>
+            </label>
             <label class="waitlist-consent">
               <input type="checkbox" name="fields[lab_consent]" value="Agreed to Q1 2027 Business Labs email updates" required>
               <span>I agree to receive email updates from Arrell Advisory about the Q1 Business Labs and priority registration. <span class="required-mark" aria-hidden="true">*</span></span>
