@@ -381,3 +381,40 @@ body.leaders.theme-light{background:var(--bg);color:var(--text)}
 .leaders.theme-light .labhero a:not(.btn-primary){color:var(--blue);text-decoration:underline}
 .leaders.theme-light #workshops a:not(.btn-primary):hover,
 .leaders.theme-light .faq a:hover{color:var(--gold-ink)}
+
+/* ---- AI Ready Leaders hero: refinement -------------------------------
+   The hero is display:flex and .labwrap carries margin:auto, so the copy was
+   being centred as a flex item (margin-left computed to 370px at 1440).
+   It is now pinned left with a deliberate measure, as on the homepage. */
+.leaders.theme-light .labhero.leaders-bleed{justify-content:flex-start}
+.leaders.theme-light .leaders-hero-copy{
+  margin:0;width:100%;max-width:none;padding:0 6vw;
+  display:flex;flex-direction:column;align-items:flex-start}
+.leaders.theme-light .leaders-hero-copy > *{max-width:min(34rem,42vw)}
+.leaders.theme-light .leaders-bleed h1{max-width:min(16ch,42vw);margin-bottom:1.3rem}
+.leaders.theme-light .leaders-bleed .lead{max-width:min(32rem,40vw)}
+.leaders.theme-light .leaders-bleed .btn-primary{align-self:flex-start;max-width:none}
+
+/* A softer, more photographic transition: the left is lifted enough to carry
+   text, then falls away into the untouched photograph rather than sitting
+   under a white panel. */
+.leaders-bleed-scrim{background:
+  linear-gradient(95deg,
+    rgba(245,240,230,.92) 0%,
+    rgba(245,240,230,.84) 20%,
+    rgba(245,240,230,.60) 38%,
+    rgba(245,240,230,.26) 54%,
+    rgba(245,240,230,.06) 70%,
+    rgba(245,240,230,0) 84%)}
+
+/* A deeper, less dominant gold from the same ramp (hue 35.7deg), 6.46:1 on
+   ivory against the previous 5.41:1. Scoped to this page so the approved
+   homepage is untouched. */
+.leaders.theme-light{--gold-ink:#6A522F}
+
+@media(max-width:900px){
+  .leaders.theme-light .leaders-hero-copy > *,
+  .leaders.theme-light .leaders-bleed h1,
+  .leaders.theme-light .leaders-bleed .lead{max-width:none}
+  .leaders.theme-light .leaders-hero-copy{align-items:flex-start;text-align:left}
+}
