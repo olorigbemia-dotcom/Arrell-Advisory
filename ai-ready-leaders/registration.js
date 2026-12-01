@@ -14,7 +14,7 @@
   const heroLink=document.querySelector('[data-aa-hero-register]');
   const info=config[panel.dataset.aaRegistration]||{};
   const isOpen=panel.dataset.open==='true' && panel.dataset.date>=date;
-  if(!isOpen){if(closed){closed.hidden=false;closed.textContent=panel.dataset.date<date?'This workshop has concluded.':'Registration is not open for this workshop.';}if(fallback)fallback.hidden=true;if(link)link.hidden=true;if(heroLink){heroLink.href='/ai-ready-leaders/#workshops';heroLink.textContent='Explore open workshops';}return;}
+  if(!isOpen){const heading=panel.querySelector('h2');if(heading)heading.textContent=panel.dataset.date<date?'This workshop has concluded.':'Registration is not open';if(closed){closed.hidden=true;}if(fallback)fallback.hidden=true;if(link)link.hidden=true;if(heroLink){heroLink.href='/ai-ready-leaders/#workshops';heroLink.textContent='Explore open workshops';}return;}
   let target='';
   if(panel.dataset.kind==='Free')target=safeURL(info.formUrl);
   if(panel.dataset.kind==='Paid'){
