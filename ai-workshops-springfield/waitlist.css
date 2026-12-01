@@ -111,7 +111,7 @@
 .waitlist-form[hidden] { display: none; }
 .waitlist-form label { display: block; font-weight: 500; line-height: 1.45; }
 .waitlist-form .field-hint { color: var(--text-2); font-size: .88rem; font-weight: 400; }
-.waitlist-form input:not([type="checkbox"]):not([type="hidden"]),
+ .waitlist-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
 .waitlist-form select {
   display: block;
   width: 100%;
@@ -127,7 +127,7 @@
 
 .business-labs .business-labs-form-card :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .waitlist-form .waitlist-consent { display: flex; align-items: flex-start; gap: .6rem; font-size: .94rem; }
-.waitlist-form input[type="checkbox"] { flex: 0 0 auto; width: 1.22rem; height: 1.22rem; margin-top: .12rem; accent-color: var(--blue); }
+.waitlist-form input[type="checkbox"], .waitlist-form input[type="radio"] { flex: 0 0 auto; width: 1.22rem; height: 1.22rem; margin-top: .12rem; accent-color: var(--blue); }
 .waitlist-form .btn-primary { justify-self: start; text-align: left; }
 .waitlist-form button:disabled { cursor: wait; opacity: .65; }
 .waitlist-status:not(:empty) { border-left: 3px solid var(--gold); padding-left: .7rem; margin-top: .9rem; }
