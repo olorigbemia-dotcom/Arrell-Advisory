@@ -155,3 +155,10 @@ body.theme-light{
 .theme-light .band-blue .training-tile h3{color:#fff}
 .theme-light .band-blue .training-tile p{color:#D5D9E0}
 .theme-light .band-blue .training-tile .eyebrow{color:var(--gold)}
+
+/* Small screens: crop the sides only, never the height. This keeps Dr. Adetayo
+   the focal point at phone width while leaving the full frame vertically
+   intact, including the photographer's credit line. */
+@media(max-width:900px){
+  .hero-figure img{aspect-ratio:4/3;object-fit:cover;object-position:47% center}
+}
