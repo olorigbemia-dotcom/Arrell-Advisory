@@ -19,7 +19,11 @@
       if(!response.ok)throw new Error('Request failed');
       const result=await response.json();
       if(result.success!==true && result.success!=='true')throw new Error('Submission not accepted');
-      status.textContent='Thank you. Your inquiry has been sent. Arrell will follow up to arrange a conversation. A call has not been booked yet.';
+      status.textContent='Thank you. Your inquiry has been sent. Choose a time for your 30-minute AI Strategy Consultation.';
+      const bookingLink=document.createElement('a');
+      bookingLink.href='https://calendly.com/arrelladvisory/strategy';
+      bookingLink.textContent='Choose a time for your strategy call';
+      status.append(document.createElement('br'),bookingLink);
       if(typeof aaTrack==='function')aaTrack('introductory_call_inquiry',{support:data.desired_support});
       form.reset();
     } catch(error) {
