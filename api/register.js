@@ -59,7 +59,7 @@ const MARKETING_WORDING_NO = 'Not requested';
  * acknowledgement of what taking part demands, the other is email consent.
  * These must stay identical to the labels on the waiting-list page. */
 const LAB_REQUIREMENTS_WORDING =
-  'Acknowledged in-person attendance, laptop and paid AI subscription requirements';
+  'Acknowledged in-person attendance, laptop and AI subscription fee requirements';
 const LAB_CONSENT_WORDING =
   'Agreed to Q1 2027 Business Labs email updates';
 

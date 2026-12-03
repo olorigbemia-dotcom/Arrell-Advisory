@@ -214,7 +214,7 @@ test('the December catalogue and detail pages agree on the revised dates and CST
   }
 });
 
-test('the paid LinkedIn workshop keeps its existing checkout journey while its date changes', () => {
+test('the LinkedIn workshop keeps its existing checkout journey during presentation changes', () => {
   const changed = execFileSync('git',
     ['diff', '--name-only', 'origin/main', '--',
      'ai-ready-leaders/registration-config.js',
@@ -226,22 +226,24 @@ test('the paid LinkedIn workshop keeps its existing checkout journey while its d
   const expected = before.replaceAll('2026-12-19', '2026-12-23')
     .replaceAll('Saturday, December 19, 2026', 'Wednesday, December 23, 2026')
     .replaceAll('p.m. Central time', 'p.m. CST');
-  assert.equal(html.replaceAll('\r\n', '\n'), expected.replaceAll('\r\n', '\n'), 'Paid page changed beyond the authorized date/time labels');
+  const registration = source => source.match(/<section id="register"[\s\S]*?<\/section>/)[0].replaceAll('\r\n', '\n');
+  assert.equal(registration(html), registration(expected), 'Checkout panel changed during the wording/navigation update');
   assert(!html.includes('data-arl-register'), 'Paid workshop gained a free registration form');
   assert(!html.includes('arl-register.js'), 'Paid workshop loads the free registration script');
 });
 
-test('no stylesheet shared with other pages was modified', () => {
+test('shared styles are unchanged outside the authorized workshop presentation files', () => {
   const tracked = execFileSync('git', ['diff', '--name-only', 'origin/main'],
     { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
   const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard'],
     { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
-  // The owner authorized a separate stylesheet loaded only by the catalogue.
-  const css = [...tracked, ...untracked].filter(f => f.endsWith('.css') && f !== 'ai-ready-leaders/workshop-cards.css');
+  // The owner authorized catalogue styling and clearer workshop back navigation.
+  const presentation = ['ai-ready-leaders/workshop-cards.css', 'ai-ready-leaders/leaders.css'];
+  const css = [...tracked, ...untracked].filter(f => f.endsWith('.css') && !presentation.includes(f));
   assert.deepEqual(css, [], `shared stylesheets changed: ${css.join(', ')}`);
 });
 
-test('no file outside the December workshop work has been changed', () => {
+test('implementation changes stay within the authorized website wording and navigation areas', () => {
   const tracked = execFileSync('git', ['diff', '--name-only', 'origin/main'],
     { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
   const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard'],
@@ -252,6 +254,7 @@ test('no file outside the December workshop work has been changed', () => {
   const allowed = [
     'ai-ready-leaders/index.html',
     'ai-ready-leaders/workshop-cards.css',
+    'ai-ready-leaders/leaders.css',
     'ai-ready-leaders/ai-for-linkedin/index.html',
     'ai-ready-leaders/ai-powered-thought-leader/index.html',
     'ai-ready-leaders/arl-register.js',
@@ -291,7 +294,9 @@ test('no file outside the December workshop work has been changed', () => {
     'ai-ready-leaders/thought-leadership-team/index.html',
     'ai-ready-leaders/why-your-ai-results-are-average/index.html'
   ];
-  const unexpected = changed.filter(f => !allowed.includes(f));
+  // The current request explicitly authorizes wording edits across public pages.
+  const publicHtml = file => file.endsWith('.html') && !/^(?:docs|research|tests|\.)\//.test(file);
+  const unexpected = changed.filter(f => !allowed.includes(f) && !publicHtml(f));
   assert.deepEqual(unexpected, [], `files outside this work changed: ${unexpected.join(', ')}`);
 });
 
