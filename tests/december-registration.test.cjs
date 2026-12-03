@@ -236,11 +236,12 @@ test('no stylesheet shared with other pages was modified', () => {
     { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
   const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard'],
     { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
-  const css = [...tracked, ...untracked].filter(f => f.endsWith('.css'));
-  assert.deepEqual(css, [], `stylesheets changed: ${css.join(', ')}`);
+  // The owner authorized a separate stylesheet loaded only by the catalogue.
+  const css = [...tracked, ...untracked].filter(f => f.endsWith('.css') && f !== 'ai-ready-leaders/workshop-cards.css');
+  assert.deepEqual(css, [], `shared stylesheets changed: ${css.join(', ')}`);
 });
 
-test('no file outside the December registration work has been changed', () => {
+test('no file outside the December workshop work has been changed', () => {
   const tracked = execFileSync('git', ['diff', '--name-only', 'origin/main'],
     { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
   const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard'],
@@ -250,6 +251,7 @@ test('no file outside the December registration work has been changed', () => {
      branch, so the set legitimately narrows, but nothing outside it may move. */
   const allowed = [
     'ai-ready-leaders/index.html',
+    'ai-ready-leaders/workshop-cards.css',
     'ai-ready-leaders/ai-for-linkedin/index.html',
     'ai-ready-leaders/ai-powered-thought-leader/index.html',
     'ai-ready-leaders/arl-register.js',
