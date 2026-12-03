@@ -29,13 +29,13 @@ const WORKSHOPS = {
     kind: 'workshop',
     groupId: '205820542965516161',
     name: "The AI-Powered Thought Leader: What's Now Possible?",
-    closesAt: Date.UTC(2026, 11, 8, 20, 0, 0)
+    closesAt: Date.UTC(2026, 11, 11, 20, 0, 0)
   },
   'linkedin-profile-discovery': {
     kind: 'workshop',
     groupId: '205820543329372044',
     name: 'Is Your LinkedIn Profile Working for You?',
-    closesAt: Date.UTC(2026, 11, 11, 20, 0, 0)
+    closesAt: Date.UTC(2026, 11, 15, 20, 0, 0)
   },
   /* Joining this list is not a place in a lab. No cutoff: the list stays open
      until registration opens, and that date is not set here. */

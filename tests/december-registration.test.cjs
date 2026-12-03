@@ -1,4 +1,4 @@
-/* Static guarantees for the December 8 and December 11 registration pages.
+/* Static guarantees for the December 11 and December 15 registration pages.
  * These assert the shape of what ships, independently of any browser run. */
 const assert = require('node:assert/strict');
 const test = require('node:test');
@@ -10,8 +10,8 @@ const root = path.resolve(__dirname, '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 
 const PAGES = [
-  { slug: 'ai-powered-thought-leader', closes: '2026-12-08T20:00:00Z' },
-  { slug: 'linkedin-profile-discovery', closes: '2026-12-11T20:00:00Z' }
+  { slug: 'ai-powered-thought-leader', closes: '2026-12-11T20:00:00Z' },
+  { slug: 'linkedin-profile-discovery', closes: '2026-12-15T20:00:00Z' }
 ];
 const pagePath = slug => `ai-ready-leaders/${slug}/index.html`;
 const AIUSI_ACCOUNT = '1271838';
@@ -45,8 +45,8 @@ test('a group id never appears in anything the browser downloads', () => {
   const sources = [read('ai-ready-leaders/arl-register.js'),
     ...PAGES.map(p => read(pagePath(p.slug)))];
   for (const src of sources) {
-    assert(!src.includes('205820542965516161'), 'December 8 group id is exposed');
-    assert(!src.includes('205820543329372044'), 'December 11 group id is exposed');
+    assert(!src.includes('205820542965516161'), 'Thought Leader group id is exposed');
+    assert(!src.includes('205820543329372044'), 'LinkedIn discovery group id is exposed');
   }
 });
 
@@ -191,16 +191,44 @@ test('the AIUSI integration and account are untouched by this work', () => {
     'the Business Labs page still posts to MailerLite directly');
 });
 
-test('the December 19 journey is untouched', () => {
+test('the December catalogue and detail pages agree on the revised dates and CST start time', () => {
+  const schedule = [
+    { slug: 'ai-powered-thought-leader', date: '2026-12-11', label: 'Friday, December 11, 2026', time: '1:00–2:00 p.m. CST' },
+    { slug: 'linkedin-profile-discovery', date: '2026-12-15', label: 'Tuesday, December 15, 2026', time: '1:00–2:00 p.m. CST' },
+    { slug: 'ai-for-linkedin', date: '2026-12-23', label: 'Wednesday, December 23, 2026', time: '1:00–4:00 p.m. CST' }
+  ];
+  const catalogue = read('ai-ready-leaders/index.html');
+  const cards = [...catalogue.matchAll(/<article\b[^>]*\bdata-workshop\b[^>]*>[\s\S]*?<\/article>/g)].map(match => match[0]);
+  for (const { slug, date, label, time } of schedule) {
+    const card = cards.find(source => source.includes(`/ai-ready-leaders/${slug}/`));
+    assert(card, `${slug}: catalogue card missing`);
+    for (const source of [card, read(pagePath(slug))]) {
+      assert(source.includes(`data-date="${date}"`), `${slug}: date-based visibility is stale`);
+      assert(source.includes(label), `${slug}: displayed date or weekday differs`);
+      assert(source.includes(time), `${slug}: displayed start time/timezone differs`);
+    }
+  }
+  const handler = require(path.join(root, 'api/register.js'));
+  for (const { slug, closes } of PAGES) {
+    assert.equal(handler.WORKSHOPS[slug].closesAt, Date.parse(closes), `${slug}: server and form cutoffs differ`);
+  }
+});
+
+test('the paid LinkedIn workshop keeps its existing checkout journey while its date changes', () => {
   const changed = execFileSync('git',
     ['diff', '--name-only', 'origin/main', '--',
-     'ai-ready-leaders/ai-for-linkedin', 'ai-ready-leaders/registration-config.js',
+     'ai-ready-leaders/registration-config.js',
      'ai-ready-leaders/registration.js'],
     { cwd: root, encoding: 'utf8' }).trim();
-  assert.equal(changed, '', `December 19 or shared registration config changed:\n${changed}`);
+  assert.equal(changed, '', `Shared registration config changed:\n${changed}`);
   const html = read('ai-ready-leaders/ai-for-linkedin/index.html');
-  assert(!html.includes('data-arl-register'), 'December 19 gained a registration form');
-  assert(!html.includes('arl-register.js'), 'December 19 loads the registration script');
+  const before = execFileSync('git', ['show', 'origin/main:ai-ready-leaders/ai-for-linkedin/index.html'], { cwd: root, encoding: 'utf8' });
+  const expected = before.replaceAll('2026-12-19', '2026-12-23')
+    .replaceAll('Saturday, December 19, 2026', 'Wednesday, December 23, 2026')
+    .replaceAll('p.m. Central time', 'p.m. CST');
+  assert.equal(html.replaceAll('\r\n', '\n'), expected.replaceAll('\r\n', '\n'), 'Paid page changed beyond the authorized date/time labels');
+  assert(!html.includes('data-arl-register'), 'Paid workshop gained a free registration form');
+  assert(!html.includes('arl-register.js'), 'Paid workshop loads the free registration script');
 });
 
 test('no stylesheet shared with other pages was modified', () => {
@@ -221,10 +249,13 @@ test('no file outside the December registration work has been changed', () => {
   /* An allowlist rather than an exact list: this work spans more than one
      branch, so the set legitimately narrows, but nothing outside it may move. */
   const allowed = [
+    'ai-ready-leaders/index.html',
+    'ai-ready-leaders/ai-for-linkedin/index.html',
     'ai-ready-leaders/ai-powered-thought-leader/index.html',
     'ai-ready-leaders/arl-register.js',
     'ai-ready-leaders/linkedin-profile-discovery/index.html',
     'api/register.js',
+    'docs/AI_READY_LEADERS_RELEASE.md',
     'tests/december-registration.test.cjs',
     'tests/photography.test.cjs',
     'tests/registration-api.test.cjs',

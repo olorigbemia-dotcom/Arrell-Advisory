@@ -8,8 +8,8 @@ const path = require('node:path');
 const handlerPath = path.resolve(__dirname, '../api/register.js');
 const handler = require(handlerPath);
 
-const DEC8_GROUP = '205820542965516161';
-const DEC11_GROUP = '205820543329372044';
+const THOUGHT_LEADER_GROUP = '205820542965516161';
+const LINKEDIN_PROFILE_GROUP = '205820543329372044';
 const AIUSI_ACCOUNT = '1271838';
 
 const ENV = {
@@ -94,27 +94,27 @@ async function run(req, opts = {}) {
            resend: calls.find(c => c.url.includes('api.resend.com')) };
 }
 
-test('December 8 registration lands in the December 8 group only', async () => {
+test('Thought Leader registration lands in its original group only', async () => {
   const { res, ml } = await run(makeReq('POST', VALID));
   assert.equal(res.statusCode, 200);
   assert.deepEqual(res.body, { ok: true, status: 'registered', emailSent: true });
   const sent = JSON.parse(ml.body);
-  assert.deepEqual(sent.groups, [DEC8_GROUP]);
+  assert.deepEqual(sent.groups, [THOUGHT_LEADER_GROUP]);
   assert.equal(sent.groups.length, 1);
 });
 
-test('December 11 registration lands in the December 11 group only', async () => {
+test('LinkedIn profile registration lands in its original group only', async () => {
   const { ml } = await run(makeReq('POST',
     Object.assign({}, VALID, { workshop: 'linkedin-profile-discovery' })));
   const sent = JSON.parse(ml.body);
-  assert.deepEqual(sent.groups, [DEC11_GROUP]);
+  assert.deepEqual(sent.groups, [LINKEDIN_PROFILE_GROUP]);
 });
 
 test('a group id supplied by the caller is ignored; only the slug decides', async () => {
   const { ml } = await run(makeReq('POST',
     Object.assign({}, VALID, { groups: ['999'], groupId: '999', group: '999' })));
   const sent = JSON.parse(ml.body);
-  assert.deepEqual(sent.groups, [DEC8_GROUP]);
+  assert.deepEqual(sent.groups, [THOUGHT_LEADER_GROUP]);
 });
 
 test('the AIUSI account and its ids are never used', async () => {
@@ -230,10 +230,10 @@ test('the confirmation is sent only after MailerLite accepts, with the right sen
 });
 
 test('the confirmation names the right workshop and promises no joining details', async () => {
-  const dec8 = await run(makeReq('POST', VALID));
-  const dec11 = await run(makeReq('POST',
+  const thoughtLeader = await run(makeReq('POST', VALID));
+  const linkedinProfile = await run(makeReq('POST',
     Object.assign({}, VALID, { workshop: 'linkedin-profile-discovery' })));
-  const a = JSON.parse(dec8.resend.body), b = JSON.parse(dec11.resend.body);
+  const a = JSON.parse(thoughtLeader.resend.body), b = JSON.parse(linkedinProfile.resend.body);
   assert(a.text.includes("The AI-Powered Thought Leader: What's Now Possible?"));
   assert(b.text.includes('Is Your LinkedIn Profile Working for You?'));
   assert(!a.text.includes('Is Your LinkedIn Profile'), 'workshop names crossed over');
@@ -247,7 +247,7 @@ test('the confirmation names the right workshop and promises no joining details'
 
 test('an already-registered participant is told, and gets no second email', async () => {
   const { res, resend, ml } = await run(makeReq('POST', VALID),
-    { existingGroups: [DEC8_GROUP] });
+    { existingGroups: [THOUGHT_LEADER_GROUP] });
   assert.equal(res.statusCode, 200);
   assert.deepEqual(res.body, { ok: true, status: 'already_registered', emailSent: false });
   assert.equal(resend, undefined, 'duplicate confirmation sent');
@@ -255,9 +255,9 @@ test('an already-registered participant is told, and gets no second email', asyn
 });
 
 test('being in another workshop group does not count as already registered', async () => {
-  const { res, ml } = await run(makeReq('POST', VALID), { existingGroups: [DEC11_GROUP] });
+  const { res, ml } = await run(makeReq('POST', VALID), { existingGroups: [LINKEDIN_PROFILE_GROUP] });
   assert.equal(res.body.status, 'registered');
-  assert.deepEqual(JSON.parse(ml.body).groups, [DEC8_GROUP]);
+  assert.deepEqual(JSON.parse(ml.body).groups, [THOUGHT_LEADER_GROUP]);
 });
 
 test('repeated submissions reuse one idempotency key, per workshop and address', async () => {
@@ -282,35 +282,50 @@ test('the email address is matched case-insensitively for idempotency', async ()
   assert.equal(a.resend.headers['Idempotency-Key'], b.resend.headers['Idempotency-Key']);
 });
 
-test('registration closes at 2:00 p.m. Central on the day of each workshop', async () => {
+test('rescheduled registrations stay open beyond the old dates and close at the new session ends', async () => {
   const cases = [
-    ['ai-powered-thought-leader', Date.UTC(2026, 11, 8, 19, 59, 0), true,  'one minute before'],
-    ['ai-powered-thought-leader', Date.UTC(2026, 11, 8, 20, 1, 0),  false, 'one minute after'],
-    ['linkedin-profile-discovery', Date.UTC(2026, 11, 11, 19, 59, 0), true,  'one minute before'],
-    ['linkedin-profile-discovery', Date.UTC(2026, 11, 11, 20, 1, 0),  false, 'one minute after']
+    ['ai-powered-thought-leader', Date.UTC(2026, 11, 8, 20, 1, 0), true, 'after the former December 8 cutoff'],
+    ['ai-powered-thought-leader', Date.UTC(2026, 11, 11, 19, 59, 0), true, 'one minute before the December 11 cutoff'],
+    ['ai-powered-thought-leader', Date.UTC(2026, 11, 11, 20, 0, 0), true, 'exactly at the December 11 cutoff'],
+    ['ai-powered-thought-leader', Date.UTC(2026, 11, 11, 20, 0, 0) + 1, false, 'immediately after the December 11 cutoff'],
+    ['linkedin-profile-discovery', Date.UTC(2026, 11, 11, 20, 1, 0), true, 'after the former December 11 cutoff'],
+    ['linkedin-profile-discovery', Date.UTC(2026, 11, 15, 19, 59, 0), true, 'one minute before the December 15 cutoff'],
+    ['linkedin-profile-discovery', Date.UTC(2026, 11, 15, 20, 0, 0), true, 'exactly at the December 15 cutoff'],
+    ['linkedin-profile-discovery', Date.UTC(2026, 11, 15, 20, 0, 0) + 1, false, 'immediately after the December 15 cutoff']
   ];
   for (const [workshop, now, open, label] of cases) {
-    const { res, ml } = await run(makeReq('POST', Object.assign({}, VALID, { workshop })), { now });
+    const { res, ml, calls } = await run(makeReq('POST', Object.assign({}, VALID, { workshop })), { now });
     if (open) {
       assert.equal(res.statusCode, 200, `${workshop} ${label} should be open`);
+      assert(ml, `${workshop} ${label} should record the registration`);
     } else {
       assert.equal(res.statusCode, 410, `${workshop} ${label} should be closed`);
       assert.equal(res.body.error, 'registration_closed');
-      assert.equal(ml, undefined, 'registered after the cutoff');
+      assert.equal(calls.length, 0, 'a closed registration must not call either upstream service');
     }
   }
 });
 
-test('the cutoff does not depend on the server timezone', async () => {
+test('the rescheduled cutoffs do not depend on the server timezone', async () => {
   const saved = process.env.TZ;
-  const results = [];
-  for (const tz of ['UTC', 'America/Chicago', 'Asia/Tokyo', 'Pacific/Kiritimati']) {
-    process.env.TZ = tz;
-    const { res } = await run(makeReq('POST', VALID), { now: Date.UTC(2026, 11, 8, 20, 1, 0) });
-    results.push(res.statusCode);
+  const cases = [
+    ['ai-powered-thought-leader', Date.UTC(2026, 11, 8, 20, 1, 0), 200],
+    ['ai-powered-thought-leader', Date.UTC(2026, 11, 11, 20, 0, 0) + 1, 410],
+    ['linkedin-profile-discovery', Date.UTC(2026, 11, 11, 20, 1, 0), 200],
+    ['linkedin-profile-discovery', Date.UTC(2026, 11, 15, 20, 0, 0) + 1, 410]
+  ];
+  try {
+    for (const tz of ['UTC', 'America/Chicago', 'Asia/Tokyo', 'Pacific/Kiritimati']) {
+      process.env.TZ = tz;
+      for (const [workshop, now, expected] of cases) {
+        const { res } = await run(makeReq('POST', Object.assign({}, VALID, { workshop })), { now });
+        assert.equal(res.statusCode, expected, `${workshop}: cutoff shifted in ${tz}`);
+      }
+    }
+  } finally {
+    if (saved === undefined) delete process.env.TZ;
+    else process.env.TZ = saved;
   }
-  process.env.TZ = saved;
-  assert.deepEqual(results, [410, 410, 410, 410], 'cutoff shifted with the timezone');
 });
 
 test('OPTIONS preflight is answered for an allowed origin', async () => {
@@ -550,7 +565,7 @@ test('the participant-facing response shape is unchanged across every delivery o
     [{ resendOk: false }, { ok: true, status: 'registered', emailSent: false }],
     [{ resendThrows: true }, { ok: true, status: 'registered', emailSent: false }],
     [{ env: { RESEND_API_KEY: '' } }, { ok: true, status: 'registered', emailSent: false }],
-    [{ existingGroups: [DEC8_GROUP] }, { ok: true, status: 'already_registered', emailSent: false }]
+    [{ existingGroups: [THOUGHT_LEADER_GROUP] }, { ok: true, status: 'already_registered', emailSent: false }]
   ];
   for (const [opts, expected] of outcomes) {
     const { res } = await run(makeReq('POST', VALID), opts);
@@ -614,7 +629,7 @@ test('a waiting-list signup is active, so no confirmation link is required', asy
 
 test('a caller cannot steer a waiting-list signup into another group', async () => {
   const { ml } = await run(makeReq('POST',
-    Object.assign({}, LAB_VALID, { groups: [DEC8_GROUP], groupId: DEC8_GROUP })));
+    Object.assign({}, LAB_VALID, { groups: [THOUGHT_LEADER_GROUP], groupId: THOUGHT_LEADER_GROUP })));
   assert.deepEqual(JSON.parse(ml.body).groups, [LAB_GROUP]);
 });
 
@@ -788,7 +803,7 @@ test('someone already on the waiting list is told, and gets no second email', as
 });
 
 test('being registered for a December workshop does not count as being on the waiting list', async () => {
-  const { res, ml } = await run(makeReq('POST', LAB_VALID), { existingGroups: [DEC8_GROUP] });
+  const { res, ml } = await run(makeReq('POST', LAB_VALID), { existingGroups: [THOUGHT_LEADER_GROUP] });
   assert.equal(res.body.status, 'registered');
   assert.deepEqual(JSON.parse(ml.body).groups, [LAB_GROUP]);
 });
