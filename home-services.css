@@ -12,37 +12,57 @@
 .home-explore-grid span{font-weight:500;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:850px){.home-audience-tiles.training-tiles,.home-explore-grid{grid-template-columns:1fr}.home-labs-feature{align-items:flex-start;flex-direction:column}}
 
-/* Homepage advisory introduction */
+/* Homepage photographic advisory introduction */
 .aa-home main > .advisory-hero {
-  padding: clamp(5.5rem, 8vw, 8rem) 6vw clamp(3rem, 6vw, 5rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--aa-navy);
+  padding: clamp(7rem, 11vw, 10rem) 6vw clamp(4rem, 7vw, 6rem);
 }
-.advisory-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
+.advisory-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
 }
+.advisory-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(10,15,25,.96) 0%, rgba(10,15,25,.89) 42%, rgba(10,15,25,.48) 68%, rgba(10,15,25,.22) 100%);
+}
+.advisory-hero-grid { width: 100%; }
+.advisory-hero-copy { max-width: 39rem; }
 .aa-home .advisory-hero h1 {
   margin: .6rem 0 1.2rem;
   max-width: 19ch;
-  font: 600 clamp(2.8rem, 4.5vw, 4.6rem)/1.02 var(--serif);
+  font: 600 clamp(2.8rem, 4.5vw, 4.6rem)/1.06 var(--serif);
   letter-spacing: -.025em;
-  color: var(--blue);
+  color: var(--aa-paper);
 }
-.advisory-hero .lead { max-width: 51ch; }
-.advisory-hero .inline-link { text-underline-offset: .2em; }
-.advisory-principal { margin: 0; }
-.advisory-principal img { display: block; width: 100%; height: auto; }
-.advisory-principal figcaption {
-  padding: 1rem 0 0;
-  color: var(--text);
-  font-size: 1rem;
+.aa-home .advisory-hero h1 em,
+.aa-home .advisory-hero .eyebrow { color: #e3c28f; }
+.aa-home .advisory-hero .lead { max-width: 51ch; color: var(--aa-paper); }
+.aa-home .advisory-hero .inline-link { color: var(--aa-paper); text-underline-offset: .2em; }
+.aa-home .advisory-hero .inline-link:hover { color: #e3c28f; }
+.aa-home .advisory-hero .btn-primary { background: #e3c28f; border-color: #e3c28f; color: var(--aa-navy); }
+.aa-home .advisory-hero .btn-primary:hover { background: #f0ce9c; border-color: #f0ce9c; }
+.aa-home .advisory-hero :focus-visible { outline-color: #e3c28f; }
+.aa-home .advisory-about {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
 }
-.advisory-principal strong { font: 600 1.5rem/1.2 var(--serif); color: var(--blue); }
-.advisory-principal p { margin: .4rem 0; }
+.aa-home .advisory-about img { width: 100%; height: auto; }
 @media (max-width: 800px) {
-  .advisory-hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .advisory-principal { max-width: 34rem; }
+  .aa-home main > .advisory-hero { padding: 7rem 6vw 3.5rem; }
+  .advisory-hero-image { object-position: 65% center; }
+  .advisory-hero::after { background: rgba(10,15,25,.82); }
+  .aa-home .advisory-about { grid-template-columns: minmax(0, 1fr); }
 }
 
 .advisory-practice { background: #fff; }
