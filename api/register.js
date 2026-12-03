@@ -4,6 +4,10 @@
  * this cross-origin. Every secret stays here, in Vercel environment variables:
  * nothing in this file, the repository, the browser, or any response body.
  *
+ * Serves two journeys, told apart by the slug the browser sends:
+ *   workshop     - a December AI Ready Leaders workshop registration
+ *   waiting-list - the Business Labs priority waiting list
+ *
  * Flow: validate the request -> resolve the group from a fixed allowlist -> add
  * the subscriber to MailerLite -> send the Resend confirmation. A failure before
  * MailerLite accepts the registration never sends an email, and a Resend failure
@@ -22,14 +26,23 @@ const RESEND_API = 'https://api.resend.com/emails';
  * CST being UTC-6), so the cutoff does not depend on the server's timezone. */
 const WORKSHOPS = {
   'ai-powered-thought-leader': {
+    kind: 'workshop',
     groupId: '205820542965516161',
     name: "The AI-Powered Thought Leader: What's Now Possible?",
     closesAt: Date.UTC(2026, 11, 8, 20, 0, 0)
   },
   'linkedin-profile-discovery': {
+    kind: 'workshop',
     groupId: '205820543329372044',
     name: 'Is Your LinkedIn Profile Working for You?',
     closesAt: Date.UTC(2026, 11, 11, 20, 0, 0)
+  },
+  /* Joining this list is not a place in a lab. No cutoff: the list stays open
+     until registration opens, and that date is not set here. */
+  'business-labs-waiting-list': {
+    kind: 'waiting-list',
+    groupId: '205820544640092095',
+    name: 'AI Business Implementation Labs'
   }
 };
 
@@ -42,7 +55,27 @@ const MARKETING_WORDING_YES =
   'Agreed to occasional email updates from Arrell Advisory';
 const MARKETING_WORDING_NO = 'Not requested';
 
-const MAX = { name: 120, email: 254, role: 160, goal: 600 };
+/* Business Labs. Both checkboxes are required and recorded separately: one is
+ * acknowledgement of what taking part demands, the other is email consent.
+ * These must stay identical to the labels on the waiting-list page. */
+const LAB_REQUIREMENTS_WORDING =
+  'Acknowledged in-person attendance, laptop and paid AI subscription requirements';
+const LAB_CONSENT_WORDING =
+  'Agreed to Q1 2027 Business Labs email updates';
+
+/* Answers are accepted only from these sets, so a caller cannot write
+ * arbitrary text into a field. They mirror the options on the page. */
+const LAB_ROLES = ['Small business owner', 'Entrepreneur or independent professional',
+  'Business manager or team leader', 'Business employee', 'Aspiring business owner', 'Other'];
+const LAB_TOPICS = ['Build Your AI-Powered Business Assistant',
+  'Build Your Automated Marketing System', 'Turn More Inquiries into Customers with AI',
+  'Other AI business workflows'];
+const LAB_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const LAB_TIMES = ['Morning', 'Afternoon', 'Evening'];
+const LAB_PRICE_BANDS = ['$100\u2013$189', '$189\u2013$399'];
+const LAB_WEDNESDAY = ['Yes', 'No'];
+
+const MAX = { name: 120, email: 254, role: 160, goal: 600, business: 160, task: 1000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 
 function allowedOrigins() {
@@ -113,6 +146,81 @@ async function alreadyRegistered(email, groupId) {
   return groups.some(g => String(g.id) === String(groupId));
 }
 
+/* Accepts only members of `allowed`, joined with '; ' as the existing waiting
+   list has always recorded them. Returns null when nothing valid was sent. */
+function pickMany(value, allowed) {
+  const list = Array.isArray(value) ? value : (value == null ? [] : [value]);
+  const chosen = [];
+  for (const v of list) {
+    const str = String(v);
+    if (allowed.includes(str) && !chosen.includes(str)) chosen.push(str);
+  }
+  return chosen.length ? chosen.join('; ') : null;
+}
+
+/* A band as shown on the page, or a custom amount normalised to USD exactly as
+   the page has always sent it. */
+function labPrice(body) {
+  const band = String(body.lab_price == null ? '' : body.lab_price);
+  if (LAB_PRICE_BANDS.includes(band)) return band;
+  if (band === 'other') {
+    /* Blank must not become $0.00: Number('') is 0, and an unanswered amount
+       is not an answer. An explicit 0 is accepted. */
+    const raw = String(body.lab_price_other == null ? '' : body.lab_price_other).trim();
+    if (!raw) return null;
+    const amount = Number(raw);
+    if (!Number.isFinite(amount) || amount < 0 || amount > 1000000) return null;
+    return '$' + amount.toFixed(2);
+  }
+  return null;
+}
+
+/* Returns { error } or { fields }. Every answer is checked here, not trusted. */
+function validateWaitingList(body) {
+  const business = String(body.lab_business || '').trim().slice(0, MAX.business);
+  const task = String(body.lab_task || '').trim().slice(0, MAX.task);
+  const role = String(body.lab_role || '');
+  const wednesday = String(body.lab_wednesday || '');
+  if (!business) return { error: 'business_required' };
+  if (!LAB_ROLES.includes(role)) return { error: 'role_required' };
+  const topics = pickMany(body.lab_topics, LAB_TOPICS);
+  if (!topics) return { error: 'topics_required' };
+  if (!LAB_WEDNESDAY.includes(wednesday)) return { error: 'wednesday_required' };
+  const days = pickMany(body.lab_days, LAB_DAYS);
+  if (!days) return { error: 'days_required' };
+  const times = pickMany(body.lab_times, LAB_TIMES);
+  if (!times) return { error: 'times_required' };
+  const price = labPrice(body);
+  if (!price) return { error: 'price_required' };
+  if (!task) return { error: 'task_required' };
+  if (body.requirements !== true) return { error: 'requirements_required' };
+  return {
+    fields: {
+      lab_business: business,
+      lab_role: role,
+      lab_topics: topics,
+      lab_wednesday: wednesday,
+      lab_days: days,
+      lab_times: times,
+      lab_price: price,
+      lab_task: task,
+      /* Wording held here, never taken from the request. */
+      lab_requirements: LAB_REQUIREMENTS_WORDING,
+      lab_consent: LAB_CONSENT_WORDING
+    }
+  };
+}
+
+function workshopFields(entry) {
+  return {
+    name: entry.name,
+    arl_role: entry.role,
+    arl_goal: entry.goal,
+    arl_consent: CONSENT_WORDING,
+    arl_marketing: entry.marketing ? MARKETING_WORDING_YES : MARKETING_WORDING_NO
+  };
+}
+
 async function addToMailerLite(entry, workshop) {
   const r = await fetch(`${ML_API}/subscribers`, {
     method: 'POST',
@@ -121,13 +229,7 @@ async function addToMailerLite(entry, workshop) {
       email: entry.email,
       status: 'active',                 // no double opt-in on an API registration
       groups: [workshop.groupId],
-      fields: {
-        name: entry.name,
-        arl_role: entry.role,
-        arl_goal: entry.goal,
-        arl_consent: CONSENT_WORDING,
-        arl_marketing: entry.marketing ? MARKETING_WORDING_YES : MARKETING_WORDING_NO
-      }
+      fields: Object.assign({ name: entry.name }, entry.fields)
     })
   });
   return r.ok;
@@ -147,6 +249,28 @@ We'll send the workshop joining link and attendance instructions to this email a
 If you have questions about your registration, simply reply to this email or contact hello@arrelladvisory.com.
 
 We look forward to seeing you!
+
+Warm regards,
+Arrell Advisory
+Build AI capability. Keep your judgment.`;
+}
+
+/* The waiting list is not a place in a lab, and this says so. It promises no
+   date, price, priority window or eligibility, because none is approved. */
+function waitingListText(name, programme) {
+  return `Hello ${name},
+
+Thank you for joining the priority waiting list for the Arrell Advisory ${programme}.
+
+Your details and preferences have been recorded, and your answers help shape the day and time of each lab.
+
+Please note that joining the waiting list is not a confirmed place in a lab. Places are limited and registration has not opened yet.
+
+What happens next?
+
+We will email you at this address when registration opens, with what you need to take part.
+
+If you have questions, simply reply to this email or contact hello@arrelladvisory.com.
 
 Warm regards,
 Arrell Advisory
@@ -190,6 +314,30 @@ function confirmationHtml(name, workshopName) {
  * detail is written for the log and never contains a credential: it carries
  * variable NAMES when configuration is missing, and Resend's own status, name
  * and message when a request is refused. */
+function waitingListHtml(name, programme) {
+  const n = escapeHtml(name);
+  const p = escapeHtml(programme);
+  return `<!doctype html><html><body style="margin:0;padding:0;background:#f6f5f1">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f5f1">
+<tr><td align="center" style="padding:32px 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:4px">
+<tr><td style="padding:32px 32px 8px;background:#172239">
+<p style="margin:0;font:600 18px/1.3 Georgia,'Times New Roman',serif;color:#ffffff">Arrell Advisory</p>
+<p style="margin:4px 0 0;font:400 13px/1.4 Arial,Helvetica,sans-serif;color:#c8ab6e">AI Business Implementation Labs</p>
+</td></tr>
+<tr><td style="padding:28px 32px;font:400 15px/1.6 Arial,Helvetica,sans-serif;color:#222">
+<p style="margin:0 0 16px">Hello ${n},</p>
+<p style="margin:0 0 16px">Thank you for joining the priority waiting list for the Arrell Advisory <strong>${p}</strong>.</p>
+<p style="margin:0 0 16px">Your details and preferences have been recorded, and your answers help shape the day and time of each lab.</p>
+<p style="margin:0 0 20px;padding:12px 14px;background:#f6f5f1;border-left:3px solid #c8ab6e">Please note that joining the waiting list is <strong>not a confirmed place</strong> in a lab. Places are limited and registration has not opened yet.</p>
+<p style="margin:0 0 8px;font-weight:600">What happens next?</p>
+<p style="margin:0 0 16px">We&rsquo;ll email you at this address when registration opens, with what you need to take part.</p>
+<p style="margin:0 0 20px">If you have questions, simply reply to this email or contact <a href="mailto:hello@arrelladvisory.com" style="color:#172239">hello@arrelladvisory.com</a>.</p>
+<p style="margin:0">Warm regards,<br>Arrell Advisory</p>
+<p style="margin:16px 0 0;font-size:13px;color:#555">Build AI capability. Keep your judgment.</p>
+</td></tr></table></td></tr></table></body></html>`;
+}
+
 async function sendConfirmation(entry, workshop) {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.REGISTRATION_FROM;
@@ -221,9 +369,15 @@ async function sendConfirmation(entry, workshop) {
         from,
         to: [entry.email],
         ...(replyTo ? { reply_to: replyTo } : {}),
-        subject: 'Your workshop registration is confirmed',
-        text: confirmationText(entry.name, workshop.name),
-        html: confirmationHtml(entry.name, workshop.name)
+        subject: workshop.kind === 'waiting-list'
+          ? 'You are on the Business Labs priority waiting list'
+          : 'Your workshop registration is confirmed',
+        text: workshop.kind === 'waiting-list'
+          ? waitingListText(entry.name, workshop.name)
+          : confirmationText(entry.name, workshop.name),
+        html: workshop.kind === 'waiting-list'
+          ? waitingListHtml(entry.name, workshop.name)
+          : confirmationHtml(entry.name, workshop.name)
       })
     });
     if (r.ok) return { sent: true, reason: 'sent', status: r.status };
@@ -276,7 +430,8 @@ module.exports = async function handler(req, res) {
   const workshop = WORKSHOPS[String(body.workshop || '')];
   if (!workshop) return send(res, 400, cors, { error: 'unknown_workshop' });
 
-  if (Date.now() > workshop.closesAt) {
+  /* Only a dated workshop closes. The waiting list has no cutoff. */
+  if (typeof workshop.closesAt === 'number' && Date.now() > workshop.closesAt) {
     return send(res, 410, cors, { error: 'registration_closed' });
   }
 
@@ -290,12 +445,24 @@ module.exports = async function handler(req, res) {
   if (!EMAIL_RE.test(email)) return send(res, 400, cors, { error: 'invalid_email' });
   if (body.consent !== true) return send(res, 400, cors, { error: 'consent_required' });
 
+  /* Each journey has its own answers. Both are validated here, and the values
+     written are built here, so nothing from the request reaches a field
+     unchecked. */
+  let fields;
+  if (workshop.kind === 'waiting-list') {
+    const checked = validateWaitingList(body);
+    if (checked.error) return send(res, 400, cors, { error: checked.error });
+    fields = checked.fields;
+  } else {
+    fields = workshopFields({ name, role, goal, marketing });
+  }
+
   if (!process.env.MAILERLITE_API_TOKEN) {
     console.error('[register] MAILERLITE_API_TOKEN is not configured');
     return send(res, 500, cors, { error: 'registration_failed' });
   }
 
-  const entry = { name, email, role, goal, marketing, slug: String(body.workshop) };
+  const entry = { name, email, slug: String(body.workshop), fields };
 
   try {
     if (await alreadyRegistered(email, workshop.groupId)) {

@@ -180,10 +180,15 @@ test('the AIUSI integration and account are untouched by this work', () => {
     'the newsletter integration was changed');
   const changed = execFileSync('git',
     ['diff', '--name-only', 'origin/main', '--',
-     'newsletter.js', 'subscribe.html', 'training.html', 'book.html',
-     'ai-workshops-springfield'],
+     'newsletter.js', 'subscribe.html', 'training.html', 'book.html'],
     { cwd: root, encoding: 'utf8' }).trim();
-  assert.equal(changed, '', `AIUSI or Business Labs files changed:\n${changed}`);
+  assert.equal(changed, '', `AIUSI files changed:\n${changed}`);
+  /* Business Labs is now in scope and has been moved to the Arrell account, so
+     the stronger guarantee is that it no longer reaches for AIUSI at all. */
+  const labs = read('ai-workshops-springfield/index.html');
+  assert(!labs.includes(AIUSI_ACCOUNT), 'the Business Labs page still references AIUSI');
+  assert(!labs.includes('assets.mailerlite.com'),
+    'the Business Labs page still posts to MailerLite directly');
 });
 
 test('the December 19 journey is untouched', () => {
@@ -222,7 +227,13 @@ test('no file outside the December registration work has been changed', () => {
     'api/register.js',
     'tests/december-registration.test.cjs',
     'tests/photography.test.cjs',
-    'tests/registration-api.test.cjs'
+    'tests/registration-api.test.cjs',
+    // Business Labs waiting list, Stage 1.
+    'ai-workshops-springfield/index.html',
+    'ai-workshops-springfield/waitlist.js',
+    'ai-workshops-springfield/registration.js',
+    'ai-workshops-springfield/workshops.js',
+    'tests/business-labs-waitlist.test.cjs'
   ];
   const unexpected = changed.filter(f => !allowed.includes(f));
   assert.deepEqual(unexpected, [], `files outside this work changed: ${unexpected.join(', ')}`);

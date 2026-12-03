@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/styles.css?v=1">
   <link rel="stylesheet" href="/light.css?v=4">
   <link rel="stylesheet" href="/ai-workshops-springfield/waitlist.css?v=6">
-  <script src="/ai-workshops-springfield/waitlist.js?v=3" defer></script>
+  <script src="/ai-workshops-springfield/waitlist.js?v=4" defer></script>
 <link rel="stylesheet" href="/navigation.css?v=1" data-aa-navigation-css><script src="/navigation.js?v=1" defer data-aa-navigation></script></head>
 <body class="theme-light business-labs">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -116,11 +116,11 @@
       <div class="sc business-labs-signup-grid">
         <div>
           <h2 id="waitlist-title">Get priority access.</h2>
-          <p class="lead">Join the priority waitlist for our January–March 2027 workshops. Your preferences will help determine the day and time of each workshop. Limited to 15 participants per lab. Waitlist members receive 48-hour early access when registration opens.</p>
+          <p class="lead">Join the priority waitlist for our January–March 2027 workshops. Your preferences will help determine the day and time of each workshop. Limited to 15 participants per lab.</p>
         </div>
         <div class="business-labs-form-card">
-          <noscript><p>Please enable JavaScript to join the waitlist, or contact hello@arrelladvisory.com.</p></noscript>
-          <form class="waitlist-form" id="interest-form" method="post" action="https://assets.mailerlite.com/jsonp/1271838/forms/205672304752986108/subscribe">
+          <noscript><p>Joining the waiting list needs JavaScript, which is switched off in this browser. Please email <a href="mailto:hello@arrelladvisory.com">hello@arrelladvisory.com</a> and we will add you directly.</p></noscript>
+          <form class="waitlist-form" id="interest-form" data-wl-endpoint="https://arrelladvisory.vercel.app/api/register" data-wl-slug="business-labs-waiting-list">
             <div>
               <label for="wl-name">Full name <span class="required-mark" aria-hidden="true">*</span></label>
               <input id="wl-name" name="fields[name]" autocomplete="name" maxlength="120" required>
@@ -199,12 +199,10 @@
               <input type="checkbox" name="fields[lab_consent]" value="Agreed to Q1 2027 Business Labs email updates" required>
               <span>I agree to receive email updates from Arrell Advisory about the Q1 Business Labs and priority registration. <span class="required-mark" aria-hidden="true">*</span></span>
             </label>
-            <div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"></div>
-            <input type="hidden" name="ml-submit" value="1">
-            <input type="hidden" name="anticsrf" value="true">
+            <div hidden aria-hidden="true"><label for="wl-trap">Leave blank</label><input id="wl-trap" name="website" tabindex="-1" autocomplete="off"></div>
             <button class="btn-primary" type="submit" disabled>Join the waitlist</button>
           </form>
-          <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite"></p>
+          <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite" tabindex="-1"></p>
           <p class="waitlist-help"><a href="/privacy">Privacy policy</a></p>
         </div>
       </div>
