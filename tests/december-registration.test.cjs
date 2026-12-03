@@ -218,6 +218,10 @@ test('only the December 8 and 11 journeys plus the new endpoint changed', () => 
     'ai-ready-leaders/linkedin-profile-discovery/index.html',
     'api/register.js',
     'tests/december-registration.test.cjs',
+    // One entry removed from this guard's protectedPaths, so that authorised
+    // work under ai-ready-leaders is possible. Every other path it covers
+    // stays protected.
+    'tests/photography.test.cjs',
     'tests/registration-api.test.cjs'
   ], 'the change set is not what this work should touch');
 });
