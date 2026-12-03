@@ -1,0 +1,1 @@
+Real stock photography: Annie Spratt, https://unsplash.com/photos/QckxruozjRg (2018, Sony ILCE-7RM3); Scott Graham, https://unsplash.com/photos/5fNmWej4tAA (2016). Both under Unsplash License. Homepage hero retained as supplied by the user. No AI-generated stock used.
