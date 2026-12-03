@@ -1,0 +1,50 @@
+/* Readiness assessment only. Shared training/workshop styles stay unchanged. */
+.readiness-page .editorial-hero h1{max-width:1050px;font-size:clamp(2.5rem,4.5vw,4.25rem);text-wrap:balance}
+.readiness-page .editorial-hero .lead{max-width:72ch;margin-bottom:0}
+.readiness-page main>.readiness-experience{padding-block:clamp(3rem,5vw,4.5rem)}
+.readiness-page .assessment-shell{max-width:1180px}
+.readiness-page .readiness-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,4.5rem);align-items:start}
+.readiness-page .readiness-intro-copy{max-width:62ch;min-width:0}
+.readiness-page .readiness-intro-copy h2{font-size:clamp(2rem,3.2vw,2.8rem);font-weight:500;line-height:1.15;color:#172239;margin-bottom:1.2rem;text-wrap:balance}
+.readiness-page .readiness-intro-copy p:not(.sl){font-size:1.05rem;line-height:1.75;color:#303a43;margin-bottom:1.2rem}
+.readiness-page .readiness-intro-copy p.readiness-scope{font-size:.95rem;color:#4a5663}
+.readiness-page .readiness-intro-copy .btn-primary{margin-top:.4rem;min-height:52px}
+.readiness-page .readiness-overview .sl{font-family:var(--sans);font-size:.75rem;line-height:1.5;letter-spacing:.16em;font-weight:600;color:#785d35;text-align:left;margin:0 0 1rem}
+.readiness-page .readiness-areas{min-width:0}
+.readiness-page .dimension-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0;border:0;padding:0}
+.readiness-page .dimension-map li{min-width:0;padding:1.25rem;border:1px solid #d9d5cd;border-top:2px solid #b8945f;background:#fff;border-radius:4px}
+.readiness-page .dimension-map .dim-n{color:#785d35;font-size:.75rem;font-weight:500;margin-bottom:.55rem}
+.readiness-page .dimension-map .dim-name{display:block;font-size:1.4rem;font-weight:500;line-height:1.25;color:#172239;overflow-wrap:break-word}
+.readiness-page #assessment-form,.readiness-page #assessment-results{max-width:860px;margin:0 auto;scroll-margin-top:6rem}
+.readiness-page #assessment-form{padding:clamp(1.25rem,3vw,2.25rem);background:#fff;border:1px solid #d9d5cd;border-radius:6px}
+.readiness-page #assessment-progress-text{font-size:.95rem;color:#4a5663;margin-bottom:.75rem}
+.readiness-page .assessment-progress{accent-color:#172239}
+.readiness-page #assessment-question legend{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:500;color:#172239}
+.readiness-page .answer{border:1px solid #aeb3ba;border-radius:4px;color:#303a43;line-height:1.5;align-items:center;min-height:52px}
+.readiness-page .answer input{accent-color:#172239}
+.readiness-page .answer:has(input:checked){border-color:#172239;background:#f5f0e6}
+.readiness-page .answer:focus-within{outline:2px solid #172239;outline-offset:2px}
+.readiness-page .assessment-error{color:#963e2a;font-size:1rem}
+.readiness-page #assessment-results h2{font-size:clamp(2rem,3vw,2.7rem);font-weight:500;line-height:1.2;color:#172239;margin-bottom:1.2rem;scroll-margin-top:6rem}
+.readiness-page #assessment-results>p{max-width:75ch;color:#303a43}
+.readiness-page #assessment-results .result-grid{gap:1.25rem}
+.readiness-page #assessment-results .result-card{padding:1.4rem;background:#fff;border-top:2px solid #b8945f;border-radius:4px;min-width:0}
+.readiness-page #assessment-results .result-card h3{color:#172239;line-height:1.25;margin-bottom:.65rem}
+.readiness-page #assessment-results .result-state{color:#785d35;line-height:1.5}
+.readiness-page #assessment-results .result-card p{font-size:1rem;line-height:1.65}
+.readiness-page #assessment-results .journey-note{font-size:.95rem;line-height:1.7;margin-top:1.5rem}
+.readiness-page #assessment-intro[hidden],.readiness-page #assessment-form[hidden],.readiness-page #assessment-results[hidden]{display:none!important}
+@media(max-width:900px){
+  .readiness-page .readiness-overview{grid-template-columns:1fr;gap:2.75rem}
+  .readiness-page .readiness-intro-copy{max-width:72ch}
+  .readiness-page .dimension-map{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .readiness-page .dimension-map .dim-name{font-size:1.3rem}
+}
+@media(max-width:650px){
+  .readiness-page .dimension-map{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readiness-page .dimension-map li{padding:1rem}
+  .readiness-page .dimension-map .dim-name{font-size:1.2rem}
+  .readiness-page #assessment-results .result-grid{grid-template-columns:1fr}
+  .readiness-page #assessment-form .btn-row{gap:.8rem}
+}
+@media(max-width:360px){.readiness-page .dimension-map{grid-template-columns:1fr}}

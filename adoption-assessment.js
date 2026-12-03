@@ -34,7 +34,8 @@
     document.getElementById('assessment-back').disabled=current===0;
     document.getElementById('assessment-next').textContent=current===11?'See your results':'Next question';
     document.getElementById('assessment-error').textContent='';
-    question.querySelector('legend').focus();
+    question.querySelector('legend').focus({preventScroll:true});
+    form.scrollIntoView({block:'start'});
   }
   start.addEventListener('click',()=>{document.getElementById('assessment-intro').hidden=true;form.hidden=false;track('assessment_start');showQuestion();});
   form.addEventListener('change',()=>{const selected=form.querySelector('input[name=answer]:checked');if(selected)answers[current]=Number(selected.value);});
@@ -50,7 +51,8 @@
     const container=document.getElementById('assessment-results');
     container.hidden=false;
     container.innerHTML='<h2 tabindex="-1">Your organizational readiness reflection</h2><p>These directions reflect your answers, not an independent evaluation. A strong response in one area does not cancel a gap elsewhere. No overall score or certification is assigned.</p><div class="result-grid">'+result.map(r=>`<div class="result-card"><h3>${r.name}</h3><strong class="result-state">${r.state}</strong><p>${r.next}</p></div>`).join('')+'</div><p>Start with a business priority and discuss the areas that need clarification or stronger foundations. A conversation can help you decide what should come first.</p><div class="btn-row"><a href="/strategy" class="btn-primary" data-event="assessment_to_strategy">Discuss your next step</a><button type="button" class="btn-secondary" id="assessment-restart">Start again</button></div><p class="journey-note">Your answers have not been sent to Arrell. Bring your observations to the conversation if you wish.</p>';
-    container.querySelector('h2').focus();
+    container.querySelector('h2').focus({preventScroll:true});
+    container.scrollIntoView({block:'start'});
     track('assessment_complete');
     document.getElementById('assessment-restart').addEventListener('click',()=>{answers.fill(null);current=0;container.hidden=true;form.hidden=false;showQuestion();});
   });
