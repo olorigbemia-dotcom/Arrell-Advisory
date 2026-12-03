@@ -11,3 +11,57 @@
 .home-explore-grid p{margin:.5rem 0}
 .home-explore-grid span{font-weight:500;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:850px){.home-audience-tiles.training-tiles,.home-explore-grid{grid-template-columns:1fr}.home-labs-feature{align-items:flex-start;flex-direction:column}}
+
+/* Homepage advisory introduction */
+.aa-home main > .advisory-hero {
+  padding: clamp(5.5rem, 8vw, 8rem) 6vw clamp(3rem, 6vw, 5rem);
+}
+.advisory-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.aa-home .advisory-hero h1 {
+  margin: .6rem 0 1.2rem;
+  max-width: 19ch;
+  font: 600 clamp(2.8rem, 4.5vw, 4.6rem)/1.02 var(--serif);
+  letter-spacing: -.025em;
+  color: var(--blue);
+}
+.advisory-hero .lead { max-width: 51ch; }
+.advisory-hero .inline-link { text-underline-offset: .2em; }
+.advisory-principal { margin: 0; }
+.advisory-principal img { display: block; width: 100%; height: auto; }
+.advisory-principal figcaption {
+  padding: 1rem 0 0;
+  color: var(--text);
+  font-size: 1rem;
+}
+.advisory-principal strong { font: 600 1.5rem/1.2 var(--serif); color: var(--blue); }
+.advisory-principal p { margin: .4rem 0; }
+@media (max-width: 800px) {
+  .advisory-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .advisory-principal { max-width: 34rem; }
+}
+
+.advisory-practice { background: #fff; }
+.advisory-practice-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.45fr);
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.advisory-practice h2, .advisory-practice h3 {
+  font-family: var(--serif);
+  color: var(--blue);
+  margin-bottom: .5rem;
+}
+.advisory-practice h2 { font-size: clamp(2.2rem, 3.5vw, 3.3rem); }
+.advisory-practice h3 { font-size: clamp(1.45rem, 2vw, 1.85rem); }
+.advisory-practice ol { margin: 0; padding-left: 1.65rem; }
+.advisory-practice li { padding: 0 0 1.1rem .35rem; }
+.advisory-practice li + li { padding-top: 1.1rem; border-top: 1px solid var(--border); }
+.advisory-practice li::marker { color: var(--gold-ink); font-weight: 600; }
+@media (max-width: 800px) {
+  .advisory-practice-grid { grid-template-columns: minmax(0, 1fr); }
+}
