@@ -105,12 +105,11 @@ test('every image documents its source, stock license or supplied-source excepti
       assert(pages.includes(usage.page), `Asset usage outside scoped pages: ${asset.id}`);
       assert(usage.slot, `Missing usage slot: ${asset.id}`);
     }
-    if (asset.sourceType === 'existing-site') continue;
-    if (asset.sourceType === 'user-supplied') {
+    if (asset.sourcePath) {
       const original = fs.readFileSync(localPath(asset.sourcePath).absolute);
-      assert.equal(require('node:crypto').createHash('sha256').update(original).digest('hex'), asset.sourceSha256, 'User-supplied original changed');
-      continue;
+      assert.equal(require('node:crypto').createHash('sha256').update(original).digest('hex'), asset.sourceSha256, 'Retained original changed');
     }
+    if (['existing-site', 'user-supplied'].includes(asset.sourceType)) continue;
     const source = new URL(asset.sourceUrl);
     assert(['unsplash.com', 'www.pexels.com', 'pexels.com'].includes(source.hostname), `Unexpected stock source: ${asset.id}`);
     assert(/\/(?:photos|photo)\//.test(source.pathname), `Individual photo page required: ${asset.id}`);
@@ -128,7 +127,13 @@ test('local AVIF and WebP assets match their recorded dimensions and byte sizes'
     const buffer = fs.readFileSync(localPath(name).absolute);
     assert.equal(buffer.length, variant.bytes, `Byte size differs from manifest: ${name}`);
     assert.deepEqual(rasterDimensions(buffer, variant.format), [variant.width, variant.height], `Intrinsic dimensions differ: ${name}`);
-    const [sourceWidth, sourceHeight] = variant.asset.originalDimensions;
+    let [sourceWidth, sourceHeight] = variant.asset.originalDimensions;
+    if (variant.asset.cropBox) {
+      const [left, top, right, bottom] = variant.asset.cropBox;
+      assert(left >= 0 && top >= 0 && right > left && bottom > top && right <= sourceWidth && bottom <= sourceHeight, 'Crop box exceeds original dimensions');
+      sourceWidth = right - left;
+      sourceHeight = bottom - top;
+    }
     assert(variant.width <= sourceWidth && variant.height <= sourceHeight, `Variant upscales its original photograph: ${name}`);
   }
   for (const asset of manifest.assets) {
