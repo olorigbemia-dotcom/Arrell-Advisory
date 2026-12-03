@@ -209,3 +209,20 @@
 .business-labs-requirements-grid p { color: #303A43; }
 @media (max-width: 850px) { .business-labs-requirements-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .business-labs-requirements-grid { grid-template-columns: 1fr; } }
+
+/* The opening training photograph uses the responsive crop from the homepage. */
+.business-labs .hero-bleed h1 { max-width: none; }
+.business-labs .hero-bleed .hero-note { margin-top: 1.4rem; font-size: .95rem; }
+.business-labs .hero-bleed .btn-primary {
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.business-labs .business-labs-overview {
+  min-height: 0;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+.business-labs .business-labs-overview h2 { color: #fff; max-width: 20ch; }
+@media (max-width: 900px) {
+  .business-labs .home-hero.hero-bleed { padding-top: 0 !important; }
+}
