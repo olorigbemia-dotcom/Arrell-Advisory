@@ -1,0 +1,43 @@
+/* About page only. Training and workshop pages do not load this stylesheet. */
+.aa-about-page .about-company{padding-top:clamp(8rem,12vw,10rem)}
+.aa-about-page main h1,.aa-about-page main h2{font-family:var(--serif);color:#172239;font-weight:600;letter-spacing:-.015em}
+.aa-about-page main h1{font-size:clamp(2.6rem,5vw,4.4rem);margin-bottom:.7rem}
+.aa-about-page main h2{font-size:clamp(2rem,3.4vw,3rem);margin-bottom:1.4rem}
+.aa-about-page main .sl{text-align:left;margin:0 0 .8rem;color:#785d35}
+.aa-about-page .company-intro{font-size:clamp(1.12rem,1.6vw,1.4rem);color:#303a43;margin-bottom:2.5rem}
+.aa-about-page .company-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(2rem,4vw,3.5rem);align-items:center}
+.aa-about-page .company-story h2{font-size:1.65rem;margin-bottom:.6rem}
+.aa-about-page .company-story p{font-size:1.04rem;color:#303a43;margin-bottom:1.2rem;max-width:72ch}
+.aa-about-page .company-story h2:not(:first-child){margin-top:1.7rem}
+.aa-about-page .company-story .company-anchor{border-left:2px solid #b8945f;padding-left:1.1rem;margin-bottom:0}
+.aa-about-page .company-image{margin:0}
+.aa-about-page .company-image img{display:block;width:100%;height:auto;aspect-ratio:800/533;object-fit:cover;border-radius:8px}
+.aa-about-page .principal-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.aa-about-page .principal-portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.aa-about-page .portrait-role{font-size:.95rem;color:#4a5663;margin:1.1rem 0 .7rem}
+.aa-about-page .principal-portrait .text-link{font-size:.95rem}
+.aa-about-page .principal-copy{min-width:0;max-width:75ch}
+.aa-about-page .principal-bio p{font-size:1.05rem;line-height:1.8;margin-bottom:1.35rem;color:#303a43}
+.aa-about-page .principal-bio p:last-child{margin-bottom:0}
+.aa-about-page .about-grid{margin-top:1.7rem}
+.aa-about-page .pub-card{background:#fff}
+.aa-about-page .pub-body{min-width:0}
+.aa-about-page .pub-body h3{font-size:1.5rem}
+.aa-about-page .pub-body p{max-width:75ch;color:#4a5663}
+.aa-about-page .contact-layout{display:flex;align-items:center;justify-content:space-between;gap:2.5rem}
+.aa-about-page .about-contact h2{color:#fff;max-width:24ch}
+.aa-about-page .about-contact .sl{color:#e3c28f}
+.aa-about-page .about-contact p:not(.sl){max-width:65ch;color:#e5e8ec}
+.aa-about-page .about-contact .btn-primary{flex-shrink:0;background:#e3c28f;color:#172239;border-color:#e3c28f;text-align:center}
+@media(max-width:900px){
+  .aa-about-page .company-layout{grid-template-columns:1fr}
+  .aa-about-page .company-image{max-width:650px}
+  .aa-about-page .principal-layout{grid-template-columns:1fr}
+  .aa-about-page .principal-portrait{max-width:280px}
+  .aa-about-page .contact-layout{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:480px){
+  .aa-about-page .pub-card{gap:1rem;padding:1.2rem;flex-direction:column}
+  .aa-about-page .pub-img{width:90px}
+  .aa-about-page .principal-bio p{font-size:1rem}
+}
