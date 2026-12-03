@@ -1,15 +1,13 @@
 /* December workshop registration.
  *
  * Posts to the Arrell Advisory registration function, which holds every
- * credential. Nothing secret reaches this file: the Turnstile site key is
- * public configuration and is fetched from the endpoint so it lives in one
- * place rather than in this repository.
+ * credential. Nothing secret reaches this file.
  *
- * The submit button ships disabled and is enabled only once bot verification
- * is ready, so with JavaScript off the form cannot be submitted at all and the
- * noscript guidance is the only route. The status element lives outside the
- * form, because a successful registration hides the form and anything inside
- * it would be hidden with it.
+ * The submit button ships disabled in the HTML and is enabled only here, so
+ * with JavaScript off the form cannot be submitted at all and the noscript
+ * guidance is the only route. The status element lives outside the form,
+ * because a successful registration hides the form and anything inside it
+ * would be hidden with it.
  */
 (() => {
   'use strict';
@@ -22,7 +20,6 @@
   const endpoint = form.dataset.arlEndpoint;
   const workshop = form.dataset.arlWorkshop;
   const closesAt = Date.parse(form.dataset.arlCloses || '');
-  const widgetHolder = form.querySelector('[data-arl-turnstile]');
   if (!status || !button || !endpoint || !workshop) return;
 
   const say = (text, focus) => {
@@ -40,50 +37,6 @@
     return;
   }
 
-  let widgetId = null;
-
-  const verificationUnavailable = () => {
-    button.disabled = true;
-    say('Registration is temporarily unavailable. Please email ' +
-        'hello@arrelladvisory.com and we will register you directly.');
-  };
-
-  /* Bot verification must be ready before the form can be submitted. */
-  const startTurnstile = async () => {
-    let siteKey;
-    try {
-      const res = await fetch(endpoint, { method: 'GET' });
-      if (!res.ok) throw new Error('no site key');
-      siteKey = (await res.json()).siteKey;
-    } catch {
-      verificationUnavailable();
-      return;
-    }
-    if (!siteKey || !widgetHolder) { verificationUnavailable(); return; }
-
-    window.arlTurnstileReady = () => {
-      try {
-        widgetId = window.turnstile.render(widgetHolder, {
-          sitekey: siteKey,
-          action: 'arl-register',
-          'error-callback': () => { button.disabled = true; },
-          'expired-callback': () => { button.disabled = true; },
-          callback: () => { button.disabled = false; }
-        });
-      } catch {
-        verificationUnavailable();
-      }
-    };
-    const script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js' +
-                 '?render=explicit&onload=arlTurnstileReady';
-    script.async = true;
-    script.defer = true;
-    script.onerror = verificationUnavailable;
-    document.head.appendChild(script);
-  };
-  startTurnstile();
-
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (button.disabled) return;
@@ -99,13 +52,6 @@
     }
     if (form.elements.website && form.elements.website.value) return;   // honeypot
 
-    let token = '';
-    try { token = window.turnstile.getResponse(widgetId) || ''; } catch { token = ''; }
-    if (!token) {
-      say('Please complete the verification above, then try again.');
-      return;
-    }
-
     const fd = new FormData(form);
     const payload = {
       workshop,
@@ -115,8 +61,7 @@
       goal: String(fd.get('arl_goal') || '').trim(),
       // Registration consent and marketing consent are separate and never conflated.
       consent: !!(consent && consent.checked),
-      marketing: !!(marketing && marketing.checked),
-      turnstileToken: token
+      marketing: !!(marketing && marketing.checked)
     };
 
     button.disabled = true;
@@ -140,9 +85,6 @@
       clearTimeout(timer);
       form.removeAttribute('aria-busy');
     }
-
-    // A used token cannot be replayed, so the widget is reset for any retry.
-    try { window.turnstile.reset(widgetId); } catch { /* nothing to reset */ }
 
     if (ok && result && result.ok === true) {
       form.reset();
@@ -169,8 +111,6 @@
     if (result && result.error === 'registration_closed') {
       form.hidden = true;
       say('Registration for this workshop has closed.', true);
-    } else if (result && result.error === 'verification_failed') {
-      say('We could not complete the verification. Please try the check above again.');
     } else if (result && result.error === 'invalid_email') {
       say('That email address does not look right. Please check it and try again.');
     } else if (result && result.error === 'consent_required') {
@@ -181,4 +121,8 @@
           'Please try again, or email hello@arrelladvisory.com.');
     }
   });
+
+  /* The form is ready. Enabling the button here is what makes JavaScript a
+     precondition for submitting at all. */
+  button.disabled = false;
 })();

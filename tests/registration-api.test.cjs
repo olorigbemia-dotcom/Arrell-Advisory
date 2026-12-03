@@ -17,8 +17,6 @@ const ENV = {
   RESEND_API_KEY: 'test-resend-key',
   REGISTRATION_FROM: 'Arrell Advisory <hello@arrelladvisory.com>',
   REGISTRATION_REPLY_TO: 'hello@arrelladvisory.com',
-  TURNSTILE_SECRET_KEY: 'test-turnstile-secret',
-  TURNSTILE_SITE_KEY: 'test-turnstile-sitekey',
   ALLOWED_ORIGINS: 'https://www.arrelladvisory.com,https://arrelladvisory.com'
 };
 
@@ -38,13 +36,13 @@ const VALID = {
   workshop: 'ai-powered-thought-leader',
   name: 'Jane Doe', email: 'jane@example.com',
   role: 'Director', goal: 'Grow my influence',
-  consent: true, marketing: false, turnstileToken: 'tok'
+  consent: true, marketing: false
 };
 
 /* Runs the handler with a mocked network and a frozen clock.
- * opts: { turnstile, existingGroups, mlOk, resendOk, now, env } */
+ * opts: { existingGroups, mlOk, resendOk, now, env } */
 async function run(req, opts = {}) {
-  const o = Object.assign({ turnstile: true, existingGroups: null, mlOk: true, resendOk: true,
+  const o = Object.assign({ existingGroups: null, mlOk: true, resendOk: true,
                             now: Date.UTC(2026, 11, 3, 12, 0, 0) }, opts);
   const calls = [];
   const realFetch = globalThis.fetch;
@@ -60,9 +58,6 @@ async function run(req, opts = {}) {
     const u = String(url);
     calls.push({ url: u, init, headers: init.headers || {},
                  body: typeof init.body === 'string' ? init.body : String(init.body || '') });
-    if (u.includes('challenges.cloudflare.com')) {
-      return { ok: true, status: 200, json: async () => ({ success: o.turnstile }) };
-    }
     if (u.includes('/api/subscribers/')) {                      // duplicate lookup
       if (o.existingGroups === null) return { ok: false, status: 404, json: async () => ({}) };
       return { ok: true, status: 200,
@@ -86,8 +81,7 @@ async function run(req, opts = {}) {
   }
   return { res, calls, logs,
            ml: calls.find(c => c.url.endsWith('/api/subscribers')),
-           resend: calls.find(c => c.url.includes('api.resend.com')),
-           turnstile: calls.find(c => c.url.includes('challenges.cloudflare.com')) };
+           resend: calls.find(c => c.url.includes('api.resend.com')) };
 }
 
 test('December 8 registration lands in the December 8 group only', async () => {
@@ -194,41 +188,6 @@ test('a missing name is rejected', async () => {
   const { res } = await run(makeReq('POST', Object.assign({}, VALID, { name: '   ' })));
   assert.equal(res.statusCode, 400);
   assert.equal(res.body.error, 'name_required');
-});
-
-test('Turnstile is verified server-side before any registration', async () => {
-  const { turnstile, ml } = await run(makeReq('POST', VALID));
-  assert(turnstile, 'Turnstile was not verified');
-  assert(turnstile.body.includes('test-turnstile-secret'), 'secret not sent to Cloudflare');
-  assert(turnstile.body.includes('tok'), 'token not sent to Cloudflare');
-  assert(ml, 'registration should proceed once verification passes');
-});
-
-test('a rejected Turnstile token blocks the registration', async () => {
-  const { res, ml, resend } = await run(makeReq('POST', VALID), { turnstile: false });
-  assert.equal(res.statusCode, 403);
-  assert.equal(res.body.error, 'verification_failed');
-  assert.equal(ml, undefined);
-  assert.equal(resend, undefined);
-});
-
-test('a missing Turnstile token blocks the registration', async () => {
-  const { res, ml } = await run(makeReq('POST',
-    Object.assign({}, VALID, { turnstileToken: '' })));
-  assert.equal(res.statusCode, 403);
-  assert.equal(ml, undefined);
-});
-
-test('verification cannot be bypassed when the secret is not configured', async () => {
-  const { res, ml } = await run(makeReq('POST', VALID), { env: { TURNSTILE_SECRET_KEY: '' } });
-  assert.equal(res.statusCode, 403, 'must fail closed, never open');
-  assert.equal(ml, undefined);
-});
-
-test('a client-claimed verification result is not trusted', async () => {
-  const { res } = await run(makeReq('POST',
-    Object.assign({}, VALID, { turnstileVerified: true, success: true })), { turnstile: false });
-  assert.equal(res.statusCode, 403);
 });
 
 test('a MailerLite rejection reports failure and sends no email', async () => {
@@ -368,14 +327,28 @@ test('both production origins are allowed and others are not', async () => {
   }
 });
 
-test('GET serves the public site key and nothing else', async () => {
-  const res = makeRes();
-  process.env.TURNSTILE_SITE_KEY = ENV.TURNSTILE_SITE_KEY;
-  process.env.ALLOWED_ORIGINS = ENV.ALLOWED_ORIGINS;
-  await handler(makeReq('GET', null), res);
+test('there is no bot-verification dependency left', async () => {
+  const src = require('node:fs').readFileSync(handlerPath, 'utf8');
+  assert(!/turnstile/i.test(src), 'Turnstile is still referenced');
+  assert(!/cloudflare/i.test(src), 'Cloudflare is still referenced');
+  assert(!/TURNSTILE_SECRET_KEY|TURNSTILE_SITE_KEY/.test(src),
+    'a Turnstile environment variable is still read');
+  // A request carrying no verification token registers normally.
+  const { res, ml } = await run(makeReq('POST', VALID));
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(Object.keys(res.body), ['siteKey']);
-  assert.equal(res.body.siteKey, ENV.TURNSTILE_SITE_KEY);
+  assert(ml, 'registration should proceed without any verification step');
+});
+
+test('the function needs exactly five environment variables', async () => {
+  const src = require('node:fs').readFileSync(handlerPath, 'utf8');
+  const used = [...new Set([...src.matchAll(/process\.env\.([A-Z_]+)/g)].map(m => m[1]))].sort();
+  assert.deepEqual(used, ['ALLOWED_ORIGINS', 'MAILERLITE_API_TOKEN', 'REGISTRATION_FROM',
+    'REGISTRATION_REPLY_TO', 'RESEND_API_KEY']);
+});
+
+test('GET is no longer a supported method', async () => {
+  const { res } = await run(makeReq('GET', null));
+  assert.equal(res.statusCode, 405);
 });
 
 test('other methods are refused', async () => {
@@ -391,14 +364,13 @@ test('no secret, token or upstream detail ever reaches the response', async () =
     [makeReq('POST', VALID), {}],
     [makeReq('POST', VALID), { mlOk: false }],
     [makeReq('POST', VALID), { resendOk: false }],
-    [makeReq('POST', VALID), { turnstile: false }],
     [makeReq('POST', Object.assign({}, VALID, { email: 'bad' })), {}],
     [makeReq('GET', null), {}]
   ];
   for (const [req, opts] of scenarios) {
     const { res } = await run(req, opts);
     const text = JSON.stringify(res.body || {});
-    for (const s of ['test-ml-token', 'test-resend-key', 'test-turnstile-secret']) {
+    for (const s of ['test-ml-token', 'test-resend-key']) {
       assert(!text.includes(s), 'secret in response: ' + text);
     }
     assert(!text.includes('upstream detail'), 'upstream body leaked: ' + text);
@@ -409,10 +381,10 @@ test('no secret, token or upstream detail ever reaches the response', async () =
 });
 
 test('logs carry no secret and no full email address', async () => {
-  for (const opts of [{ mlOk: false }, { resendOk: false }, { turnstile: false }]) {
+  for (const opts of [{ mlOk: false }, { resendOk: false }]) {
     const { logs } = await run(makeReq('POST', VALID), opts);
     const text = logs.join('\n');
-    for (const s of ['test-ml-token', 'test-resend-key', 'test-turnstile-secret', 'tok']) {
+    for (const s of ['test-ml-token', 'test-resend-key']) {
       assert(!text.split(/\s+/).includes(s), 'secret in logs: ' + text);
     }
     assert(!text.includes('jane@example.com'), 'full address logged: ' + text);
@@ -423,8 +395,7 @@ test('the function source contains no credential', async () => {
   const src = require('node:fs').readFileSync(handlerPath, 'utf8');
   assert(!/eyJ[A-Za-z0-9_-]{20,}/.test(src), 'a JWT-shaped literal is present');
   assert(!/re_[A-Za-z0-9]{10,}/.test(src), 'a Resend key literal is present');
-  assert(!/0x4[A-Za-z0-9]{20,}/.test(src), 'a Turnstile secret literal is present');
-  for (const name of ['MAILERLITE_API_TOKEN', 'RESEND_API_KEY', 'TURNSTILE_SECRET_KEY']) {
+  for (const name of ['MAILERLITE_API_TOKEN', 'RESEND_API_KEY']) {
     assert(src.includes('process.env.' + name), name + ' should come from the environment');
   }
 });

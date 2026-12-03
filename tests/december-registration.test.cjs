@@ -58,22 +58,23 @@ test('the frontend holds no credential of any kind', () => {
     assert(!/re_[A-Za-z0-9]{10,}/.test(src), 'a Resend key literal is present');
     assert(!/0x4[A-Za-z0-9]{20,}/.test(src), 'a Turnstile secret literal is present');
     assert(!/Authorization|Bearer /.test(src), 'an authorization header is present');
-    assert(!/TURNSTILE_SECRET|MAILERLITE_API_TOKEN|RESEND_API_KEY/.test(src),
+    assert(!/MAILERLITE_API_TOKEN|RESEND_API_KEY/.test(src),
       'a secret environment name is referenced in browser code');
   }
 });
 
-test('the Turnstile site key is fetched at runtime, never committed', () => {
-  const js = read('ai-ready-leaders/arl-register.js');
-  assert(js.includes('challenges.cloudflare.com/turnstile'), 'Turnstile is not loaded');
-  assert(js.includes('render=explicit'), 'the widget should be rendered explicitly');
-  assert(/siteKey/.test(js), 'the site key is not read from the endpoint');
+test('no Cloudflare or Turnstile dependency remains anywhere', () => {
+  const sources = [read('ai-ready-leaders/arl-register.js'), read('api/register.js'),
+    ...PAGES.map(p => read(pagePath(p.slug)))];
+  for (const src of sources) {
+    assert(!/turnstile/i.test(src), 'Turnstile is still referenced');
+    assert(!/cloudflare/i.test(src), 'Cloudflare is still referenced');
+    assert(!/challenges\./i.test(src), 'the Cloudflare challenge host is still referenced');
+    assert(!/0x4[A-Za-z0-9]{10,}/.test(src), 'a Turnstile site key is present');
+  }
   for (const { slug } of PAGES) {
-    const html = read(pagePath(slug));
-    assert(html.includes('data-arl-turnstile'), `${slug}: no widget container`);
-    // A real site key starts 0x4 and must not be baked into the page.
-    assert(!/0x4[A-Za-z0-9]{10,}/.test(html), `${slug}: a site key is committed`);
-    assert(!/sitekey=/i.test(html), `${slug}: a site key is committed`);
+    assert(!read(pagePath(slug)).includes('data-arl-turnstile'),
+      `${slug}: a widget container remains`);
   }
 });
 
@@ -164,7 +165,7 @@ test('the cached script version was bumped with the script', () => {
     const html = read(pagePath(slug));
     const refs = [...html.matchAll(/arl-register\.js\?v=(\d+)/g)].map(m => Number(m[1]));
     assert(refs.length === 1, `${slug}: expected one versioned reference, found ${refs.length}`);
-    assert(refs[0] >= 3, `${slug}: cache-busting version was not bumped`);
+    assert(refs[0] >= 4, `${slug}: cache-busting version was not bumped`);
   }
 });
 

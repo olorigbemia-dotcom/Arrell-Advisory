@@ -4,8 +4,8 @@
  * this cross-origin. Every secret stays here, in Vercel environment variables:
  * nothing in this file, the repository, the browser, or any response body.
  *
- * Flow: verify Turnstile -> resolve the group from a fixed allowlist -> add the
- * subscriber to MailerLite -> send the Resend confirmation. A failure before
+ * Flow: validate the request -> resolve the group from a fixed allowlist -> add
+ * the subscriber to MailerLite -> send the Resend confirmation. A failure before
  * MailerLite accepts the registration never sends an email, and a Resend failure
  * never undoes a registration that MailerLite already accepted.
  */
@@ -13,7 +13,6 @@
 
 const ML_API = 'https://connect.mailerlite.com/api';
 const RESEND_API = 'https://api.resend.com/emails';
-const TURNSTILE_VERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
 /* The browser sends a workshop slug. The group id is resolved only from this
  * table, so a caller cannot register anyone into a group of its choosing.
@@ -53,7 +52,7 @@ function corsHeaders(origin) {
   const list = allowedOrigins();
   const headers = {
     'Vary': 'Origin',
-    'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400'
   };
@@ -90,23 +89,6 @@ function readBody(req) {
     req.on('end', () => { try { resolve(JSON.parse(raw)); } catch { resolve(null); } });
     req.on('error', () => resolve(null));
   });
-}
-
-async function verifyTurnstile(token, ip) {
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return { ok: false, reason: 'not_configured' };
-  if (!token) return { ok: false, reason: 'missing_token' };
-  const form = new URLSearchParams({ secret, response: token });
-  if (ip) form.set('remoteip', ip);
-  try {
-    const r = await fetch(TURNSTILE_VERIFY, { method: 'POST', body: form });
-    const data = await r.json().catch(() => ({}));
-    return data && data.success === true
-      ? { ok: true }
-      : { ok: false, reason: 'rejected' };
-  } catch {
-    return { ok: false, reason: 'unreachable' };
-  }
 }
 
 function mlHeaders() {
@@ -240,15 +222,6 @@ module.exports = async function handler(req, res) {
     return res.end();
   }
 
-  /* The public Turnstile site key is configuration, not a secret. Serving it
-   * from here keeps it in one place (Vercel) instead of committed to a public
-   * repository, and the form stays disabled if it has not been configured. */
-  if (req.method === 'GET') {
-    const siteKey = process.env.TURNSTILE_SITE_KEY || '';
-    return send(res, siteKey ? 200 : 503, cors,
-      siteKey ? { siteKey } : { error: 'unavailable' });
-  }
-
   if (req.method !== 'POST') return send(res, 405, cors, { error: 'method_not_allowed' });
 
   /* A browser request must come from a known origin. */
@@ -277,13 +250,6 @@ module.exports = async function handler(req, res) {
   if (!name) return send(res, 400, cors, { error: 'name_required' });
   if (!EMAIL_RE.test(email)) return send(res, 400, cors, { error: 'invalid_email' });
   if (body.consent !== true) return send(res, 400, cors, { error: 'consent_required' });
-
-  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-  const check = await verifyTurnstile(body.turnstileToken, ip);
-  if (!check.ok) {
-    console.warn('[register] turnstile not satisfied:', check.reason, redact(email));
-    return send(res, 403, cors, { error: 'verification_failed' });
-  }
 
   if (!process.env.MAILERLITE_API_TOKEN) {
     console.error('[register] MAILERLITE_API_TOKEN is not configured');
