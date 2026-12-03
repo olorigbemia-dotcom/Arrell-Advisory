@@ -1,0 +1,29 @@
+
+/* Opt-in only: training and workshop pages do not load this file. */
+.arl-photo-pages .nav-brand-name{display:flex;align-items:center;gap:.65rem}
+.arl-photo-pages .arl-brand-mark{width:44px;height:39px;object-fit:contain;flex:none;border-radius:3px;background:#fff}
+.arl-photo-pages .photo-offers{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem!important;margin:2.5rem 0!important;list-style:none;padding:0!important}
+.arl-photo-pages .photo-offers>li{margin:0!important;border:0!important;display:flex}
+.arl-photo-pages .photo-offers a.offer,.arl-photo-pages .photo-service,.arl-photo-pages .photo-explore>a{position:relative;isolation:isolate;overflow:hidden;border-radius:12px!important;border:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-items:flex-start!important;gap:.8rem!important;min-height:380px;padding:1.8rem!important;background:#10263b!important;color:#fff!important;text-decoration:none;width:100%;box-shadow:0 8px 24px #10263b14}
+.arl-photo-pages .card-photo{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover;z-index:-2;transition:transform .35s ease}
+.arl-photo-pages .photo-offers a.offer::after,.arl-photo-pages .photo-service::after,.arl-photo-pages .photo-explore>a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,23,38,.02) 0%,rgba(8,23,38,.65) 35%,rgba(8,23,38,.97) 75%)}
+.arl-photo-pages .photo-explore>a::before{display:none}
+.arl-photo-pages .photo-offers .offer-name{font-size:1.45rem!important;line-height:1.2!important;font-weight:600;color:#fff!important;max-width:none}
+.arl-photo-pages .photo-offers .offer-note{font-size:1rem!important;line-height:1.55!important;color:#fff!important;max-width:none}
+.arl-photo-pages .photo-offers .offer-go{color:#efcf91!important;font-size:1.6rem;position:static!important;align-self:flex-end}
+.arl-photo-pages .photo-service h3,.arl-photo-pages .photo-explore h3{font-size:1.7rem;color:#fff!important}
+.arl-photo-pages .photo-service p,.arl-photo-pages .photo-explore p{color:#fff!important;font-size:1rem;line-height:1.55}
+.arl-photo-pages .photo-service .eyebrow,.arl-photo-pages .photo-service .text-link,.arl-photo-pages .photo-explore>a>span{color:#f0d39c!important}
+.arl-photo-pages .photo-service{min-height:420px}
+.arl-photo-pages .photo-offers a:hover .card-photo,.arl-photo-pages .photo-service:hover .card-photo,.arl-photo-pages .photo-explore>a:hover .card-photo{transform:scale(1.045)}
+.arl-photo-pages .photo-offers a:focus-visible,.arl-photo-pages .photo-service:focus-visible,.arl-photo-pages .photo-explore>a:focus-visible{outline:3px solid #b28133;outline-offset:5px}
+.arl-photo-pages .stock-hero{position:relative;isolation:isolate;background:#10263b!important;color:white!important;padding:9rem 6vw 5rem!important}
+.arl-photo-pages .stock-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--stock-photo) center/cover}
+.arl-photo-pages .stock-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#081726ed,#081726b8 60%,#08172655)}
+.arl-photo-pages .stock-hero h1,.arl-photo-pages .stock-hero .lead{color:white!important;max-width:48rem}
+.arl-photo-pages .stock-hero .sl{color:#f0d39c!important}
+.arl-photo-pages #training{background:#f5f0e6!important}
+.arl-photo-pages #training h2,.arl-photo-pages #training>.sc>.lead{color:#172239!important}
+@media(max-width:1000px){.arl-photo-pages .photo-offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.arl-photo-pages .photo-offers{grid-template-columns:1fr}.arl-photo-pages .photo-offers a.offer,.arl-photo-pages .photo-service{min-height:370px}.arl-photo-pages .arl-brand-mark{width:34px;height:30px}.arl-photo-pages .stock-hero{padding:8rem 6vw 3rem!important}}
+@media(prefers-reduced-motion:reduce){.arl-photo-pages .card-photo{transition:none!important;transform:none!important}}
