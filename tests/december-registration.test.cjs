@@ -269,7 +269,30 @@ test('implementation changes stay within the authorized website wording and navi
     'ai-workshops-springfield/waitlist.js',
     'ai-workshops-springfield/registration.js',
     'ai-workshops-springfield/workshops.js',
-    'tests/business-labs-waitlist.test.cjs'
+    'tests/business-labs-waitlist.test.cjs',
+    /* Open Graph / social sharing metadata. These carry no December workshop
+       detail: only the head's social tags and the shared section image change.
+       The three December workshop pages are deliberately NOT in this set. */
+    'img/og-ai-ready-leaders.png',
+    'mpbp-framework.html',
+    'risk-tiering.html',
+    'ai-ready-leaders/agentic-ai-workflows/index.html',
+    'ai-ready-leaders/ai-thinking-partner/index.html',
+    'ai-ready-leaders/assistant-to-agent/index.html',
+    'ai-ready-leaders/chatgpt-subscription-discovery/index.html',
+    'ai-ready-leaders/claude-discovery/index.html',
+    'ai-ready-leaders/coaching/index.html',
+    'ai-ready-leaders/consistent-content-discovery/index.html',
+    'ai-ready-leaders/expertise-as-an-asset/index.html',
+    'ai-ready-leaders/linkedin-content-workflow/index.html',
+    'ai-ready-leaders/maximize-chatgpt/index.html',
+    'ai-ready-leaders/maximize-claude-pro/index.html',
+    'ai-ready-leaders/prompt-context-engineering/index.html',
+    'ai-ready-leaders/research-idea-development/index.html',
+    'ai-ready-leaders/signature-framework/index.html',
+    'ai-ready-leaders/thought-leadership-studio/index.html',
+    'ai-ready-leaders/thought-leadership-team/index.html',
+    'ai-ready-leaders/why-your-ai-results-are-average/index.html'
   ];
   // The current request explicitly authorizes wording edits across public pages.
   const publicHtml = file => file.endsWith('.html') && !/^(?:docs|research|tests|\.)\//.test(file);
