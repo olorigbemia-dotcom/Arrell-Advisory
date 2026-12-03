@@ -30,6 +30,10 @@
 
 .arl-photo-pages #training>.sc>.text-link{color:#715329!important}
 
+/* Match these homepage introductions to the full image-card grid width. */
+.verified-photography.aa-home main>section>.home-wide-intro>.sh,
+.verified-photography.aa-home main>section>.home-wide-intro>.lead{max-width:none;width:100%;text-wrap:wrap}
+
 /* Verified local photography: opt in per audited page, preserving all other pages. */
 .verified-photography .photo-hero{position:absolute;inset:0;z-index:-2;display:block}
 .verified-photography .photo-hero-image{position:static;display:block;width:100%;height:100%;object-fit:cover;object-position:center}

@@ -1,4 +1,4 @@
-"""Recreate the licensed local photo variants with Pillow (WebP and AVIF support).
+"""Recreate the documented local photo variants with Pillow (WebP and AVIF support).
 
 Usage: python scripts/optimize-photography.py --originals-dir /path/to/originals
 Download each stock source's documented downloadUrl to <asset-id>.jpg there first.
@@ -20,7 +20,7 @@ manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
 output=root/'img'/'photography'
 output.mkdir(exist_ok=True)
 for asset in manifest['assets']:
-    original=root/asset['sourcePath'] if asset['sourceType']=='existing-site' else args.originals_dir/(asset['id']+'.jpg')
+    original=root/asset['sourcePath'] if asset['sourceType'] in ['existing-site','user-supplied'] else args.originals_dir/(asset['id']+'.jpg')
     digest=hashlib.sha256(original.read_bytes()).hexdigest()
     if asset.get('sourceSha256') and asset['sourceSha256']!=digest:
         raise ValueError('Source changed; review provenance before replacing '+asset['id'])
