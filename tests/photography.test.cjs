@@ -11,7 +11,7 @@ const requiredPages = [
   'index.html', 'how-we-help.html', 'methodology.html',
   'ai-strategy-alignment.html', 'workflow-adoption.html',
   'workforce-capability.html', 'organizational-ai-governance.html',
-  'adoption-pilot-advisory.html'
+  'adoption-pilot-advisory.html', 'strategy.html'
 ];
 
 function attributes(tag) {

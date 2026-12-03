@@ -1,0 +1,28 @@
+/* Strategy page only; training and workshop pages do not load this file. */
+.strategy-page .strategy-hero-picture{position:absolute;inset:0;display:block;z-index:-2}
+.strategy-page .strategy-hero .photo-band-img{object-position:center 38%}
+.strategy-page .strategy-hero h1{max-width:12em;text-wrap:balance}
+.strategy-page .strategy-hero .shade-left{background:linear-gradient(90deg,rgba(8,12,20,.95),rgba(8,12,20,.87) 42%,rgba(8,12,20,.38) 75%,rgba(8,12,20,.16))}
+.strategy-page main>.strategy-discussion{padding-top:clamp(3rem,4.6vw,4.25rem);padding-bottom:clamp(2.5rem,3vw,3rem)}
+.strategy-page .strategy-discussion+section{padding-top:clamp(2rem,3vw,3rem)}
+.strategy-page main>.strategy-discussion>.sc>.discussion-title{max-width:none;margin:0;text-align:left;text-wrap:pretty;font-size:clamp(2rem,2.8vw,2.65rem);line-height:1.18;color:#172239}
+.strategy-page .discussion-grid{list-style:none;padding:0;margin:2.2rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.5rem)}
+.strategy-page .discussion-grid>li{min-width:0;border-top:1px solid #b8945f;padding-top:1rem}
+.strategy-page .discussion-number{display:block;font-size:.8rem;letter-spacing:.08em;font-weight:600;color:#785d35;margin-bottom:.7rem}
+.strategy-page .discussion-grid h3{font-family:var(--serif);font-size:clamp(1.5rem,2.3vw,1.85rem);font-weight:500;color:#172239;line-height:1.2;margin-bottom:.7rem}
+.strategy-page .discussion-grid p{font-size:1.02rem;color:#4a5663;line-height:1.65;max-width:36ch;margin-bottom:0}
+.strategy-page .discussion-note{font-size:.95rem;color:#4a5663;margin-top:1.8rem;margin-bottom:0}
+@media(max-width:900px){
+  .strategy-page main>.strategy-hero{padding:5rem 0 2.5rem!important}
+  .strategy-page .strategy-hero-picture{position:relative;inset:auto;z-index:auto;width:100%;aspect-ratio:16/9}
+  .strategy-page .strategy-hero .photo-band-img{position:static;display:block;object-fit:contain;width:100%;height:100%;object-position:center}
+  .strategy-page .strategy-hero .photo-band-shade{display:none}
+  .strategy-page .strategy-hero>.sc{padding:1.8rem 6vw 0}
+  .strategy-page .strategy-hero h1{font-size:clamp(2.4rem,5.5vw,3.4rem);margin-bottom:1rem}
+  .strategy-page .strategy-hero .lead{margin-bottom:0}
+}
+@media(max-width:700px){
+  .strategy-page .discussion-grid{grid-template-columns:1fr;gap:1.5rem;margin-top:1.8rem}
+  .strategy-page .discussion-grid p{max-width:58ch}
+  .strategy-page .discussion-grid h3{font-size:1.65rem}
+}
