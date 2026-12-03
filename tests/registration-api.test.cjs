@@ -660,7 +660,7 @@ test('the two waiting-list consents are recorded separately, with wording from t
   const { ml } = await run(makeReq('POST', LAB_VALID));
   const f = labFields(ml);
   assert.equal(f.lab_requirements,
-    'Acknowledged in-person attendance, laptop and paid AI subscription requirements');
+    'Acknowledged in-person attendance, laptop and AI subscription fee requirements');
   assert.equal(f.lab_consent, 'Agreed to Q1 2027 Business Labs email updates');
   assert.notEqual(f.lab_requirements, f.lab_consent, 'the two consents must not be conflated');
 });
