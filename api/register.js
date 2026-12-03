@@ -11,6 +11,8 @@
  */
 'use strict';
 
+const crypto = require('node:crypto');
+
 const ML_API = 'https://connect.mailerlite.com/api';
 const RESEND_API = 'https://api.resend.com/emails';
 
@@ -180,16 +182,34 @@ function confirmationHtml(name, workshopName) {
 </td></tr></table></td></tr></table></body></html>`;
 }
 
+/* Sends the confirmation. Returns { sent, reason, detail }:
+ *   reason 'sent'           - Resend accepted it
+ *   reason 'not_configured' - a required variable is unset, so Resend was never called
+ *   reason 'rejected'       - Resend answered with an error status
+ *   reason 'request_failed' - the request itself threw or timed out
+ * detail is written for the log and never contains a credential: it carries
+ * variable NAMES when configuration is missing, and Resend's own status, name
+ * and message when a request is refused. */
 async function sendConfirmation(entry, workshop) {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.REGISTRATION_FROM;
   const replyTo = process.env.REGISTRATION_REPLY_TO;
-  if (!key || !from) return false;
-  /* Same key for a repeat of the same registration, so Resend itself will not
-   * send the confirmation twice even if this runs again. */
-  const idem = 'arl-' + entry.slug + '-' +
-    require('node:crypto').createHash('sha256').update(entry.email.toLowerCase()).digest('hex').slice(0, 32);
+
+  /* Distinguish "never attempted" from "refused". Only names are reported. */
+  const missing = [];
+  if (!key) missing.push('RESEND_API_KEY');
+  if (!from) missing.push('REGISTRATION_FROM');
+  if (missing.length) {
+    return { sent: false, reason: 'not_configured',
+             detail: 'unset: ' + missing.join(', ') };
+  }
+
   try {
+    /* Inside the try: a failure here must not escape and must not be mistaken
+       for a failed registration. The same key for a repeat of the same
+       registration, so Resend itself will not send the confirmation twice. */
+    const idem = 'arl-' + entry.slug + '-' +
+      crypto.createHash('sha256').update(entry.email.toLowerCase()).digest('hex').slice(0, 32);
     const r = await fetch(RESEND_API, {
       method: 'POST',
       headers: {
@@ -206,9 +226,28 @@ async function sendConfirmation(entry, workshop) {
         html: confirmationHtml(entry.name, workshop.name)
       })
     });
-    return r.ok;
-  } catch {
-    return false;
+    if (r.ok) return { sent: true, reason: 'sent', status: r.status };
+
+    /* Resend names the reason in the body. Neither field carries a credential. */
+    let name = '', message = '';
+    try {
+      const body = await r.json();
+      const err = (body && body.error) || body || {};
+      name = String(err.name || '');
+      message = String(err.message || '');
+    } catch { /* the body was not JSON; the status alone has to do */ }
+    return {
+      sent: false, reason: 'rejected', status: r.status,
+      detail: 'status=' + r.status +
+              (name ? ' name=' + name : '') +
+              (message ? ' message=' + message.slice(0, 200) : '')
+    };
+  } catch (err) {
+    return {
+      sent: false, reason: 'request_failed',
+      detail: ((err && err.name) || 'Error') +
+              (err && err.message ? ': ' + String(err.message).slice(0, 200) : '')
+    };
   }
 }
 
@@ -279,13 +318,26 @@ module.exports = async function handler(req, res) {
     return send(res, 502, cors, { error: 'registration_failed' });
   }
 
-  const emailSent = await sendConfirmation(entry, workshop);
-  if (!emailSent) {
-    /* The registration stands. Only the confirmation failed. */
-    console.error('[register] confirmation email not delivered for', redact(email),
-      'workshop', entry.slug);
+  /* MailerLite has accepted the registration by this point. Nothing that
+     happens while sending the confirmation may turn that into a failure, so
+     even an unexpected throw is caught here and reported as a delivery
+     problem rather than a failed registration. */
+  let delivery;
+  try {
+    delivery = await sendConfirmation(entry, workshop);
+  } catch (err) {
+    delivery = { sent: false, reason: 'request_failed',
+                 detail: ((err && err.name) || 'Error') + ' (uncaught)' };
   }
-  return send(res, 200, cors, { ok: true, status: 'registered', emailSent });
+  if (!delivery || delivery.sent !== true) {
+    /* The registration stands. Only the confirmation failed. */
+    const reason = (delivery && delivery.reason) || 'request_failed';
+    const detail = (delivery && delivery.detail) || 'no detail';
+    console.error('[register] confirmation email not delivered for', redact(email),
+      'workshop', entry.slug, '| reason=' + reason, '|', detail);
+  }
+  return send(res, 200, cors,
+    { ok: true, status: 'registered', emailSent: delivery ? delivery.sent === true : false });
 };
 
 /* Exported for tests. Not part of the HTTP surface. */

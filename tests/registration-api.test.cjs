@@ -68,8 +68,18 @@ async function run(req, opts = {}) {
                json: async () => (o.mlOk ? { data: { id: '1' } } : { message: 'upstream detail' }) };
     }
     if (u.includes('api.resend.com')) {
-      return { ok: o.resendOk, status: o.resendOk ? 200 : 500,
-               json: async () => (o.resendOk ? { id: 'e1' } : { message: 'resend detail' }) };
+      if (o.resendThrows) {
+        const e = new Error('socket hang up'); e.name = 'TypeError'; throw e;
+      }
+      if (o.resendOk) return { ok: true, status: 200, json: async () => ({ id: 'e1' }) };
+      const status = o.resendStatus || 500;
+      return {
+        ok: false, status,
+        json: async () => {
+          if (o.resendBodyInvalid) throw new Error('not json');
+          return o.resendBody || { message: 'resend detail' };
+        }
+      };
     }
     throw new Error('unexpected call ' + u);
   };
@@ -406,4 +416,166 @@ test('a malformed body is refused without touching anything upstream', async () 
     assert(res.statusCode >= 400 && res.statusCode < 500, 'expected a client error');
     assert.equal(calls.length, 0);
   }
+});
+
+/* ---- Resend failure instrumentation ---------------------------------- */
+
+test('a missing Resend variable is reported as not configured, and Resend is never called', async () => {
+  for (const [unset, name] of [['RESEND_API_KEY', 'RESEND_API_KEY'],
+                               ['REGISTRATION_FROM', 'REGISTRATION_FROM']]) {
+    const { res, resend, ml, logs } = await run(makeReq('POST', VALID), { env: { [unset]: '' } });
+    const text = logs.join('\n');
+    assert.equal(res.statusCode, 200, name + ': the registration must still succeed');
+    assert.deepEqual(res.body, { ok: true, status: 'registered', emailSent: false });
+    assert(ml, name + ': the registration itself must still have been written');
+    assert.equal(resend, undefined, name + ': Resend must not be called when unconfigured');
+    assert(text.includes('reason=not_configured'), name + ': reason not logged: ' + text);
+    assert(text.includes(name), name + ': the unset variable is not named: ' + text);
+  }
+});
+
+test('both missing variables are named together', async () => {
+  const { logs } = await run(makeReq('POST', VALID),
+    { env: { RESEND_API_KEY: '', REGISTRATION_FROM: '' } });
+  const text = logs.join('\n');
+  assert(text.includes('RESEND_API_KEY') && text.includes('REGISTRATION_FROM'), text);
+  assert(text.includes('reason=not_configured'), text);
+});
+
+test('a rejected Resend request logs the status, name and message', async () => {
+  const { res, logs } = await run(makeReq('POST', VALID), {
+    resendOk: false, resendStatus: 403,
+    resendBody: { name: 'restricted_api_key', message: 'This API key is restricted to only send emails.' }
+  });
+  const text = logs.join('\n');
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.emailSent, false);
+  assert(text.includes('reason=rejected'), 'reason not logged: ' + text);
+  assert(text.includes('status=403'), 'status not logged: ' + text);
+  assert(text.includes('name=restricted_api_key'), 'error name not logged: ' + text);
+  assert(text.includes('This API key is restricted'), 'error message not logged: ' + text);
+});
+
+test('a rejected request is reported for each status Resend documents', async () => {
+  const cases = [
+    [401, 'missing_api_key', 'Missing API Key'],
+    [403, 'suspended_api_key', 'This API key is suspended'],
+    [400, 'validation_error', 'An error was found with one or more fields in the request.'],
+    [400, 'invalid_idempotency_key', 'Idempotency keys, if present, must have between 1 and 256 characters.'],
+    [422, 'missing_required_field', 'The request body is missing one or more required fields.']
+  ];
+  for (const [status, name, message] of cases) {
+    const { res, logs } = await run(makeReq('POST', VALID),
+      { resendOk: false, resendStatus: status, resendBody: { name, message } });
+    const text = logs.join('\n');
+    assert.equal(res.body.emailSent, false, status + ': emailSent should be false');
+    assert.equal(res.body.status, 'registered', status + ': registration must stand');
+    assert(text.includes('status=' + status), status + ': status missing from log');
+    assert(text.includes('name=' + name), status + ': name missing from log');
+  }
+});
+
+test('an error wrapped in an error envelope is still read', async () => {
+  const { logs } = await run(makeReq('POST', VALID), {
+    resendOk: false, resendStatus: 403,
+    resendBody: { error: { name: 'invalid_permission', message: 'Access token is missing required scopes.' } }
+  });
+  const text = logs.join('\n');
+  assert(text.includes('name=invalid_permission'), text);
+  assert(text.includes('missing required scopes'), text);
+});
+
+test('a non-JSON error body still reports the status', async () => {
+  const { res, logs } = await run(makeReq('POST', VALID),
+    { resendOk: false, resendStatus: 502, resendBodyInvalid: true });
+  const text = logs.join('\n');
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.emailSent, false);
+  assert(text.includes('reason=rejected') && text.includes('status=502'), text);
+});
+
+test('a thrown Resend request is reported as request_failed, not as a failed registration', async () => {
+  const { res, ml, logs } = await run(makeReq('POST', VALID), { resendThrows: true });
+  const text = logs.join('\n');
+  assert.equal(res.statusCode, 200, 'a transport failure must not fail the registration');
+  assert.deepEqual(res.body, { ok: true, status: 'registered', emailSent: false });
+  assert(ml, 'the registration must still have been written');
+  assert(text.includes('reason=request_failed'), 'reason not logged: ' + text);
+  assert(text.includes('TypeError'), 'error name not logged: ' + text);
+});
+
+test('an overlong Resend message is truncated in the log', async () => {
+  const { logs } = await run(makeReq('POST', VALID), {
+    resendOk: false, resendStatus: 400,
+    resendBody: { name: 'validation_error', message: 'x'.repeat(5000) }
+  });
+  const line = logs.join('\n');
+  const run_ = line.match(/x+/);
+  assert(run_ && run_[0].length <= 200, 'message was not truncated: ' + (run_ ? run_[0].length : 0));
+});
+
+test('no Resend failure path ever logs a credential or a full address', async () => {
+  const scenarios = [
+    { env: { RESEND_API_KEY: '' } },
+    { env: { REGISTRATION_FROM: '' } },
+    { resendOk: false, resendStatus: 401, resendBody: { name: 'missing_api_key', message: 'Missing API Key' } },
+    { resendOk: false, resendStatus: 502, resendBodyInvalid: true },
+    { resendThrows: true }
+  ];
+  for (const opts of scenarios) {
+    const { res, logs } = await run(makeReq('POST', VALID), opts);
+    const text = logs.join('\n');
+    for (const secret of ['test-ml-token', 'test-resend-key']) {
+      assert(!text.includes(secret), 'secret in log: ' + text);
+    }
+    assert(!text.includes('jane@example.com'), 'full address in log: ' + text);
+    assert(text.includes('j***@example.com'), 'address should be redacted, not absent: ' + text);
+    assert(!/Bearer/.test(text), 'authorization header in log: ' + text);
+    // The visitor still learns nothing internal.
+    const body = JSON.stringify(res.body);
+    assert(!/status=|reason=|name=|Missing API Key|TypeError/.test(body),
+      'internal detail leaked to the visitor: ' + body);
+  }
+});
+
+test('a successful send logs nothing and reports emailSent true', async () => {
+  const { res, logs } = await run(makeReq('POST', VALID));
+  assert.deepEqual(res.body, { ok: true, status: 'registered', emailSent: true });
+  assert.equal(logs.length, 0, 'a successful registration should log nothing: ' + logs.join('|'));
+});
+
+test('the participant-facing response shape is unchanged across every delivery outcome', async () => {
+  const outcomes = [
+    [{}, { ok: true, status: 'registered', emailSent: true }],
+    [{ resendOk: false }, { ok: true, status: 'registered', emailSent: false }],
+    [{ resendThrows: true }, { ok: true, status: 'registered', emailSent: false }],
+    [{ env: { RESEND_API_KEY: '' } }, { ok: true, status: 'registered', emailSent: false }],
+    [{ existingGroups: [DEC8_GROUP] }, { ok: true, status: 'already_registered', emailSent: false }]
+  ];
+  for (const [opts, expected] of outcomes) {
+    const { res } = await run(makeReq('POST', VALID), opts);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(res.body, expected);
+  }
+});
+
+test('the idempotency key is still sent, and is computed inside the guarded path', async () => {
+  const { resend } = await run(makeReq('POST', VALID));
+  assert(resend.headers['Idempotency-Key'], 'idempotency key missing');
+  assert(resend.headers['Idempotency-Key'].length <= 256, 'key exceeds the documented 256 characters');
+  const src = require('node:fs').readFileSync(handlerPath, 'utf8');
+  assert(/^const crypto = require\('node:crypto'\);$/m.test(src),
+    'crypto should be imported at the top level');
+  const fn = src.slice(src.indexOf('async function sendConfirmation'));
+  const tryAt = fn.indexOf('try {');
+  const idemAt = fn.indexOf('const idem =');
+  assert(tryAt !== -1 && idemAt > tryAt, 'the idempotency key is computed outside the try block');
+});
+
+test('MailerLite failure handling is untouched by the instrumentation', async () => {
+  const { res, resend, logs } = await run(makeReq('POST', VALID), { mlOk: false });
+  assert.equal(res.statusCode, 502);
+  assert.deepEqual(res.body, { error: 'registration_failed' });
+  assert.equal(resend, undefined, 'no confirmation for a failed registration');
+  assert(!logs.join('\n').includes('reason='), 'a delivery reason should not be logged when nothing was registered');
 });
