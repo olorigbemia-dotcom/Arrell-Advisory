@@ -10,7 +10,7 @@ Updated `index.html`, `how-we-help.html`, `methodology.html`, `ai-strategy-align
 
 Training and workshop pages are excluded: `training.html`, `ai-literacy-fluency.html` (workshops and team learning), `ai-ready-leaders/**`, and `ai-workshops-springfield/**`. Their page files, shared presentation styles, scripts and original photo assets are unchanged. The homepage and advisory hub still link to literacy/training; their illustrative cards are within this audit.
 
-`strategy.html` already uses an actual Arrell exhibition photograph, so its page remains unchanged. `responsible-ai-transformation-design.html` has no photographic slots. Existing meaningful capability SVGs and the methodology diagram are preserved.
+The initial audit retained the actual Arrell exhibition photograph on `strategy.html`. A later owner-requested update replaces it with the verified executive conference-room photograph; see the strategy-page update below. `responsible-ai-transformation-design.html` has no photographic slots. Existing meaningful capability SVGs and the methodology diagram are preserved.
 
 ## Selection and provenance
 
@@ -66,3 +66,13 @@ The follow-up combines the two homepage photo swaps above with full-width headin
 Removed the How We Help “Start with clarity / Where to begin.” section and its three introductory columns. Its hero heading and supporting sentence use the full content width, with fluid heading type and natural wrapping on smaller screens. The six photographic advisory-service cards remain unchanged.
 
 Replaced only the homepage Adoption & Pilot Advisory card image with the exact user-supplied PNG retained at `img/adoption-pilot-team.png`. Visual and pixel comparison identifies it as a 16:9 crop of the previously verified Christina / WOCinTech Unsplash photograph `ftCWdZOFZqo`, already used in the How We Help hero; the manifest records that shared underlying identity and comparison evidence. The known source, photographer and Unsplash license attribution are retained. An explicit source crop `(300, 240, 1560, 1080)` preserves the participants while reducing ceiling space, producing 480/800/1200-pixel AVIF/WebP variants without enlargement. Only the six superseded `formal-document-advisory` card derivatives were removed. All 15 card photographs remain distinct from one another; the pilot photograph also appears in the advisory hero. Training/workshop pages and assets remain untouched.
+
+## Strategy conversation page update
+
+Replaced only the `strategy.html` exhibition hero with the existing Kampus Production conference-room photograph, Pexels photo 8463151, published June 24, 2021, under the Pexels License. Its individual source, license, 2021 publication evidence and source hash remain recorded under `executive-conference-room` in the manifest. This is illustrative stock; neither the alternative text nor page copy identifies the subjects as Arrell staff, clients or actual board members. No new image generation, editing, download or derivative asset is introduced.
+
+The hero reuses the locally hosted 960/1440/1920-pixel AVIF/WebP landscape versions with responsive selection, explicit dimensions, descriptive alternative text, eager loading and high fetch priority. On phones and small tablets the full landscape photograph appears above the text, preserving the meeting participants instead of reusing the narrow portrait crop. The original exhibition asset is retained because it may still be used elsewhere.
+
+The discussion heading now uses the section width and aligns with the three numbered discussion points. The layout has consistent top rules, spacing and type; the call note is shortened to its positive statement about fit and next steps. The booking form and its behavior are unchanged. New styling is in `strategy.css`, loaded only by this page. Training/workshop pages and their shared presentation are unchanged.
+
+Validation: eight photography/JavaScript checks passed. Local Edge checks at 360, 390, 768, 1024, 1440 and 1920 pixels verified responsive image loading, no horizontal overflow or missing local resources, a one-line discussion heading at desktop widths, full landscape composition above the copy below 900 pixels, and three-column/one-column discussion layouts. Desktop and phone screenshots were visually inspected; mobile navigation opened/closed and the booking form matched the original markup exactly. No live inquiry was submitted. This static site has no build command.
