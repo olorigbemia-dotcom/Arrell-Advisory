@@ -11,7 +11,6 @@
 .strategy-page .discussion-number{display:block;font-size:.8rem;letter-spacing:.08em;font-weight:600;color:#785d35;margin-bottom:.7rem}
 .strategy-page .discussion-grid h3{font-family:var(--serif);font-size:clamp(1.5rem,2.3vw,1.85rem);font-weight:500;color:#172239;line-height:1.2;margin-bottom:.7rem}
 .strategy-page .discussion-grid p{font-size:1.02rem;color:#4a5663;line-height:1.65;max-width:36ch;margin-bottom:0}
-.strategy-page .discussion-note{font-size:.95rem;color:#4a5663;margin-top:1.8rem;margin-bottom:0}
 @media(max-width:900px){
   .strategy-page main>.strategy-hero{padding:5rem 0 2.5rem!important}
   .strategy-page .strategy-hero-picture{position:relative;inset:auto;z-index:auto;width:100%;aspect-ratio:16/9}
