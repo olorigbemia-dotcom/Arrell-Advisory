@@ -833,3 +833,80 @@ test('the allowlist holds exactly the three approved destinations', () => {
   assert.equal(handler.WORKSHOPS['business-labs-waiting-list'].kind, 'waiting-list');
   assert.equal(handler.WORKSHOPS['business-labs-waiting-list'].closesAt, undefined);
 });
+
+/* ---- consent separation ----------------------------------------------- */
+
+test('a waiting-list signup records no marketing consent, even if one is injected', async () => {
+  for (const injected of [true, 'true', 1]) {
+    const { ml } = await run(makeReq('POST',
+      Object.assign({}, LAB_VALID, { marketing: injected, accepts_marketing: injected })));
+    const body = ml.body;
+    const f = labFields(ml);
+    assert(!('arl_marketing' in f), 'arl_marketing must not appear on a waiting-list signup');
+    assert(!('marketing' in f), 'a marketing field must not appear on a waiting-list signup');
+    assert(!body.includes('accepts_marketing'), 'the managed field must not be written');
+    assert(!body.includes(handler.MARKETING_WORDING_YES),
+      'December marketing wording must not reach a waiting-list signup');
+    /* The only consents recorded are the two the page asks for. */
+    const consentKeys = Object.keys(f).filter(k => /consent|marketing|requirements/.test(k));
+    assert.deepEqual(consentKeys.sort(), ['lab_consent', 'lab_requirements']);
+  }
+});
+
+test('the required waiting-list consent authorises Business Labs communications specifically', async () => {
+  const { ml } = await run(makeReq('POST', LAB_VALID));
+  const wording = labFields(ml).lab_consent;
+  assert.match(wording, /Business Labs/, 'the consent must name Business Labs');
+  assert.equal(wording, 'Agreed to Q1 2027 Business Labs email updates');
+  // It is not a general marketing permission.
+  assert(!/all Arrell Advisory|any Arrell Advisory|general/i.test(wording));
+});
+
+test('the two waiting-list consents are never granted by default', async () => {
+  // Neither can be inferred: each must be explicitly true in the request.
+  const withoutConsent = await run(makeReq('POST',
+    Object.assign({}, LAB_VALID, { consent: undefined })));
+  assert.equal(withoutConsent.res.body.error, 'consent_required');
+  assert.equal(withoutConsent.ml, undefined);
+  const withoutRequirements = await run(makeReq('POST',
+    Object.assign({}, LAB_VALID, { requirements: undefined })));
+  assert.equal(withoutRequirements.res.body.error, 'requirements_required');
+  assert.equal(withoutRequirements.ml, undefined);
+  // A truthy-but-not-true value is not consent either.
+  for (const sloppy of ['yes', 1, 'true', {}]) {
+    const a = await run(makeReq('POST', Object.assign({}, LAB_VALID, { consent: sloppy })));
+    assert.equal(a.res.body.error, 'consent_required', 'consent accepted from ' + JSON.stringify(sloppy));
+    const b = await run(makeReq('POST', Object.assign({}, LAB_VALID, { requirements: sloppy })));
+    assert.equal(b.res.body.error, 'requirements_required',
+      'requirements accepted from ' + JSON.stringify(sloppy));
+  }
+});
+
+test('December marketing consent stays optional, separate and off unless given', async () => {
+  const off = await run(makeReq('POST', Object.assign({}, VALID, { marketing: false })));
+  const on = await run(makeReq('POST', Object.assign({}, VALID, { marketing: true })));
+  const omitted = await run(makeReq('POST', (() => {
+    const b = Object.assign({}, VALID); delete b.marketing; return b;
+  })()));
+  assert.equal(JSON.parse(off.ml.body).fields.arl_marketing, handler.MARKETING_WORDING_NO);
+  assert.equal(JSON.parse(on.ml.body).fields.arl_marketing, handler.MARKETING_WORDING_YES);
+  assert.equal(JSON.parse(omitted.ml.body).fields.arl_marketing, handler.MARKETING_WORDING_NO,
+    'an omitted marketing choice must never count as granted');
+  // Registration consent is unaffected by the marketing answer in every case.
+  for (const r of [off, on, omitted]) {
+    assert.equal(JSON.parse(r.ml.body).fields.arl_consent, handler.CONSENT_WORDING);
+  }
+  // And no lab consent leaks into a December registration.
+  assert(!off.ml.body.includes('lab_consent'));
+});
+
+test('the waiting-list acknowledgement describes the list, not a marketing subscription', async () => {
+  const { resend } = await run(makeReq('POST', LAB_VALID));
+  const sent = JSON.parse(resend.body);
+  for (const body of [sent.text, sent.html]) {
+    assert(/priority waiting list/i.test(body), 'must name the waiting list');
+    assert(/not a confirmed place/i.test(body));
+    // It must not describe itself as a newsletter or marketing subscription.
+    assert(!/newsletter|unsubscribe from marketing|marketing list/i.test(body));
+  }
+});
