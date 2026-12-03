@@ -27,3 +27,5 @@
 @media(max-width:1000px){.arl-photo-pages .photo-offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.arl-photo-pages .photo-offers{grid-template-columns:1fr}.arl-photo-pages .photo-offers a.offer,.arl-photo-pages .photo-service{min-height:370px}.arl-photo-pages .arl-brand-mark{width:34px;height:30px}.arl-photo-pages .stock-hero{padding:8rem 6vw 3rem!important}}
 @media(prefers-reduced-motion:reduce){.arl-photo-pages .card-photo{transition:none!important;transform:none!important}}
+
+.arl-photo-pages #training>.sc>.text-link{color:#715329!important}
