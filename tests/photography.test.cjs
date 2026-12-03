@@ -210,9 +210,10 @@ test('all fifteen image-bearing homepage and advisory cards have distinct photog
 
 test('training, workshops and their shared presentation remain unchanged', () => {
   const protectedPaths = [
-    // ai-ready-leaders is deliberately not listed: the December workshop
-    // registration journeys are under active, authorised development there.
-    'training.html', 'ai-literacy-fluency.html', 'ai-workshops-springfield',
+    // ai-ready-leaders and ai-workshops-springfield are deliberately not
+    // listed: the December workshop registration journeys and the Business
+    // Labs waiting list are under active, authorised development there.
+    'training.html', 'ai-literacy-fluency.html',
     'styles.css', 'adoption.css', 'redesign.css', 'light.css', 'editorial-pages.css',
     'home-services.css', 'navigation.css', 'navigation.js', 'capability.css'
   ];

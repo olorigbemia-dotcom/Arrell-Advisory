@@ -594,3 +594,334 @@ test('MailerLite failure handling is untouched by the instrumentation', async ()
   assert.equal(resend, undefined, 'no confirmation for a failed registration');
   assert(!logs.join('\n').includes('reason='), 'a delivery reason should not be logged when nothing was registered');
 });
+
+/* ---- Business Labs priority waiting list ------------------------------ */
+
+const LAB_GROUP = '205820544640092095';
+const LAB_VALID = {
+  workshop: 'business-labs-waiting-list',
+  name: 'Sam Trader', email: 'sam@example.com',
+  consent: true, requirements: true,
+  lab_business: 'Trader & Co',
+  lab_role: 'Small business owner',
+  lab_topics: ['Build Your AI-Powered Business Assistant', 'Other AI business workflows'],
+  lab_wednesday: 'Yes',
+  lab_days: ['Monday', 'Thursday'],
+  lab_times: ['Morning'],
+  lab_price: '$100–$189',
+  lab_task: 'Chasing invoices'
+};
+const labFields = ml => JSON.parse(ml.body).fields;
+
+test('a waiting-list signup joins the Business Labs waiting list and nothing else', async () => {
+  const { res, ml } = await run(makeReq('POST', LAB_VALID));
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body, { ok: true, status: 'registered', emailSent: true });
+  const sent = JSON.parse(ml.body);
+  assert.deepEqual(sent.groups, [LAB_GROUP]);
+  assert.equal(sent.email, 'sam@example.com');
+});
+
+test('a waiting-list signup is active, so no confirmation link is required', async () => {
+  const { ml } = await run(makeReq('POST', LAB_VALID));
+  assert.equal(JSON.parse(ml.body).status, 'active');
+});
+
+test('a caller cannot steer a waiting-list signup into another group', async () => {
+  const { ml } = await run(makeReq('POST',
+    Object.assign({}, LAB_VALID, { groups: [THOUGHT_LEADER_GROUP], groupId: THOUGHT_LEADER_GROUP })));
+  assert.deepEqual(JSON.parse(ml.body).groups, [LAB_GROUP]);
+});
+
+test('the old AIUSI account is never referenced by a waiting-list signup', async () => {
+  const { calls } = await run(makeReq('POST', LAB_VALID));
+  for (const c of calls) {
+    assert(!c.url.includes(AIUSI_ACCOUNT), 'AIUSI id in a request URL');
+    assert(!c.body.includes(AIUSI_ACCOUNT), 'AIUSI id in a request body');
+  }
+});
+
+test('every waiting-list answer is recorded, with multi-selects joined', async () => {
+  const { ml } = await run(makeReq('POST', LAB_VALID));
+  const f = labFields(ml);
+  assert.equal(f.name, 'Sam Trader');
+  assert.equal(f.lab_business, 'Trader & Co');
+  assert.equal(f.lab_role, 'Small business owner');
+  assert.equal(f.lab_topics,
+    'Build Your AI-Powered Business Assistant; Other AI business workflows');
+  assert.equal(f.lab_wednesday, 'Yes');
+  assert.equal(f.lab_days, 'Monday; Thursday');
+  assert.equal(f.lab_times, 'Morning');
+  assert.equal(f.lab_price, '$100–$189');
+  assert.equal(f.lab_task, 'Chasing invoices');
+});
+
+test('the two waiting-list consents are recorded separately, with wording from the server', async () => {
+  const { ml } = await run(makeReq('POST', LAB_VALID));
+  const f = labFields(ml);
+  assert.equal(f.lab_requirements,
+    'Acknowledged in-person attendance, laptop and paid AI subscription requirements');
+  assert.equal(f.lab_consent, 'Agreed to Q1 2027 Business Labs email updates');
+  assert.notEqual(f.lab_requirements, f.lab_consent, 'the two consents must not be conflated');
+});
+
+test('waiting-list consent wording cannot be supplied by the caller', async () => {
+  const { ml } = await run(makeReq('POST', Object.assign({}, LAB_VALID, {
+    lab_consent: 'INJECTED', lab_requirements: 'INJECTED', consentWording: 'INJECTED'
+  })));
+  assert(!ml.body.includes('INJECTED'));
+});
+
+test('a custom investment amount is normalised to USD', async () => {
+  for (const [input, expected] of [['250', '$250.00'], [189.5, '$189.50'], ['0', '$0.00']]) {
+    const { ml } = await run(makeReq('POST',
+      Object.assign({}, LAB_VALID, { lab_price: 'other', lab_price_other: input })));
+    assert.equal(labFields(ml).lab_price, expected, 'for input ' + input);
+  }
+});
+
+test('a nonsensical custom amount is refused and nothing is written', async () => {
+  for (const bad of ['abc', '', -5, null, undefined, 1e9]) {
+    const { res, ml } = await run(makeReq('POST',
+      Object.assign({}, LAB_VALID, { lab_price: 'other', lab_price_other: bad })));
+    assert.equal(res.statusCode, 400, 'for ' + bad);
+    assert.equal(res.body.error, 'price_required');
+    assert.equal(ml, undefined);
+  }
+});
+
+test('an answer outside the published options is refused', async () => {
+  const cases = [
+    [{ lab_role: 'Chief Wizard' }, 'role_required'],
+    [{ lab_topics: ['Something else entirely'] }, 'topics_required'],
+    [{ lab_days: ['Sunday'] }, 'days_required'],
+    [{ lab_times: ['Midnight'] }, 'times_required'],
+    [{ lab_wednesday: 'Maybe' }, 'wednesday_required'],
+    [{ lab_price: '$1–$2' }, 'price_required']
+  ];
+  for (const [patch, code] of cases) {
+    const { res, ml } = await run(makeReq('POST', Object.assign({}, LAB_VALID, patch)));
+    assert.equal(res.statusCode, 400, JSON.stringify(patch));
+    assert.equal(res.body.error, code, JSON.stringify(patch));
+    assert.equal(ml, undefined, 'nothing may be written for ' + code);
+  }
+});
+
+test('every required waiting-list answer is enforced server-side', async () => {
+  const cases = [
+    [{ lab_business: '   ' }, 'business_required'],
+    [{ lab_role: '' }, 'role_required'],
+    [{ lab_topics: [] }, 'topics_required'],
+    [{ lab_wednesday: '' }, 'wednesday_required'],
+    [{ lab_days: [] }, 'days_required'],
+    [{ lab_times: [] }, 'times_required'],
+    [{ lab_price: '' }, 'price_required'],
+    [{ lab_task: '  ' }, 'task_required'],
+    [{ requirements: false }, 'requirements_required'],
+    [{ consent: false }, 'consent_required'],
+    [{ name: '' }, 'name_required'],
+    [{ email: 'nope' }, 'invalid_email']
+  ];
+  for (const [patch, code] of cases) {
+    const { res, ml, resend } = await run(makeReq('POST', Object.assign({}, LAB_VALID, patch)));
+    assert.equal(res.statusCode, 400, JSON.stringify(patch));
+    assert.equal(res.body.error, code, JSON.stringify(patch));
+    assert.equal(ml, undefined, 'nothing written for ' + code);
+    assert.equal(resend, undefined, 'no email for ' + code);
+  }
+});
+
+test('a single-value multi-select answer is still accepted', async () => {
+  const { res, ml } = await run(makeReq('POST', Object.assign({}, LAB_VALID,
+    { lab_topics: 'Build Your Automated Marketing System', lab_days: 'Friday' })));
+  assert.equal(res.statusCode, 200);
+  assert.equal(labFields(ml).lab_topics, 'Build Your Automated Marketing System');
+  assert.equal(labFields(ml).lab_days, 'Friday');
+});
+
+test('duplicate answers in a multi-select are not repeated', async () => {
+  const { ml } = await run(makeReq('POST',
+    Object.assign({}, LAB_VALID, { lab_days: ['Monday', 'Monday', 'Friday'] })));
+  assert.equal(labFields(ml).lab_days, 'Monday; Friday');
+});
+
+test('the waiting-list and workshop journeys do not leak fields into each other', async () => {
+  const lab = await run(makeReq('POST', LAB_VALID));
+  for (const key of ['arl_role', 'arl_goal', 'arl_consent', 'arl_marketing']) {
+    assert(!(key in labFields(lab.ml)), key + ' should not appear on a waiting-list signup');
+  }
+  const workshop = await run(makeReq('POST', VALID));
+  for (const key of Object.keys(labFields(lab.ml))) {
+    if (key === 'name') continue;
+    assert(!(key in labFields(workshop.ml)), key + ' should not appear on a workshop registration');
+  }
+});
+
+test('the managed accepts_marketing field is not written by a waiting-list signup', async () => {
+  const { ml } = await run(makeReq('POST', LAB_VALID));
+  assert(!ml.body.includes('accepts_marketing'));
+  assert(!ml.body.includes('httpsmailerlitecom'));
+});
+
+test('the waiting list has no cutoff', async () => {
+  for (const now of [Date.UTC(2027, 5, 1), Date.UTC(2030, 0, 1)]) {
+    const { res } = await run(makeReq('POST', LAB_VALID), { now });
+    assert.equal(res.statusCode, 200, 'the waiting list should not close');
+  }
+});
+
+test('the acknowledgement says the waiting list is not a place, and promises nothing unapproved', async () => {
+  const { resend } = await run(makeReq('POST', LAB_VALID));
+  const sent = JSON.parse(resend.body);
+  assert.equal(sent.subject, 'You are on the Business Labs priority waiting list');
+  assert.notEqual(sent.subject, 'Your workshop registration is confirmed');
+  for (const body of [sent.text, sent.html]) {
+    assert(/not a confirmed place/i.test(body), 'must state it is not a place in a lab');
+    assert(/registration has not opened/i.test(body), 'must say registration has not opened');
+    assert(/when registration opens/i.test(body), 'must say what happens next');
+    // Nothing invented: no price, date, priority window or eligibility rule.
+    assert(!/48[- ]hour|early access|priority registration window/i.test(body), 'priority promise present');
+    assert(!/\$\d/.test(body), 'a price appears in the acknowledgement');
+    assert(!/January|February|March|2027/.test(body), 'a date appears in the acknowledgement');
+    assert(!/zoom|teams|meet\.google/i.test(body), 'a platform appears in the acknowledgement');
+  }
+});
+
+test('a workshop registration still gets the workshop email, not the waiting-list one', async () => {
+  const { resend } = await run(makeReq('POST', VALID));
+  const sent = JSON.parse(resend.body);
+  assert.equal(sent.subject, 'Your workshop registration is confirmed');
+  assert(!/waiting list/i.test(sent.text));
+});
+
+test('someone already on the waiting list is told, and gets no second email', async () => {
+  const { res, ml, resend } = await run(makeReq('POST', LAB_VALID),
+    { existingGroups: [LAB_GROUP] });
+  assert.deepEqual(res.body, { ok: true, status: 'already_registered', emailSent: false });
+  assert.equal(ml, undefined, 'duplicate record written');
+  assert.equal(resend, undefined, 'duplicate acknowledgement sent');
+});
+
+test('being registered for a December workshop does not count as being on the waiting list', async () => {
+  const { res, ml } = await run(makeReq('POST', LAB_VALID), { existingGroups: [THOUGHT_LEADER_GROUP] });
+  assert.equal(res.body.status, 'registered');
+  assert.deepEqual(JSON.parse(ml.body).groups, [LAB_GROUP]);
+});
+
+test('a waiting-list signup has its own idempotency key', async () => {
+  const a = await run(makeReq('POST', LAB_VALID));
+  const b = await run(makeReq('POST', LAB_VALID));
+  assert.equal(a.resend.headers['Idempotency-Key'], b.resend.headers['Idempotency-Key']);
+  const workshop = await run(makeReq('POST', Object.assign({}, VALID, { email: 'sam@example.com' })));
+  assert.notEqual(a.resend.headers['Idempotency-Key'],
+    workshop.resend.headers['Idempotency-Key'], 'keys collide across journeys');
+});
+
+test('a MailerLite failure on a waiting-list signup sends no acknowledgement', async () => {
+  const { res, resend } = await run(makeReq('POST', LAB_VALID), { mlOk: false });
+  assert.equal(res.statusCode, 502);
+  assert.deepEqual(res.body, { error: 'registration_failed' });
+  assert.equal(resend, undefined);
+});
+
+test('a Resend failure on a waiting-list signup keeps the signup', async () => {
+  const { res, ml, logs } = await run(makeReq('POST', LAB_VALID), { resendOk: false });
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body, { ok: true, status: 'registered', emailSent: false });
+  assert(ml, 'the signup itself must stand');
+  assert(logs.join('\n').includes('reason=rejected'));
+  assert(!logs.join('\n').includes('sam@example.com'), 'full address logged');
+});
+
+test('CORS applies to the waiting list too', async () => {
+  const good = await run(makeReq('POST', LAB_VALID, { origin: 'https://arrelladvisory.com' }));
+  assert.equal(good.res.statusCode, 200);
+  const bad = await run(makeReq('POST', LAB_VALID, { origin: 'https://evil.example' }));
+  assert.equal(bad.res.statusCode, 403);
+  assert.equal(bad.ml, undefined);
+});
+
+test('the allowlist holds exactly the three approved destinations', () => {
+  assert.deepEqual(Object.keys(handler.WORKSHOPS).sort(),
+    ['ai-powered-thought-leader', 'business-labs-waiting-list', 'linkedin-profile-discovery']);
+  assert.equal(handler.WORKSHOPS['business-labs-waiting-list'].groupId, LAB_GROUP);
+  assert.equal(handler.WORKSHOPS['business-labs-waiting-list'].kind, 'waiting-list');
+  assert.equal(handler.WORKSHOPS['business-labs-waiting-list'].closesAt, undefined);
+});
+
+/* ---- consent separation ----------------------------------------------- */
+
+test('a waiting-list signup records no marketing consent, even if one is injected', async () => {
+  for (const injected of [true, 'true', 1]) {
+    const { ml } = await run(makeReq('POST',
+      Object.assign({}, LAB_VALID, { marketing: injected, accepts_marketing: injected })));
+    const body = ml.body;
+    const f = labFields(ml);
+    assert(!('arl_marketing' in f), 'arl_marketing must not appear on a waiting-list signup');
+    assert(!('marketing' in f), 'a marketing field must not appear on a waiting-list signup');
+    assert(!body.includes('accepts_marketing'), 'the managed field must not be written');
+    assert(!body.includes(handler.MARKETING_WORDING_YES),
+      'December marketing wording must not reach a waiting-list signup');
+    /* The only consents recorded are the two the page asks for. */
+    const consentKeys = Object.keys(f).filter(k => /consent|marketing|requirements/.test(k));
+    assert.deepEqual(consentKeys.sort(), ['lab_consent', 'lab_requirements']);
+  }
+});
+
+test('the required waiting-list consent authorises Business Labs communications specifically', async () => {
+  const { ml } = await run(makeReq('POST', LAB_VALID));
+  const wording = labFields(ml).lab_consent;
+  assert.match(wording, /Business Labs/, 'the consent must name Business Labs');
+  assert.equal(wording, 'Agreed to Q1 2027 Business Labs email updates');
+  // It is not a general marketing permission.
+  assert(!/all Arrell Advisory|any Arrell Advisory|general/i.test(wording));
+});
+
+test('the two waiting-list consents are never granted by default', async () => {
+  // Neither can be inferred: each must be explicitly true in the request.
+  const withoutConsent = await run(makeReq('POST',
+    Object.assign({}, LAB_VALID, { consent: undefined })));
+  assert.equal(withoutConsent.res.body.error, 'consent_required');
+  assert.equal(withoutConsent.ml, undefined);
+  const withoutRequirements = await run(makeReq('POST',
+    Object.assign({}, LAB_VALID, { requirements: undefined })));
+  assert.equal(withoutRequirements.res.body.error, 'requirements_required');
+  assert.equal(withoutRequirements.ml, undefined);
+  // A truthy-but-not-true value is not consent either.
+  for (const sloppy of ['yes', 1, 'true', {}]) {
+    const a = await run(makeReq('POST', Object.assign({}, LAB_VALID, { consent: sloppy })));
+    assert.equal(a.res.body.error, 'consent_required', 'consent accepted from ' + JSON.stringify(sloppy));
+    const b = await run(makeReq('POST', Object.assign({}, LAB_VALID, { requirements: sloppy })));
+    assert.equal(b.res.body.error, 'requirements_required',
+      'requirements accepted from ' + JSON.stringify(sloppy));
+  }
+});
+
+test('December marketing consent stays optional, separate and off unless given', async () => {
+  const off = await run(makeReq('POST', Object.assign({}, VALID, { marketing: false })));
+  const on = await run(makeReq('POST', Object.assign({}, VALID, { marketing: true })));
+  const omitted = await run(makeReq('POST', (() => {
+    const b = Object.assign({}, VALID); delete b.marketing; return b;
+  })()));
+  assert.equal(JSON.parse(off.ml.body).fields.arl_marketing, handler.MARKETING_WORDING_NO);
+  assert.equal(JSON.parse(on.ml.body).fields.arl_marketing, handler.MARKETING_WORDING_YES);
+  assert.equal(JSON.parse(omitted.ml.body).fields.arl_marketing, handler.MARKETING_WORDING_NO,
+    'an omitted marketing choice must never count as granted');
+  // Registration consent is unaffected by the marketing answer in every case.
+  for (const r of [off, on, omitted]) {
+    assert.equal(JSON.parse(r.ml.body).fields.arl_consent, handler.CONSENT_WORDING);
+  }
+  // And no lab consent leaks into a December registration.
+  assert(!off.ml.body.includes('lab_consent'));
+});
+
+test('the waiting-list acknowledgement describes the list, not a marketing subscription', async () => {
+  const { resend } = await run(makeReq('POST', LAB_VALID));
+  const sent = JSON.parse(resend.body);
+  for (const body of [sent.text, sent.html]) {
+    assert(/priority waiting list/i.test(body), 'must name the waiting list');
+    assert(/not a confirmed place/i.test(body));
+    // It must not describe itself as a newsletter or marketing subscription.
+    assert(!/newsletter|unsubscribe from marketing|marketing list/i.test(body));
+  }
+});
