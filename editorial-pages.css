@@ -1,0 +1,30 @@
+/* Scoped editorial presentation for advisory and company pages. */
+.arl-editorial .editorial-hero{position:relative;isolation:isolate;overflow:hidden;background:#172239!important;padding:9rem 6vw 5rem!important;color:#fff}
+.arl-editorial .editorial-hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--hero-photo);background-size:cover;background-position:right center}
+.arl-editorial .editorial-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,15,25,.96),rgba(10,15,25,.84) 45%,rgba(10,15,25,.24))}
+.arl-editorial .editorial-hero h1,.arl-editorial .editorial-hero p{color:#fff;max-width:42rem}
+.arl-editorial .editorial-hero .sl{color:#e3c28f}
+.arl-editorial .editorial-hero h1{font-size:clamp(2.6rem,5vw,4.6rem)}
+.arl-editorial .editorial-paper{background:#fff!important;color:#303a43}
+.arl-editorial .editorial-ivory{background:#f5f0e6!important;color:#303a43}
+.arl-editorial .editorial-paper h2,.arl-editorial .editorial-paper h3,.arl-editorial .editorial-ivory h2,.arl-editorial .editorial-ivory h3{color:#172239}
+.arl-editorial .editorial-paper p,.arl-editorial .editorial-paper .lead,.arl-editorial .editorial-paper .dim-name{color:#303a43}
+.arl-editorial .editorial-paper .dim-n,.arl-editorial .editorial-paper .text-link{color:#785d35}
+.arl-editorial #explore{background:#172239;color:#fff}
+.arl-editorial #explore h2,.arl-editorial #explore p{color:#fff}
+.arl-editorial .home-explore-grid>a{position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:.5rem;min-height:23rem;padding:2rem;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#172239}
+.arl-editorial .home-explore-grid>a::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--tile-photo) center/cover}
+.arl-editorial .home-explore-grid>a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,15,25,.97),rgba(10,15,25,.75) 50%,rgba(10,15,25,.1))}
+.arl-editorial .home-explore-grid h3{color:#fff}
+.arl-editorial .home-explore-grid>a:nth-child(1){--tile-photo:url('/img/advisory-team.webp')}
+.arl-editorial .home-explore-grid>a:nth-child(2){--tile-photo:url('/img/business-labs-workshop.webp')}
+.arl-editorial .home-explore-grid>a:nth-child(3){--tile-photo:url('/img/enterprise-presentation.jpg')}
+.arl-editorial a.offer,.arl-editorial a.service-tile,.arl-editorial a.situation-card,.arl-editorial .home-explore-grid>a,.arl-editorial .insight-card{transition:transform .2s,box-shadow .2s}
+.arl-editorial a.offer:hover,.arl-editorial a.service-tile:hover,.arl-editorial a.situation-card:hover,.arl-editorial .home-explore-grid>a:hover,.arl-editorial .insight-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #17223922}
+.arl-editorial :focus-visible{outline:3px solid #b8945f;outline-offset:5px}
+.arl-editorial .principal-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center}
+.arl-editorial .principal-feature img{width:100%;height:auto}
+.arl-editorial .filter-row{display:flex;flex-wrap:wrap;gap:.6rem;padding:2rem 6vw}
+.arl-editorial .filter-row button{min-height:44px}
+@media(max-width:800px){.arl-editorial .principal-feature{grid-template-columns:1fr}.arl-editorial .editorial-hero{padding:8rem 6vw 4rem!important}.arl-editorial .editorial-hero::after{background:rgba(10,15,25,.78)}}
+@media(prefers-reduced-motion:reduce){.arl-editorial a{transition:none!important;transform:none!important}}
