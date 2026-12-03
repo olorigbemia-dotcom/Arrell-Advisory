@@ -27,7 +27,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: right top;
 }
 .advisory-hero::after {
   content: "";
@@ -59,9 +59,9 @@
 }
 .aa-home .advisory-about img { width: 100%; height: auto; }
 @media (max-width: 800px) {
-  .aa-home main > .advisory-hero { padding: 7rem 6vw 3.5rem; }
-  .advisory-hero-image { object-position: 65% center; }
-  .advisory-hero::after { background: rgba(10,15,25,.82); }
+  .aa-home main > .advisory-hero { padding: clamp(16rem, 42vw, 21rem) 6vw 3.5rem; }
+  .advisory-hero-image { object-position: 88% top; }
+  .advisory-hero::after { background: linear-gradient(180deg, rgba(10,15,25,.10) 0%, rgba(10,15,25,.22) 16%, rgba(10,15,25,.89) 38%, rgba(10,15,25,.96) 100%); }
   .aa-home .advisory-about { grid-template-columns: minmax(0, 1fr); }
 }
 
