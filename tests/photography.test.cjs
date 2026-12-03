@@ -96,7 +96,7 @@ test('photography audit covers the homepage, advisory hub, approach and consulti
   assert.equal(new Set(manifest.assets.map(asset => asset.id)).size, manifest.assets.length);
 });
 
-test('every photograph has a credited source, license and real-photography evidence', () => {
+test('every image documents its source, stock license or supplied-source exception', () => {
   for (const asset of manifest.assets) {
     assert(asset.id && asset.photographer && asset.alt, `Missing asset identity, photographer or description: ${asset.id}`);
     assert(asset.sourceUrl && asset.evidence, `Missing provenance evidence: ${asset.id}`);
@@ -106,6 +106,11 @@ test('every photograph has a credited source, license and real-photography evide
       assert(usage.slot, `Missing usage slot: ${asset.id}`);
     }
     if (asset.sourceType === 'existing-site') continue;
+    if (asset.sourceType === 'user-supplied') {
+      const original = fs.readFileSync(localPath(asset.sourcePath).absolute);
+      assert.equal(require('node:crypto').createHash('sha256').update(original).digest('hex'), asset.sourceSha256, 'User-supplied original changed');
+      continue;
+    }
     const source = new URL(asset.sourceUrl);
     assert(['unsplash.com', 'www.pexels.com', 'pexels.com'].includes(source.hostname), `Unexpected stock source: ${asset.id}`);
     assert(/\/(?:photos|photo)\//.test(source.pathname), `Individual photo page required: ${asset.id}`);

@@ -1261,20 +1261,19 @@
       ]
     },
     {
-      "id": "senior-woman-leading-meeting",
-      "sourceUrl": "https://www.pexels.com/photo/photo-of-an-elderly-woman-with-gray-hair-pointing-7490878/",
-      "photographer": "RDNE Stock project",
-      "published": "2021-04-13",
-      "takenAt": "2021-03-26",
-      "camera": "Canon EOS 5D Mark IV",
-      "downloadUrl": "https://images.pexels.com/photos/7490878/pexels-photo-7490878.jpeg?cs=srgb&fm=jpg&w=2400&q=90",
-      "subject": "Gray-haired senior woman gesturing while leading a business discussion with colleagues at a desk",
-      "alt": "A gray-haired woman explaining a point to colleagues at a meeting table",
-      "evidence": "Individual source gives publication 2021-04-13, capture 2021-03-26, Canon EOS 5D Mark IV, 35 mm, f/1.6, ISO 400, 1/125 second.",
-      "license": "Pexels License",
-      "licenseUrl": "https://www.pexels.com/license/",
+      "id": "governance-discussion",
+      "sourceType": "user-supplied",
+      "sourceUrl": "https://github.com/olorigbemia-dotcom/Arrell-Advisory/blob/main/img/governance-discussion.png",
+      "photographer": "Not supplied by the user",
+      "published": null,
+      "camera": null,
+      "sourcePath": "img/governance-discussion.png",
+      "evidence": "Exact user-provided photograph, supplied December 3, 2026 with an explicit request to use it for the Organizational AI Governance card. Source PNG retained unchanged; external photographer, stock license and real-photo provenance were not independently supplied or verified.",
+      "alt": "A woman speaking during a discussion with colleagues around a conference table",
+      "subject": "A woman speaking during a discussion with colleagues around a conference table",
+      "license": "User-supplied photograph authorized for this card; photographer and original license not supplied",
+      "licenseUrl": null,
       "verifiedOn": "2026-12-03",
-      "sourceType": "free-stock",
       "usages": [
         {
           "page": "index.html",
@@ -1283,63 +1282,63 @@
       ],
       "kind": "card",
       "focalPoint": [
-        0.5,
+        0.85,
         0.5
       ],
+      "sourceSha256": "0abbb955b990feb9bb023b0a35d9205060e50064319579a53b1f5c9a38608e51",
       "variants": [
         {
-          "path": "img/photography/senior-woman-leading-meeting-card-480.webp",
+          "path": "img/photography/governance-discussion-card-480.webp",
           "width": 480,
           "height": 320,
-          "bytes": 15236,
+          "bytes": 19588,
           "format": "webp",
           "crop": "card"
         },
         {
-          "path": "img/photography/senior-woman-leading-meeting-card-480.avif",
+          "path": "img/photography/governance-discussion-card-480.avif",
           "width": 480,
           "height": 320,
-          "bytes": 9773,
+          "bytes": 12236,
           "format": "avif",
           "crop": "card"
         },
         {
-          "path": "img/photography/senior-woman-leading-meeting-card-800.webp",
+          "path": "img/photography/governance-discussion-card-800.webp",
           "width": 800,
           "height": 533,
-          "bytes": 30992,
+          "bytes": 36824,
           "format": "webp",
           "crop": "card"
         },
         {
-          "path": "img/photography/senior-woman-leading-meeting-card-800.avif",
+          "path": "img/photography/governance-discussion-card-800.avif",
           "width": 800,
           "height": 533,
-          "bytes": 20169,
+          "bytes": 24134,
           "format": "avif",
           "crop": "card"
         },
         {
-          "path": "img/photography/senior-woman-leading-meeting-card-1200.webp",
+          "path": "img/photography/governance-discussion-card-1200.webp",
           "width": 1200,
           "height": 800,
-          "bytes": 56568,
+          "bytes": 60878,
           "format": "webp",
           "crop": "card"
         },
         {
-          "path": "img/photography/senior-woman-leading-meeting-card-1200.avif",
+          "path": "img/photography/governance-discussion-card-1200.avif",
           "width": 1200,
           "height": 800,
-          "bytes": 37225,
+          "bytes": 40462,
           "format": "avif",
           "crop": "card"
         }
       ],
-      "sourceSha256": "9c49954fb95f46d314776ec9008b6affd04b762ed71c6bdae11a60ab4aed689f",
       "originalDimensions": [
         2400,
-        1600
+        1350
       ]
     },
     {
@@ -1515,17 +1514,17 @@
       ]
     },
     {
-      "id": "arrell-expo-conversation",
-      "sourceType": "existing-site",
-      "sourceUrl": "https://github.com/olorigbemia-dotcom/Arrell-Advisory/blob/main/img/expo-conversation.jpg",
-      "photographer": "Not identified in existing repository",
+      "id": "arrell-work-session",
+      "sourceType": "user-supplied",
+      "sourceUrl": "https://github.com/olorigbemia-dotcom/Arrell-Advisory/blob/main/img/our-work-session.png",
+      "photographer": "Not supplied by the user",
       "published": null,
       "camera": null,
-      "sourcePath": "img/expo-conversation.jpg",
-      "evidence": "Existing repository photograph already identified in strategy.html; retained first-party context. No new stock-license or photographer claim is made.",
-      "alt": "A conversation at the Arrell Advisory exhibition stand",
-      "subject": "A conversation at the Arrell Advisory exhibition stand",
-      "license": "Existing site asset; original rights record not supplied",
+      "sourcePath": "img/our-work-session.png",
+      "evidence": "Exact user-provided photograph, supplied December 3, 2026 with an explicit request to use it for the homepage Our Work card. Source PNG retained unchanged; no stock-license or photographer claim is made.",
+      "alt": "A facilitator speaking with workshop participants seated around tables",
+      "subject": "A facilitator speaking with workshop participants seated around tables",
+      "license": "User-supplied photograph authorized for this card; photographer and original license not supplied",
       "licenseUrl": null,
       "verifiedOn": "2026-12-03",
       "usages": [
@@ -1537,62 +1536,62 @@
       "kind": "card",
       "focalPoint": [
         0.5,
-        0.5
+        0.65
       ],
+      "sourceSha256": "e1bad4b1535267cb8f11970d4155d36efd798396b8931fff96512eb3f543d84b",
       "variants": [
         {
-          "path": "img/photography/arrell-expo-conversation-card-480.webp",
+          "path": "img/photography/arrell-work-session-card-480.webp",
           "width": 480,
           "height": 320,
-          "bytes": 31652,
+          "bytes": 25562,
           "format": "webp",
           "crop": "card"
         },
         {
-          "path": "img/photography/arrell-expo-conversation-card-480.avif",
+          "path": "img/photography/arrell-work-session-card-480.avif",
           "width": 480,
           "height": 320,
-          "bytes": 19034,
+          "bytes": 15239,
           "format": "avif",
           "crop": "card"
         },
         {
-          "path": "img/photography/arrell-expo-conversation-card-800.webp",
+          "path": "img/photography/arrell-work-session-card-800.webp",
           "width": 800,
           "height": 533,
-          "bytes": 66274,
+          "bytes": 59218,
           "format": "webp",
           "crop": "card"
         },
         {
-          "path": "img/photography/arrell-expo-conversation-card-800.avif",
+          "path": "img/photography/arrell-work-session-card-800.avif",
           "width": 800,
           "height": 533,
-          "bytes": 40658,
+          "bytes": 36979,
           "format": "avif",
           "crop": "card"
         },
         {
-          "path": "img/photography/arrell-expo-conversation-card-1200.webp",
+          "path": "img/photography/arrell-work-session-card-1200.webp",
           "width": 1200,
           "height": 800,
-          "bytes": 114986,
+          "bytes": 116380,
           "format": "webp",
           "crop": "card"
         },
         {
-          "path": "img/photography/arrell-expo-conversation-card-1200.avif",
+          "path": "img/photography/arrell-work-session-card-1200.avif",
           "width": 1200,
           "height": 800,
-          "bytes": 71835,
+          "bytes": 73830,
           "format": "avif",
           "crop": "card"
         }
       ],
-      "sourceSha256": "bcd22f44e93a6175a204045522334cdc4d99c16b0c13543502b9bd9eadb58320",
       "originalDimensions": [
-        1200,
-        900
+        1600,
+        1200
       ]
     },
     {
