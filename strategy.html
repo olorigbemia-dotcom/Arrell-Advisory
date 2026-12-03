@@ -21,8 +21,8 @@
 <link rel="icon" href="/favicon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Arrell Advisory", "url": "https://www.arrelladvisory.com/", "description": "Organizational AI adoption, literacy, strategy, and governance advisory."}</script>
 <meta property="og:image" content="https://www.arrelladvisory.com/img/og-arrell-advisory.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arrell Advisory — responsible AI adoption for organizations"><meta name="twitter:image" content="https://www.arrelladvisory.com/img/og-arrell-advisory.png">
-<link rel="stylesheet" href="/light.css?v=4"><link rel="stylesheet" href="/redesign.css?v=1"></head>
-<body class="adoption-site theme-light aa-redesign">
+<link rel="stylesheet" href="/light.css?v=4"><link rel="stylesheet" href="/redesign.css?v=1"><link rel="stylesheet" href="/strategy.css?v=1"></head>
+<body class="strategy-page adoption-site theme-light aa-redesign">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <nav id="nav" aria-label="Main navigation">
 <a href="/" class="nav-brand">
@@ -72,8 +72,11 @@
 <a href="/strategy">Book a Strategy Call</a>
 </div>
 <main id="main-content" class="page-content">
-<section class="page-hero photo-band aa-page-hero">
-<img class="photo-band-img" src="/img/expo-conversation.jpg" alt="A conversation at an Arrell Advisory exhibition stand" fetchpriority="high" width="1200" height="900">
+<section class="page-hero photo-band aa-page-hero strategy-hero">
+<picture class="strategy-hero-picture">
+<source type="image/avif" srcset="/img/photography/executive-conference-room-desktop-960.avif 960w, /img/photography/executive-conference-room-desktop-1440.avif 1440w, /img/photography/executive-conference-room-desktop-1920.avif 1920w" sizes="100vw">
+<img class="photo-band-img photo-hero-image" src="/img/photography/executive-conference-room-desktop-1440.webp" srcset="/img/photography/executive-conference-room-desktop-960.webp 960w, /img/photography/executive-conference-room-desktop-1440.webp 1440w, /img/photography/executive-conference-room-desktop-1920.webp 1920w" sizes="100vw" alt="Colleagues discussing work around a conference table" fetchpriority="high" loading="eager" decoding="async" width="1440" height="810">
+</picture>
 <div class="photo-band-shade shade-left"></div>
 <div class="sc">
 <p class="sl">An introductory conversation</p>
@@ -81,25 +84,28 @@
 <p class="lead">Discuss your priorities and find the right next step for AI adoption.</p>
 </div>
 </section>
-<section class="">
+<section class="strategy-discussion" aria-labelledby="discussion-title">
 <div class="sc">
 <p class="sl">What we will discuss</p>
-<h2 class="sh">Your outcomes. Your starting point. A useful next step.</h2>
-<div class="three-grid">
-<div>
+<h2 class="sh discussion-title" id="discussion-title">Your outcomes. Your starting point. A useful next step.</h2>
+<ol class="discussion-grid">
+<li>
+<span class="discussion-number" aria-hidden="true">01</span>
 <h3>What matters</h3>
 <p>The business outcome or workflow you want to improve.</p>
-</div>
-<div>
+</li>
+<li>
+<span class="discussion-number" aria-hidden="true">02</span>
 <h3>What is happening today</h3>
 <p>Your team’s current AI use, questions, and constraints.</p>
-</div>
-<div>
+</li>
+<li>
+<span class="discussion-number" aria-hidden="true">03</span>
 <h3>Where support fits</h3>
 <p>Whether education, assessment, or advisory is an appropriate next step.</p>
-</div>
-</div>
-<p class="journey-note">This introductory call explores fit and next steps. It does not include a completed assessment, technical implementation, or a detailed consulting deliverable.</p>
+</li>
+</ol>
+<p class="journey-note discussion-note">This introductory call explores fit and next steps.</p>
 </div>
 </section>
 <section class="bg-alt">
