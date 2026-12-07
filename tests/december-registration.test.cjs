@@ -214,22 +214,33 @@ test('the December catalogue and detail pages agree on the revised dates and CST
   }
 });
 
-test('the LinkedIn workshop keeps its existing checkout journey during presentation changes', () => {
-  const changed = execFileSync('git',
-    ['diff', '--name-only', 'origin/main', '--',
-     'ai-ready-leaders/registration-config.js',
-     'ai-ready-leaders/registration.js'],
-    { cwd: root, encoding: 'utf8' }).trim();
-  assert.equal(changed, '', `Shared registration config changed:\n${changed}`);
+test('the December 23 paid workshop keeps its approved details and gains only the paid checkout', () => {
   const html = read('ai-ready-leaders/ai-for-linkedin/index.html');
-  const before = execFileSync('git', ['show', 'origin/main:ai-ready-leaders/ai-for-linkedin/index.html'], { cwd: root, encoding: 'utf8' });
-  const expected = before.replaceAll('2026-12-19', '2026-12-23')
-    .replaceAll('Saturday, December 19, 2026', 'Wednesday, December 23, 2026')
-    .replaceAll('p.m. Central time', 'p.m. CST');
-  const registration = source => source.match(/<section id="register"[\s\S]*?<\/section>/)[0].replaceAll('\r\n', '\n');
-  assert.equal(registration(html), registration(expected), 'Checkout panel changed during the wording/navigation update');
+  /* The owner authorized the paid checkout journey on this page. What stays
+     protected is the approved presentation and the separation from the free
+     registration flow. */
+  assert(html.includes('AI for LinkedIn: Optimize Your Professional Brand'), 'Headline changed');
+  assert(html.includes('Wednesday, December 23, 2026'), 'Date changed');
+  assert(html.includes('1:00\u20134:00 p.m. CST'), 'Time changed');
+  assert.equal((html.match(/\$99 early bird \u00b7 \$149 regular/g) || []).length, 2,
+    'Two-tier price display changed');
   assert(!html.includes('data-arl-register'), 'Paid workshop gained a free registration form');
   assert(!html.includes('arl-register.js'), 'Paid workshop loads the free registration script');
+
+  /* The page may only talk to the dedicated December 23 endpoint, and must
+     never carry a Stripe key or decide an amount. */
+  const config = read('ai-ready-leaders/registration-config.js');
+  const js = read('ai-ready-leaders/registration.js');
+  assert(config.includes('arl-ai-for-linkedin-2026-12-23'), 'Event identifier missing');
+  assert(!/sk_(test|live)_/.test(config + js), 'Stripe secret key in the public repository');
+  assert(!/unit_amount|amount\s*:\s*\d/.test(js), 'Browser must never send an amount');
+  assert(js.includes('result.checkoutUrl'), 'Checkout URL must come from the server');
+
+  /* Other paid workshop pages must not have been dragged into this change. */
+  const others = execFileSync('git', ['diff', '--name-only', 'origin/main', '--', 'ai-ready-leaders/'],
+    { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean)
+    .filter(f => f.endsWith('/index.html') && f !== 'ai-ready-leaders/ai-for-linkedin/index.html');
+  assert.deepEqual(others, [], `Other AI Ready Leaders pages changed: ${others.join(', ')}`);
 });
 
 test('shared styles are unchanged outside the authorized workshop presentation files', () => {
@@ -238,7 +249,10 @@ test('shared styles are unchanged outside the authorized workshop presentation f
   const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard'],
     { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
   // The owner authorized catalogue styling and clearer workshop back navigation.
-  const presentation = ['ai-ready-leaders/workshop-cards.css', 'ai-ready-leaders/leaders.css'];
+  const presentation = ['ai-ready-leaders/workshop-cards.css', 'ai-ready-leaders/leaders.css',
+    // Page-scoped stylesheet for the December 23 checkout form. Loaded only by
+    // that page, and every selector in it is new, so nothing else can change.
+    'ai-ready-leaders/checkout.css'];
   const css = [...tracked, ...untracked].filter(f => f.endsWith('.css') && !presentation.includes(f));
   assert.deepEqual(css, [], `shared stylesheets changed: ${css.join(', ')}`);
 });
@@ -292,7 +306,13 @@ test('implementation changes stay within the authorized website wording and navi
     'ai-ready-leaders/signature-framework/index.html',
     'ai-ready-leaders/thought-leadership-studio/index.html',
     'ai-ready-leaders/thought-leadership-team/index.html',
-    'ai-ready-leaders/why-your-ai-results-are-average/index.html'
+    'ai-ready-leaders/why-your-ai-results-are-average/index.html',
+    /* December 23 paid workshop: the page's checkout panel, the shared
+       registration script's paid branch, its public config and the new
+       page-scoped stylesheet. No backend code is in this repository. */
+    'ai-ready-leaders/registration.js',
+    'ai-ready-leaders/registration-config.js',
+    'ai-ready-leaders/checkout.css'
   ];
   // The current request explicitly authorizes wording edits across public pages.
   const publicHtml = file => file.endsWith('.html') && !/^(?:docs|research|tests|\.)\//.test(file);

@@ -1,0 +1,23 @@
+/* December 23 paid-workshop checkout form.
+   Loaded only by /ai-ready-leaders/ai-for-linkedin/. Every selector here is
+   new, so no other page is affected whether it loads this file or not. */
+.aa-checkout-form{display:grid;gap:1rem;max-width:34rem;margin:1.25rem 0 0;text-align:left}
+.aa-checkout-form .aa-field{display:grid;gap:.4rem;margin:0}
+.aa-checkout-form label{font:500 .92rem/1.45 var(--sans);color:#172239}
+.aa-checkout-form input[type=text],.aa-checkout-form input[type=email]{
+  font:400 1rem/1.5 var(--sans);color:#172239;background:#fff;
+  border:1px solid #d7cdbb;border-radius:4px;padding:.7rem .8rem;min-height:44px;width:100%}
+.aa-checkout-form input[type=text]:focus-visible,.aa-checkout-form input[type=email]:focus-visible{
+  outline:2px solid #785D35;outline-offset:1px;border-color:#785D35}
+.aa-checkout-form .aa-check label{display:flex;gap:.6rem;align-items:flex-start;
+  font:400 .92rem/1.55 var(--sans);color:#303A43}
+.aa-checkout-form .aa-check input{margin-top:.18rem;width:1.05rem;height:1.05rem;flex:none;accent-color:#172239}
+.aa-checkout-form .required-mark{color:#785D35;font-weight:600}
+.aa-checkout-form .aa-optional{color:#5C6874;font-weight:400}
+.aa-checkout-form button[type=submit]{justify-self:start;min-height:44px}
+.aa-checkout-form button[type=submit][disabled]{opacity:.55;cursor:not-allowed}
+.aa-checkout-form .aa-checkout-note{margin:0;font:400 .84rem/1.6 var(--sans);color:#4A5663}
+/* The honeypot must never be visible or reachable. */
+.aa-checkout-form input.aa-trap{position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0;pointer-events:none}
+[data-aa-checkout-status]{margin:1rem 0 0;font:500 .95rem/1.6 var(--sans);color:#172239}
+[data-aa-checkout-status]:empty{display:none}
