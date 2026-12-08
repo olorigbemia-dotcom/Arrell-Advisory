@@ -35,6 +35,23 @@
       form.hidden=false;
       if(button)button.disabled=false;
       const say=text=>{if(status){status.textContent=text;status.focus();}};
+      /* Stripe returns the participant here. The parameter says where they came
+         back from, never that anything was paid: it is in the URL and anyone
+         can type it. The verified webhook is the only thing that confirms a
+         registration, so the wording reports what happens next and claims no
+         confirmed place. */
+      const back=new URLSearchParams(window.location.search).get('checkout');
+      if(back==='success'){
+        form.hidden=true;
+        if(fallback)fallback.hidden=true;
+        say('Your payment has been received. We are confirming your registration. '+
+            'Your confirmation details will be sent by email.');
+        return;
+      }
+      if(back==='cancelled'){
+        say('Your payment was cancelled and you have not been charged. '+
+            'Your place is not reserved. You can complete your registration below.');
+      }
       form.addEventListener('submit',async event=>{
         event.preventDefault();
         if(!form.reportValidity())return;

@@ -214,6 +214,31 @@ test('the December catalogue and detail pages agree on the revised dates and CST
   }
 });
 
+test('the checkout return reports what happens next and never confirms a place', () => {
+  const js = read('ai-ready-leaders/registration.js');
+  /* The URL parameter is not evidence. It says where the participant came
+     back from; only the verified webhook confirms a registration. */
+  assert(js.includes("get('checkout')"), 'the return is not handled');
+  assert(js.includes('Your payment has been received. We are confirming your registration.'),
+    'success wording changed');
+  assert(js.includes('you have not been charged'), 'cancelled wording must say no charge was taken');
+  assert(js.includes('Your place is not reserved'), 'cancelled must not imply a held place');
+
+  /* Nothing in the return path may assert a confirmed registration, and the
+     parameter must never be allowed to stand in for payment verification. */
+  for (const forbidden of ['registration is confirmed', 'Your place is confirmed',
+                           'You are registered', 'successfully registered']) {
+    assert(!js.includes(forbidden), `return path claims confirmation: ${forbidden}`);
+  }
+  const ret = js.slice(js.indexOf("get('checkout')"), js.indexOf("form.addEventListener('submit'"));
+  assert(!/mailerlite|fetch\(/i.test(ret), 'the return path must not call anything');
+
+  /* Matching is exact, so an unexpected value shows nothing rather than a
+     reassuring message. */
+  assert(js.includes("back==='success'") && js.includes("back==='cancelled'"),
+    'return values must be matched exactly');
+});
+
 test('the December 23 paid workshop keeps its approved details and gains only the paid checkout', () => {
   const html = read('ai-ready-leaders/ai-for-linkedin/index.html');
   /* The owner authorized the paid checkout journey on this page. What stays
