@@ -9,7 +9,7 @@ window.AA_LEADER_REGISTRATION = {
   "linkedin-profile-discovery": { formUrl: "" },
   "ai-for-linkedin": {
     slug: "arl-ai-for-linkedin-2026-12-23",
-    endpoint: "https://www.aireadyleaders.org/api/workshops/arl-ai-for-linkedin-2026-12-23/register",
+    endpoint: "https://api.arrelladvisory.com/api/register/arl-ai-for-linkedin-2026-12-23",
     earlyBirdUntil: "2026-12-22",
     earlyBirdLabel: "$99 early bird",
     regularLabel: "$149 regular"

@@ -60,7 +60,6 @@
         say('Taking you to secure checkout\u2026');
         try{
           const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-            workshop_slug:info.slug,
             name:form.elements.name.value.trim(),
             email:form.elements.email.value.trim(),
             organization:form.elements.organization?form.elements.organization.value.trim():'',
