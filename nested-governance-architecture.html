@@ -3,21 +3,2405 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
-<title>Redirecting… | Arrell Advisory</title>
-<link rel="canonical" href="https://www.arrelladvisory.com/missouri-ai-governance-report">
-<meta http-equiv="refresh" content="0; url=https://www.arrelladvisory.com/missouri-ai-governance-report">
+<title>Translating AI Strategy into Organizational Outcomes | Arrell Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#080c14;color:#e8e4de;font-family:'Outfit',system-ui,sans-serif;text-align:center;padding:2rem;box-sizing:border-box}
-  a{color:#b8945f;text-decoration:none;border-bottom:1px solid rgba(184,148,95,0.4);padding-bottom:2px}
-  p{color:#8a8b8e;line-height:1.85;max-width:34rem}
+  :root {
+    --bg-deep: #0B1120;
+    --bg-card: #111B2E;
+    --bg-card-hover: #162240;
+    --bg-section: #0D1526;
+    --border-subtle: rgba(186, 163, 120, 0.12);
+    --border-active: rgba(186, 163, 120, 0.35);
+    --gold: #BAA378;
+    --gold-bright: #D4C098;
+    --gold-dim: #92815F;
+    --text-primary: #E8E4DD;
+    --text-secondary: #9BA3B2;
+    --text-muted: #778498;
+    --accent-teal: #4A90A4;
+    --accent-green: #6A8F6E;
+    --accent-purple: #9B7DB8;
+    --accent-amber: #C49A5C;
+    --accent-warn: #DA6652;
+    --phase-1: #4A90A4;
+    --phase-2: #6A8F6E;
+    --phase-3: #9B7DB8;
+    --phase-4: #C49A5C;
+    --tier-1: #4A90A4;
+    --tier-2: #C49A5C;
+    --tier-3: #DA6652;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: 'Source Sans 3', sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 10%, rgba(186,163,120,0.035) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 85% 90%, rgba(74,144,164,0.025) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── LAYOUT ── */
+  .page { position: relative; z-index: 1; }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .container-wide {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--phase-1), var(--phase-2), var(--phase-3), var(--phase-4));
+    z-index: 100;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  /* ══════════════════════════════════════
+     HERO
+     ══════════════════════════════════════ */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+  }
+
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .hero-label::before,
+  .hero-label::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5.5vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    letter-spacing: 0.2px;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    margin-bottom: 44px;
+  }
+
+  .hero-meta-item { text-align: center; }
+
+  .hero-meta-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .hero-meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .hero-divider {
+    width: 72px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    margin: 0 auto 28px;
+  }
+
+  .hero-author {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .hero-author strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+    display: block;
+    font-size: 15px;
+  }
+
+  /* ══════════════════════════════════════
+     SECTION SYSTEM
+     ══════════════════════════════════════ */
+  .section {
+    padding: 80px 0;
+    position: relative;
+  }
+
+  .section + .section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+    letter-spacing: -0.3px;
+  }
+
+  .section h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 48px 0 16px;
+    line-height: 1.3;
+  }
+
+  /* ── PROSE ── */
+  .prose p {
+    font-size: 16.5px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .prose .summary-dimensions {
+    margin: 0 0 20px;
+    padding-inline-start: 1.4em;
+    color: var(--text-secondary);
+    font-size: 16.5px;
+    line-height: 1.8;
+  }
+
+  .summary-dimensions li + li {
+    margin-top: 8px;
+  }
+
+  .prose .summary-dimensions strong,
+  .prose p strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .prose p em {
+    font-style: italic;
+    color: var(--text-primary);
+    font-weight: 400;
+  }
+
+  /* ── PULLQUOTE ── */
+  .pullquote {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 40px 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .pullquote-accent {
+    width: 4px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, var(--gold), var(--accent-teal));
+  }
+
+  .pullquote-content {
+    padding: 28px 36px;
+    background: var(--bg-card);
+  }
+
+  .pullquote-content p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    margin-bottom: 0;
+  }
+
+  .pullquote-content strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  /* ── GLOBAL REFERENCE BOX ── */
+  .ref-box {
+    margin: 32px 0;
+    padding: 24px 28px;
+    background: rgba(74, 144, 164, 0.04);
+    border: 1px solid rgba(74, 144, 164, 0.12);
+    border-left: 3px solid var(--accent-teal);
+    border-radius: 0 3px 3px 0;
+  }
+
+  .ref-box-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-teal);
+    margin-bottom: 10px;
+  }
+
+  .ref-box p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 0;
+  }
+
+  /* ── INVENTORY LIST ── */
+  .inventory-list {
+    margin: 24px 0 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .inventory-item {
+    display: flex;
+    gap: 16px;
+    padding: 18px 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+  }
+
+  .inventory-bullet {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-teal);
+    margin-top: 8px;
+    opacity: 0.6;
+  }
+
+  .inventory-text {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  /* ══════════════════════════════════════
+     EMBEDDED VISUALS: NESTED GOVERNANCE
+     ══════════════════════════════════════ */
+  .visual-block {
+    margin: 48px 0;
+  }
+
+  .nest-outer-m {
+    border: 1.5px solid var(--gold-dim);
+    border-radius: 12px;
+    padding: 36px 32px 28px;
+    position: relative;
+    background: rgba(186, 163, 120, 0.02);
+  }
+
+  .nest-tag {
+    position: absolute;
+    top: -12px;
+    left: 28px;
+    background: var(--bg-deep);
+    padding: 0 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nest-outer-m .nest-tag { color: var(--gold); }
+
+  .nest-label-m {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+  }
+
+  .nest-desc-m {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .nest-inner-m {
+    border: 1.5px solid var(--accent-teal);
+    border-radius: 8px;
+    padding: 28px 26px 24px;
+    position: relative;
+    background: rgba(74, 144, 164, 0.03);
+  }
+
+  .nest-inner-m .nest-tag { color: var(--accent-teal); }
+
+  .pillars-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .pillar-m {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    padding: 16px 10px 14px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .pillar-m:hover {
+    border-color: var(--border-active);
+    transform: translateY(-2px);
+  }
+
+  .pillar-m::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent-teal);
+    opacity: 0.5;
+    border-radius: 3px 3px 0 0;
+  }
+
+  .pillar-m-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    color: var(--accent-teal);
+    opacity: 0.35;
+    margin-bottom: 8px;
+  }
+
+  .pillar-m-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .depts-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .dept-m {
+    background: rgba(0,0,0,0.2);
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+
+  .dept-m-icon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--gold-dim);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .dept-m-name {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.35;
+  }
+
+  .nest-connector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: rgba(186, 163, 120, 0.04);
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+  }
+
+  .nest-connector-bar {
+    width: 3px;
+    height: 28px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, var(--gold), var(--accent-teal));
+    border-radius: 2px;
+  }
+
+  .nest-connector p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  .nest-connector strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .dimensions-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .dim-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    border-left: 3px solid var(--dc);
+  }
+
+  .dim-card:nth-child(1) { --dc: var(--accent-green); }
+  .dim-card:nth-child(2) { --dc: var(--accent-purple); }
+  .dim-card:nth-child(3) { --dc: var(--accent-amber); }
+
+  .dim-card-icon {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dim-card-icon svg {
+    width: 16px;
+    height: 16px;
+    color: var(--dc);
+    opacity: 0.8;
+  }
+
+  .dim-card-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  .dim-card-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ══════════════════════════════════════
+     PILLARS TABLE (detailed)
+     ══════════════════════════════════════ */
+  .pillars-table {
+    margin: 32px 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .pillars-table-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .pillars-table-row:last-child { border-bottom: none; }
+
+  .pillars-table-row:hover {
+    background: rgba(255,255,255,0.01);
+  }
+
+  .pt-label {
+    padding: 20px 22px;
+    background: rgba(74, 144, 164, 0.04);
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pt-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    color: var(--accent-teal);
+    opacity: 0.3;
+    font-weight: 500;
+  }
+
+  .pt-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .pt-scope {
+    padding: 20px 24px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  /* ══════════════════════════════════════
+     FOUR-PHASE FRAMEWORK
+     ══════════════════════════════════════ */
+  .phases-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 36px 0;
+  }
+
+  .phase-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    padding: 28px 26px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .phase-card:hover {
+    border-color: var(--border-active);
+    transform: translateY(-2px);
+  }
+
+  .phase-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--pc);
+    opacity: 0.65;
+  }
+
+  .phase-card:nth-child(1) { --pc: var(--phase-1); }
+  .phase-card:nth-child(2) { --pc: var(--phase-2); }
+  .phase-card:nth-child(3) { --pc: var(--phase-3); }
+  .phase-card:nth-child(4) { --pc: var(--phase-4); }
+
+  .phase-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--pc);
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  .phase-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+
+  .phase-body {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+
+  .phase-anti {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+    background: rgba(196, 92, 74, 0.06);
+    border: 1px solid rgba(196, 92, 74, 0.1);
+    border-radius: 2px;
+  }
+
+  .phase-anti-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    color: var(--accent-warn);
+    opacity: 0.7;
+  }
+
+  .phase-anti p {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--accent-warn);
+    opacity: 0.8;
+    margin-bottom: 0;
+  }
+
+  .phase-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 32px 0 0;
+  }
+
+  .pf-node {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--bg-deep);
+  }
+
+  .pf-node:nth-child(1) { background: var(--phase-1); }
+  .pf-node:nth-child(3) { background: var(--phase-2); }
+  .pf-node:nth-child(5) { background: var(--phase-3); }
+  .pf-node:nth-child(7) { background: var(--phase-4); }
+
+  .pf-arrow {
+    width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pf-arrow svg {
+    width: 36px;
+    height: 10px;
+    color: var(--text-muted);
+    opacity: 0.4;
+  }
+
+  .pf-labels {
+    display: flex;
+    justify-content: center;
+    gap: 52px;
+    margin-top: 12px;
+  }
+
+  .pf-label-item {
+    text-align: center;
+    width: 40px;
+  }
+
+  .pf-label-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* ══════════════════════════════════════
+     THREE-TIER CLASSIFICATION
+     ══════════════════════════════════════ */
+  .tiers-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 36px 0;
+  }
+
+  .tier-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 1fr;
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .tier-row:hover {
+    border-color: var(--border-active);
+    transform: translateY(-2px);
+  }
+
+  .tier-id {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border-subtle);
+    position: relative;
+  }
+
+  .tier-id::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 4px;
+  }
+
+  .tier-row:nth-child(1) .tier-id { background: rgba(74,144,164,0.06); }
+  .tier-row:nth-child(1) .tier-id::before { background: var(--tier-1); }
+  .tier-row:nth-child(2) .tier-id { background: rgba(196,154,92,0.06); }
+  .tier-row:nth-child(2) .tier-id::before { background: var(--tier-2); }
+  .tier-row:nth-child(3) .tier-id { background: rgba(196,92,74,0.06); }
+  .tier-row:nth-child(3) .tier-id::before { background: var(--tier-3); }
+
+  .tier-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .tier-row:nth-child(1) .tier-label { color: var(--tier-1); }
+  .tier-row:nth-child(2) .tier-label { color: var(--tier-2); }
+  .tier-row:nth-child(3) .tier-label { color: var(--tier-3); }
+
+  .tier-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  .tier-risk-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .tier-row:nth-child(1) .tier-risk-tag { color: var(--tier-1); background: rgba(74,144,164,0.12); }
+  .tier-row:nth-child(2) .tier-risk-tag { color: var(--tier-2); background: rgba(196,154,92,0.12); }
+  .tier-row:nth-child(3) .tier-risk-tag { color: var(--tier-3); background: rgba(196,92,74,0.12); }
+
+  .tier-col {
+    padding: 22px 22px;
+    background: var(--bg-card);
+  }
+
+  .tier-col + .tier-col { border-left: 1px solid var(--border-subtle); }
+
+  .tier-col-head {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .tier-col p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+
+  .tier-col p:last-child { margin-bottom: 0; }
+
+  .tier-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tier-ex-tag {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    padding: 3px 9px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-subtle);
+    border-radius: 2px;
+  }
+
+  .tier-pillar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .tier-ptag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 3px 9px;
+    border-radius: 2px;
+  }
+
+  .tier-row:nth-child(1) .tier-ptag { color: var(--tier-1); background: rgba(74,144,164,0.1); border: 1px solid rgba(74,144,164,0.15); }
+  .tier-row:nth-child(2) .tier-ptag { color: var(--tier-2); background: rgba(196,154,92,0.1); border: 1px solid rgba(196,154,92,0.15); }
+  .tier-row:nth-child(3) .tier-ptag { color: var(--tier-3); background: rgba(196,92,74,0.1); border: 1px solid rgba(196,92,74,0.15); }
+
+  .tier-scale {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+
+  .tier-scale-bar {
+    flex: 1;
+    height: 3px;
+    margin: 0 16px;
+    background: linear-gradient(90deg, var(--tier-1), var(--tier-2), var(--tier-3));
+    border-radius: 2px;
+    opacity: 0.5;
+  }
+
+  .tier-scale-end {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .tier-missouri-ex {
+    margin-top: 10px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    padding: 10px 14px;
+    background: rgba(186, 163, 120, 0.04);
+    border: 1px solid rgba(186, 163, 120, 0.1);
+    border-radius: 2px;
+  }
+
+  .tier-missouri-ex strong {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── CLASSIFICATION WORKFLOW ── */
+  .classify-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 32px 0 12px;
+    flex-wrap: wrap;
+  }
+
+  .classify-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 100px;
+  }
+
+  .classify-step-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-active);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gold);
+  }
+
+  .classify-step-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .classify-step-desc {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.4;
+    max-width: 110px;
+  }
+
+  .classify-arrow {
+    width: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  .classify-arrow svg {
+    width: 28px;
+    height: 10px;
+    color: var(--text-muted);
+    opacity: 0.4;
+  }
+
+  .classify-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 28px;
+  }
+
+  /* ── PHASE GATES ── */
+  .phase-gate {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(106, 143, 110, 0.06);
+    border: 1px solid rgba(106, 143, 110, 0.12);
+    border-radius: 2px;
+    margin-top: 12px;
+  }
+
+  .phase-gate-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    color: var(--accent-green);
+    opacity: 0.7;
+  }
+
+  .phase-gate p {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--accent-green);
+    opacity: 0.85;
+    margin-bottom: 0;
+  }
+
+  /* ── CONTROLS TABLE ── */
+  .controls-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .controls-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 14px 16px;
+    text-align: left;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .controls-table td {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+
+  .controls-table tr:last-child td { border-bottom: none; }
+
+  .controls-table td:first-child {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .controls-table .tier-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+  }
+
+  .controls-table .t1 { background: var(--tier-1); }
+  .controls-table .t2 { background: var(--tier-2); }
+  .controls-table .t3 { background: var(--tier-3); }
+
+  .controls-cell-light { color: var(--text-muted); font-style: italic; }
+
+  /* ── OPERATING ARTIFACTS LIST ── */
+  .ops-artifacts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .ops-artifact {
+    padding: 16px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    position: relative;
+  }
+
+  .ops-artifact-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .ops-artifact-desc {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  .ops-artifact-shown {
+    border-color: var(--border-active);
+  }
+
+  .ops-artifact-shown::after {
+    content: 'PREVIEW BELOW';
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    background: rgba(186, 163, 120, 0.1);
+    padding: 2px 7px;
+    border-radius: 2px;
+  }
+
+  /* ══════════════════════════════════════
+     FRAMEWORKS REFERENCE TABLE
+     ══════════════════════════════════════ */
+  .fw-table {
+    margin: 32px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .fw-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 1fr;
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .fw-row:hover { border-color: var(--border-active); }
+
+  .fw-id {
+    padding: 22px 20px;
+    background: rgba(155, 125, 184, 0.04);
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+  }
+
+  .fw-id-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .fw-col {
+    padding: 20px 22px;
+    background: var(--bg-card);
+  }
+
+  .fw-col + .fw-col { border-left: 1px solid var(--border-subtle); }
+
+  .fw-col-head {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .fw-col p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 0;
+  }
+
+  /* ══════════════════════════════════════
+     OUTCOMES / SUCCESS
+     ══════════════════════════════════════ */
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 36px 0;
+  }
+
+  .outcome {
+    display: flex;
+    gap: 16px;
+    padding: 22px 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+  }
+
+  .outcome:hover {
+    border-color: var(--border-active);
+    transform: translateY(-1px);
+  }
+
+  .outcome-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 30px;
+    text-align: right;
+  }
+
+  .outcome-text {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .outcome-text strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .outcome-deadline {
+    margin-top: 24px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+  }
+
+  .outcome-deadline span { color: var(--gold); }
+
+  /* ══════════════════════════════════════
+     PILOT ADVANTAGES
+     ══════════════════════════════════════ */
+  .advantages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 28px 0;
+  }
+
+  .advantage {
+    padding: 20px 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 3px;
+    border-left: 3px solid var(--phase-4);
+  }
+
+  .advantage-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .advantage-body {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  /* ══════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════ */
+  .report-footer {
+    padding: 48px 0 56px;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 40px;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .footer-left {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .footer-left strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+    display: block;
+    font-size: 14px;
+  }
+
+  .footer-right {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .footer-sources {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .footer-sources-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .footer-sources p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .container, .container-wide { padding: 0 24px; }
+    .hero { padding: 60px 24px; min-height: 80vh; }
+    .hero-meta { flex-wrap: wrap; gap: 20px; }
+    .pillars-row { grid-template-columns: repeat(3, 1fr); }
+    .depts-row { grid-template-columns: repeat(2, 1fr); }
+    .dimensions-row { grid-template-columns: 1fr; }
+    .phases-grid { grid-template-columns: 1fr; }
+    .tier-row { grid-template-columns: 1fr; }
+    .tier-id { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+    .tier-col + .tier-col { border-left: none; border-top: 1px solid var(--border-subtle); }
+    .fw-row { grid-template-columns: 1fr; }
+    .fw-id { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+    .fw-col + .fw-col { border-left: none; border-top: 1px solid var(--border-subtle); }
+    .outcomes-grid { grid-template-columns: 1fr; }
+    .advantages { grid-template-columns: 1fr; }
+    .ops-artifacts { grid-template-columns: 1fr; }
+    .classify-flow { gap: 4px; }
+    .classify-step { min-width: 70px; }
+    .classify-step-desc { max-width: 80px; font-size: 9px; }
+    .classify-arrow { width: 20px; }
+    .controls-table { font-size: 12px; }
+    .controls-table th, .controls-table td { padding: 10px 10px; }
+    .pillars-table-row { grid-template-columns: 1fr; }
+    .pt-label { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+    .footer-inner { flex-direction: column; gap: 20px; align-items: flex-start; }
+    .section { padding: 56px 0; }
+  }
+
+  @media (max-width: 600px) {
+    .pillars-row { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body::before { display: none; }
+    .progress-bar { display: none; }
+    .section { page-break-inside: avoid; }
+    .visual-block { page-break-inside: avoid; }
+  }
+
+/* Unclassed content links were falling back to the browser default blue,
+   which measures 2:1 on this background. */
+a:not([class]){color:var(--gold-bright);text-decoration:none;border-bottom:1px solid var(--border-active);padding-bottom:1px;transition:color .25s,border-color .25s}
+a:not([class]):hover{color:#fff;border-color:var(--gold-bright)}
+/* report-content-link */
 </style>
-</head>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://www.arrelladvisory.com/nested-governance-architecture"><meta property="og:title" content="Translating AI Strategy into Organizational Outcomes | Arrell Advisory"><meta property="og:description" content="Translating AI Strategy into Organizational Outcomes | Arrell Advisory"><meta property="og:url" content="https://www.arrelladvisory.com/nested-governance-architecture"><meta property="og:type" content="website"><meta property="og:site_name" content="Arrell Advisory"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Translating AI Strategy into Organizational Outcomes | Arrell Advisory"><meta name="twitter:description" content="Translating AI Strategy into Organizational Outcomes | Arrell Advisory"><meta property="og:image" content="https://www.arrelladvisory.com/img/og-arrell-advisory.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arrell Advisory: responsible AI adoption for organizations"><meta name="twitter:image" content="https://www.arrelladvisory.com/img/og-arrell-advisory.png">
+<link rel="stylesheet" href="/report-nav.css?v=1"></head>
 <body>
-  <div>
-    <p>This page has moved. Redirecting you to the <strong style="color:#e8e4de">Missouri AI governance report</strong>&hellip;</p>
-    <p><a href="https://www.arrelladvisory.com/missouri-ai-governance-report">Continue &rarr;</a></p>
-  </div>
-  <script>window.location.replace("https://www.arrelladvisory.com/missouri-ai-governance-report");</script>
-</body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="page">
+
+  <!-- ══════════════════════════════════════
+       HERO
+       ══════════════════════════════════════ -->
+  <section class="hero">
+    <div>
+      <div class="hero-label">Arrell Advisory · Responsible AI Transformation</div>
+      <h1>Translating AI Strategy<br>into <em>Organizational Outcomes</em></h1>
+      <p class="hero-subtitle">A Framework for Responsible AI Transformation</p>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <div class="hero-meta-num">1</div>
+          <div class="hero-meta-label">Architecture</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-num">4</div>
+          <div class="hero-meta-label">Phases</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-num">3</div>
+          <div class="hero-meta-label">Tiers</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-num">1</div>
+          <div class="hero-meta-label">Case Study</div>
+        </div>
+      </div>
+
+      <div class="hero-divider"></div>
+      <div class="hero-author">
+        <strong>Dr Gbemisola Adetayo</strong>
+        AI Transformation Strategist &amp; Governance Advisor<br>
+        Principal, Arrell Advisory · March 2026<br>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       EXECUTIVE SUMMARY
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Section 1</div>
+      <h2>Executive Summary</h2>
+
+      <div class="prose">
+        <p>AI transformation begins with a question of organizational purpose: what should improve, for whom, and how will progress be measured? Answering that question requires leaders to connect AI investment with strategic priorities, redesign the workflows through which value is delivered, prepare people to work differently, and establish accountability for the resulting decisions and outcomes.</p>
+
+        <p>Adoption is the process through which these changes become part of everyday work. Access to tools and initial training are only part of that process. Teams also need clear responsibilities, reliable data, appropriate infrastructure, practical support, and opportunities to improve new ways of working. Governance establishes the authority, boundaries, and oversight within which this transformation can proceed responsibly.</p>
+
+        <p>This white paper presents the <strong>Nested Governance Architecture™</strong> as a framework for connecting these requirements. Organizational strategy establishes direction. AI transformation and adoption strategy identifies where AI can contribute and what must change to realize that contribution. Governance is embedded throughout, linking strategic intent to operational decisions, human accountability, and evidence of performance.</p>
+
+        <p>Drawing on research from my fellowship at the Center for AI and Digital Policy (CAIDP), Harvard's AI Leadership: Strategy, Governance, and Agentic systems executive program, and a synthesis of established frameworks including the NIST AI Risk Management Framework, OECD AI Principles, and EU AI Act risk classifications, alongside research and analysis from Harvard, Stanford, MIT, IBM, and Gartner, the <strong>Nested Governance Architecture™</strong> brings three interdependent dimensions into view:</p>
+
+        <ul class="summary-dimensions">
+          <li><strong>Organizational transformation and AI strategy:</strong> strategic alignment, use-case selection, workflow redesign, workforce capability, and sustained adoption.</li>
+          <li><strong>Enterprise risk and AI governance:</strong> proportionate oversight, clear decision rights, accountability, and management of potential harms.</li>
+          <li><strong>Data and technical readiness:</strong> the quality, accessibility, security, and reliability of the information and systems on which AI-enabled work depends.</li>
+        </ul>
+
+        <p>Strength in one dimension cannot compensate indefinitely for weaknesses in another. An ambitious strategy may stall when teams lack the capability or support to adopt it. A functioning AI solution may create exposure when ownership and oversight are unclear. Detailed policies may have limited practical effect when they are disconnected from workflows and technical controls.</p>
+
+        <p>The <strong>MPBP Framework™</strong>, comprising Map, Prioritize, Build, and Pilot, provides an implementation sequence for addressing these dependencies. It connects an assessment of organizational priorities and readiness with use-case selection, workflow and solution design, workforce preparation, and evaluation in practice. <strong>Risk-Proportional Governance</strong> determines the oversight appropriate to each use case, alongside assessments of value, feasibility, and readiness.</p>
+
+        <p>Missouri’s Executive Orders 26-02 and 26-03 provide the paper’s primary case illustration of AI strategy situated within a broader transformation agenda. The case informs the architectural discussion; it is not presented as evidence that implementation has achieved its intended outcomes.</p>
+
+        <p>The intended result is an organizational capability to select worthwhile AI applications, adopt them effectively, evaluate their consequences, and use evidence to decide what to adapt, pause, or scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       NESTED GOVERNANCE ARCHITECTURE AND MISSOURI CASE
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">The Architecture</div>
+      <h2>The <em>Nested Governance</em> Architecture™</h2>
+
+      <div class="prose">
+        <p>Organizational strategy sets the outcome to improve, who should benefit, and how leaders will measure progress. AI strategy sits within that direction. It identifies where AI could improve an important workflow or decision, what investment the change requires, and which outcomes justify that investment.</p>
+
+        <p>The <strong>Nested Governance Architecture™</strong> connects those choices to implementation. The <strong>MPBP Framework™</strong> turns priorities into a sequence of mapping the work, selecting opportunities, building the redesigned workflow, and piloting it. Workforce preparation, data and technical readiness, and the support people need to adopt the workflow shape decisions in all four phases.</p>
+
+        <p>Governance gives leaders and teams decision rights at each step. Sponsors agree on the outcome and who owns it. Workflow owners define where AI can act, when a person must approve or intervene, and what records the team keeps. Oversight rises with the potential consequences of the use case. Pilot evidence then informs both the next investment decision and any changes to controls.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       MISSOURI CASE ILLUSTRATION
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Missouri Case Study</div>
+      <h2>Aligning AI Adoption with <em>Missouri GREAT</em></h2>
+
+      <div class="prose">
+        <p>On January 13, 2026, Governor Mike Kehoe signed two orders that connect AI adoption to how Missouri intends to improve state operations. Executive Order 26-03 formalized Missouri GREAT, the Missouri Government Responsibility, Efficiency, Accountability, and Transformation initiative, and created an operational task force with executive-branch representation. Executive Order 26-02 assigned AI-related responsibilities to four departments and set November 30, 2026 as the original reporting deadline. <a href="https://www.sos.mo.gov/library/reference/orders/2026/eo2">Executive Order 26-02</a> and <a href="https://www.sos.mo.gov/library/reference/orders/2026/eo3">Executive Order 26-03</a>.</p>
+
+        <p><strong>Executive Order 26-02</strong> directs the Office of Administration to develop a framework for safe and effective AI integration in state operations. The order sets five priorities for that framework.</p>
+      </div>
+
+      <!-- PILLARS TABLE -->
+      <div class="pillars-table">
+        <div class="pillars-table-row">
+          <div class="pt-label"><span class="pt-num">1</span><span class="pt-name">Efficiency &amp; Service</span></div>
+          <div class="pt-scope">Identifying high-potential AI applications to increase government efficiency and enhance quality of services to Missourians.</div>
+        </div>
+        <div class="pillars-table-row">
+          <div class="pt-label"><span class="pt-num">2</span><span class="pt-name">Data Privacy &amp; Security</span></div>
+          <div class="pt-scope">Establishing robust policies and technical safeguards to protect sensitive data and personal information from unauthorized access or misuse by AI systems.</div>
+        </div>
+        <div class="pillars-table-row">
+          <div class="pt-label"><span class="pt-num">3</span><span class="pt-name">Human Decision-Making</span></div>
+          <div class="pt-scope">Ensuring appropriate human oversight and intervention, especially in high-impact AI use cases, to maintain accountability and preserve human judgment in critical decisions.</div>
+        </div>
+        <div class="pillars-table-row">
+          <div class="pt-label"><span class="pt-num">4</span><span class="pt-name">Transparency &amp; Accountability</span></div>
+          <div class="pt-scope">Developing guidelines for transparency regarding AI tools: how they function, what data they use, and mechanisms for citizens to raise concerns about automated decisions.</div>
+        </div>
+        <div class="pillars-table-row">
+          <div class="pt-label"><span class="pt-num">5</span><span class="pt-name">Data Quality Management</span></div>
+          <div class="pt-scope">Creating guidelines for continuous monitoring and assessment of data used in AI tools, including accuracy, completeness, consistency, timeliness, relevance, and objectivity.</div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>The Department of Economic Development was assigned a review of Missouri’s business environment for AI companies and related policy recommendations. The Department of Natural Resources and the Public Service Commission were directed to review energy and infrastructure needs and protect residential and small-business ratepayers. The Department of Higher Education and Workforce Development, working with Economic Development, was directed to evaluate AI education and advance training initiatives.</p>
+
+        <p><strong>Executive Order 26-03</strong> then wraps this inside the broader Missouri GREAT initiative (the outer layer). Its Section III.3.c explicitly states that departments exploring AI applications must adhere to the safety and security standards established in EO 26-02. The GREAT initiative supplies the operational transformation agenda. EO 26-02 provides the governance standards departments must apply when exploring AI within that agenda.</p>
+      </div>
+    </div>
+
+    <!-- NESTED GOVERNANCE VISUAL -->
+    <div class="container-wide">
+      <div class="visual-block">
+        <div class="nest-outer-m">
+          <div class="nest-tag">Outer Layer · EO 26-03 · GREAT Initiative</div>
+          <div class="nest-label-m">Missouri GREAT Initiative</div>
+          <div class="nest-desc-m">Government-wide efficiency and transformation program. Departments exploring AI applications must adhere to the safety and security standards established in EO 26-02. <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);letter-spacing:1px;">§ III.3.c</span></div>
+
+          <div class="nest-inner-m">
+            <div class="nest-tag">Inner Layer · EO 26-02 · AI Governance</div>
+            <div class="nest-label-m">AI Governance Principles</div>
+            <div class="nest-desc-m">Five priorities for the Office of Administration’s framework, alongside related assignments for Economic Development, Natural Resources, and Higher Education and Workforce Development. <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);letter-spacing:1px;">Original reporting deadline: November 30, 2026</span></div>
+
+            <div class="pillars-row">
+              <div class="pillar-m"><div class="pillar-m-num">1</div><div class="pillar-m-name">Efficiency &amp;<br>Service</div></div>
+              <div class="pillar-m"><div class="pillar-m-num">2</div><div class="pillar-m-name">Data Privacy &amp;<br>Security</div></div>
+              <div class="pillar-m"><div class="pillar-m-num">3</div><div class="pillar-m-name">Human<br>Decision-Making</div></div>
+              <div class="pillar-m"><div class="pillar-m-num">4</div><div class="pillar-m-name">Transparency &amp;<br>Accountability</div></div>
+              <div class="pillar-m"><div class="pillar-m-num">5</div><div class="pillar-m-name">Data Quality<br>Management</div></div>
+            </div>
+
+            <div class="depts-row">
+              <div class="dept-m"><div class="dept-m-icon">Dept 01</div><div class="dept-m-name">Office of<br>Administration</div></div>
+              <div class="dept-m"><div class="dept-m-icon">Dept 02</div><div class="dept-m-name">Economic<br>Development</div></div>
+              <div class="dept-m"><div class="dept-m-icon">Dept 03</div><div class="dept-m-name">Natural<br>Resources</div></div>
+              <div class="dept-m"><div class="dept-m-icon">Dept 04</div><div class="dept-m-name">Higher Ed &amp;<br>Workforce Dev</div></div>
+            </div>
+          </div>
+
+          <div class="nest-connector">
+            <div class="nest-connector-bar"></div>
+            <p><strong>Policy alignment.</strong> Missouri GREAT sets the transformation agenda. The AI order defines the safeguards that apply when departments explore AI to advance it.</p>
+          </div>
+
+          <div class="dimensions-row">
+            <div class="dim-card">
+              <div class="dim-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+              <div><div class="dim-card-label">Energy &amp; Infrastructure</div><div class="dim-card-desc">Data center demands must not drive up rates for residential and small business customers</div></div>
+            </div>
+            <div class="dim-card">
+              <div class="dim-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              <div><div class="dim-card-label">Workforce Development</div><div class="dim-card-desc">AI education programs and workforce training initiatives across state agencies</div></div>
+            </div>
+            <div class="dim-card">
+              <div class="dim-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+              <div><div class="dim-card-label">Education &amp; Ecosystem</div><div class="dim-card-desc">Evaluating AI education programs and building the broader economic ecosystem</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="prose">
+        <p>Missouri's policy structure shows how leaders can connect AI exploration to a broader mission and assign responsibilities at the policy level. Implementation would require departments to choose workflows, establish baselines, prepare their teams, and test whether oversight and service improvements hold up in practice.</p>
+
+        <p>The executive orders establish direction, duties, and safeguards. Evidence of successful transformation would come from implementation, including changes in service quality and performance, sustained staff adoption, and records of how oversight worked.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       THE EXECUTION CHALLENGE
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">From Architecture to Implementation</div>
+      <h2 id="from-principles-to-operational-frameworks">From AI Strategy to <em>Operational Adoption</em></h2>
+
+      <div class="prose">
+        <p>An AI tool changes how work gets done only when people know where it fits, what outputs they can rely on, and who acts on them. A faster draft, for example, may leave overall turnaround unchanged if it adds review and rework downstream. Set the intended improvement and measure the whole workflow, from intake to completed work.</p>
+
+        <p>Give the workflow owner responsibility for the result and involve the people who do the work in designing the change. Agree on who handles handoffs, quality checks, exceptions, and decisions that need human judgment. Plan when teams will practice, where they will get help, and how their feedback will improve the workflow after launch.</p>
+
+        <p>The <strong>MPBP Framework™</strong> puts this into practice. Each phase produces evidence leaders can use to decide whether to invest, what to change, and whether the team is ready to move forward.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOUR-PHASE FRAMEWORK
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">The MPBP Framework™</div>
+      <h2>Implementing the Architecture: <em>Map, Prioritize, Build, Pilot</em></h2>
+
+      <div class="prose">
+        <p>Map, Prioritize, Build, and Pilot connect organizational priorities to changes in workflows, roles, and results. Governance is part of each phase, from clarifying responsibility to evaluating whether controls work. The timing below is illustrative. Phases may overlap according to readiness, scope, and risk.</p>
+      </div>
+    </div>
+
+    <div class="container-wide">
+      <div class="phases-grid">
+        <div class="phase-card">
+          <div class="phase-num">PHASE 01 · ILLUSTRATIVE MONTHS 1–2</div>
+          <div class="phase-name">Map Priorities and Work</div>
+          <div class="phase-body">Identify the outcome, map the current workflow, establish a baseline, and assess workforce, governance, data, and technical readiness alongside existing AI use.</div>
+          <div class="phase-anti">
+            <svg class="phase-anti-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p>Without mapping: Teams can miss where performance breaks down or where AI is already shaping decisions.</p>
+          </div>
+          <div class="phase-gate">
+            <svg class="phase-gate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p><strong>Gate → Phase 2:</strong> The workflow owner has documented the outcome, current workflow, baseline, AI use, and material readiness gaps.</p>
+          </div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">PHASE 02 · ILLUSTRATIVE MONTHS 2–4</div>
+          <div class="phase-name">Prioritize Use Cases</div>
+          <div class="phase-body">Assess strategic value, feasibility, readiness, and risk together. Use the risk tier to determine oversight for each candidate.</div>
+          <div class="phase-anti">
+            <svg class="phase-anti-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p>Without prioritization: Easy-to-deploy tools can draw investment away from more worthwhile opportunities.</p>
+          </div>
+          <div class="phase-gate">
+            <svg class="phase-gate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p><strong>Gate → Phase 3:</strong> The sponsor approves a ranked shortlist with the investment rationale, outstanding dependencies, and a governance tier for each candidate.</p>
+          </div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">PHASE 03 · ILLUSTRATIVE MONTHS 3–6</div>
+          <div class="phase-name">Build the Workflow and Adoption Capability</div>
+          <div class="phase-body">Redesign the work, configure the solution, assign human and AI responsibilities, prepare staff, and build controls into the workflow.</div>
+          <div class="phase-anti">
+            <svg class="phase-anti-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p>Without leverage: Unclear handoffs and untested controls lead to rework and inconsistent use.</p>
+          </div>
+          <div class="phase-gate">
+            <svg class="phase-gate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p><strong>Gate → Phase 4:</strong> The workflow owner verifies that the solution, controls, fallback, workforce preparation, and pilot measures are ready for a bounded pilot.</p>
+          </div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">PHASE 04 · ILLUSTRATIVE MONTHS 4–10</div>
+          <div class="phase-name">Pilot and Evaluate Outcomes</div>
+          <div class="phase-body">Run the redesigned workflow on a defined scope. Compare outcomes and adoption with the baseline and test how oversight performs.</div>
+          <div class="phase-anti">
+            <svg class="phase-anti-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p>Without pilots: Usage can rise while quality, cost, or service outcomes fail to improve.</p>
+          </div>
+          <div class="phase-gate">
+            <svg class="phase-gate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <p><strong>Gate → Implementation Decision:</strong> The sponsor reviews the outcome dashboard, team feedback, and oversight evidence and records a decision to adapt, pause, or scale.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-flow">
+        <div class="pf-node">01</div>
+        <div class="pf-arrow"><svg viewBox="0 0 36 10" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="0" y1="5" x2="30" y2="5"/><polyline points="26,1.5 32,5 26,8.5"/></svg></div>
+        <div class="pf-node">02</div>
+        <div class="pf-arrow"><svg viewBox="0 0 36 10" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="0" y1="5" x2="30" y2="5"/><polyline points="26,1.5 32,5 26,8.5"/></svg></div>
+        <div class="pf-node">03</div>
+        <div class="pf-arrow"><svg viewBox="0 0 36 10" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="0" y1="5" x2="30" y2="5"/><polyline points="26,1.5 32,5 26,8.5"/></svg></div>
+        <div class="pf-node">04</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       PHASE 1: MAP
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Phase 1 · Map</div>
+      <h2 id="map-the-current-landscape">Map <em>Priorities, Workflows, and Readiness</em></h2>
+
+      <div class="prose">
+        <p>Start with the organizational priority and document how the work gets done today. Use Arrell Advisory’s readiness assessment to guide conversations about strategy and workforce adoption, risk and governance, and data and technical readiness. Verify the findings with staff, performance records, and the people who own the relevant data and systems. <a href="/ai-transformation-readiness-assessment">AI Transformation Readiness Assessment</a>.</p>
+      </div>
+
+      <div class="inventory-list">
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Organizational priorities and ownership.</strong> Identify the outcome, the people it should benefit, the sponsor who can allocate resources, and the owner accountable for performance.</div>
+        </div>
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Current workflow.</strong> Trace a real case from intake to completion with the people who do the work. Record decisions, handoffs, delays, rework, exceptions, and existing control points.</div>
+        </div>
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Performance baseline.</strong> Record current quality, cycle time, and cost for a representative set of cases. Define how each measure is collected and where it is incomplete.</div>
+        </div>
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Data and technical readiness.</strong> Identify needed sources and assess their quality, access, and permitted use. Check system integration, security, reliability, and capacity constraints.</div>
+        </div>
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Workforce capability and adoption.</strong> Assess role-specific skills, capacity for change, training and support needs, and barriers that could keep teams from using the redesigned workflow.</div>
+        </div>
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Existing AI use and governance.</strong> Inventory current and planned AI use, including vendor features. Record owners, decisions supported, data accessed, affected groups, and the controls already in place.</div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>Use the resulting workflow map, baseline, inventory, and readiness findings to identify where AI might help and what would have to change first. Assign owners to close material gaps before candidate use cases move forward.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       PHASE 2: PRIORITIZE
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Phase 2 · Prioritize</div>
+      <h2 id="risk-proportional-governance">Prioritize Use Cases and Set <em>Proportionate Oversight</em></h2>
+
+      <div class="prose">
+        <p>Compare candidates with the leadership sponsor, workflow owner, and relevant technical and governance leads. Record the rationale for which candidates advance, which need preparation, and which to set aside.</p>
+      </div>
+
+      <div class="inventory-list">
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Strategic value.</strong> Which organizational outcome would improve, for whom, and by how much? Record the baseline and target, account for expected costs, and compare the AI proposal with simpler workflow changes.</div>
+        </div>
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Feasibility.</strong> Can the team implement and support the workflow within available time, budget, and technical constraints? Identify integration, procurement, and staffing dependencies.</div>
+        </div>
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Readiness.</strong> Are the workforce, data, infrastructure, and governance arrangements ready? Identify gaps that can be closed before a pilot, with an owner and a date for each.</div>
+        </div>
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Risk.</strong> What could go wrong, who could be affected, and what would the consequences be? Identify the controls needed to proceed and the risks that would remain.</div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>Low risk alone does not qualify a use case for investment. Advance a candidate when it serves a meaningful priority, has a feasible path to delivery, and can meet the readiness and oversight requirements for its intended use.</p>
+
+        <p>Use the <strong>Risk-Proportional Governance</strong> model to determine the oversight each use case needs. Assign the tier based on the decision the AI supports and its potential impact on people, rights, access to services or opportunities, and organizational outcomes. The Missouri examples illustrate possible applications.</p>
+      </div>
+    </div>
+
+    <!-- THREE-TIER VISUAL -->
+    <div class="container-wide">
+      <div class="tiers-stack">
+        <div class="tier-row">
+          <div class="tier-id">
+            <div class="tier-label">Tier 1</div>
+            <div class="tier-name">Routine Automation</div>
+            <div class="tier-risk-tag">Lightweight</div>
+          </div>
+          <div class="tier-col">
+            <div class="tier-col-head">Characteristics</div>
+            <p>AI that supports routine internal administration with limited consequences and no material effect on people's rights or access to opportunities or services.</p>
+            <div class="tier-examples">
+              <span class="tier-ex-tag">Procurement RFP summarization</span>
+              <span class="tier-ex-tag">Payroll report generation</span>
+              <span class="tier-ex-tag">Vendor compliance checks</span>
+            </div>
+          </div>
+          <div class="tier-col">
+            <div class="tier-col-head">Governance Approach</div>
+            <p>Designated operational owner approval, standard data quality checks, periodic review.</p>
+            <p class="tier-missouri-ex"><strong>Missouri example:</strong> The Office of Administration's Division of Purchasing processes procurement for most state agencies through MissouriBUYS. AI summarizing RFP submissions or flagging vendor registration gaps would streamline high-volume internal operations with no citizen decision impact.</p>
+            <div class="tier-pillar-tags">
+              <span class="tier-ptag">Efficiency &amp; Service</span>
+              <span class="tier-ptag">Data Quality</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tier-row">
+          <div class="tier-id">
+            <div class="tier-label">Tier 2</div>
+            <div class="tier-name">Decision Support</div>
+            <div class="tier-risk-tag">Moderate</div>
+          </div>
+          <div class="tier-col">
+            <div class="tier-col-head">Characteristics</div>
+            <p>AI that informs human decisions affecting people, service delivery, or resource allocation.</p>
+            <div class="tier-examples">
+              <span class="tier-ex-tag">Permit application screening</span>
+              <span class="tier-ex-tag">Environmental monitoring analysis</span>
+              <span class="tier-ex-tag">Inspection prioritization</span>
+            </div>
+          </div>
+          <div class="tier-col">
+            <div class="tier-col-head">Governance Approach</div>
+            <p>Documented human-in-the-loop requirements, transparency about AI's role, data privacy impact review.</p>
+            <p class="tier-missouri-ex"><strong>Missouri example:</strong> The Department of Natural Resources processes hundreds of permit applications annually across air, water, and land reclamation programs, many still via PDF forms submitted through the MoGEM portal. AI pre-screening applications for completeness before a permit writer's review would support, not replace, the human decision on each permit.</p>
+            <div class="tier-pillar-tags">
+              <span class="tier-ptag">Data Privacy &amp; Security</span>
+              <span class="tier-ptag">Human Decision-Making</span>
+              <span class="tier-ptag">Transparency</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tier-row">
+          <div class="tier-id">
+            <div class="tier-label">Tier 3</div>
+            <div class="tier-name">High Impact Decisions</div>
+            <div class="tier-risk-tag">Robust</div>
+          </div>
+          <div class="tier-col">
+            <div class="tier-col-head">Characteristics</div>
+            <p>AI that materially affects people's rights, opportunities, access to services, or other consequential outcomes.</p>
+            <div class="tier-examples">
+              <span class="tier-ex-tag">Financial aid eligibility</span>
+              <span class="tier-ex-tag">Fraud detection in benefits</span>
+              <span class="tier-ex-tag">Institutional certification</span>
+            </div>
+          </div>
+          <div class="tier-col">
+            <div class="tier-col-head">Governance Approach</div>
+            <p>Human oversight at the decision point, transparency to affected people, data quality validation, and a mechanism for concerns about automated decisions.</p>
+            <p class="tier-missouri-ex"><strong>Missouri example:</strong> The Department of Higher Education and Workforce Development processes Access Missouri Grant eligibility for over 40,000 students annually, disbursing more than $81 million in need-based aid. AI introduced into eligibility verification, fraud detection, or outreach targeting would directly affect whether individual Missourians can afford higher education, requiring all five governance pillars.</p>
+            <div class="tier-pillar-tags">
+              <span class="tier-ptag">All Five Governance Pillars Apply</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-scale">
+        <span class="tier-scale-end">Low impact</span>
+        <div class="tier-scale-bar"></div>
+        <span class="tier-scale-end">High impact</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="prose" style="margin-top: 32px;">
+        <p>The tier determines the review, documentation, human oversight, and monitoring needed. It also shapes the cost and feasibility of the proposed workflow, which leaders should revisit as they decide whether to proceed.</p>
+
+        <h3>Making Classification Operational</h3>
+        <p>Record the tier and controls alongside the investment decision. Use the steps below to assign and maintain the tier.</p>
+      </div>
+
+      <div class="classify-flow">
+        <div class="classify-step">
+          <div class="classify-step-icon">01</div>
+          <div class="classify-step-label">Submit</div>
+          <div class="classify-step-desc">Owner documents the workflow, AI role, and affected people</div>
+        </div>
+        <div class="classify-arrow"><svg viewBox="0 0 28 10" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="0" y1="5" x2="22" y2="5"/><polyline points="18,1.5 24,5 18,8.5"/></svg></div>
+        <div class="classify-step">
+          <div class="classify-step-icon">02</div>
+          <div class="classify-step-label">Classify</div>
+          <div class="classify-step-desc">Governance lead assigns tier based on impact on people and organizational outcomes</div>
+        </div>
+        <div class="classify-arrow"><svg viewBox="0 0 28 10" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="0" y1="5" x2="22" y2="5"/><polyline points="18,1.5 24,5 18,8.5"/></svg></div>
+        <div class="classify-step">
+          <div class="classify-step-icon">03</div>
+          <div class="classify-step-label">Review</div>
+          <div class="classify-step-desc">Reviewers verify safeguards and readiness evidence</div>
+        </div>
+        <div class="classify-arrow"><svg viewBox="0 0 28 10" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="0" y1="5" x2="22" y2="5"/><polyline points="18,1.5 24,5 18,8.5"/></svg></div>
+        <div class="classify-step">
+          <div class="classify-step-icon">04</div>
+          <div class="classify-step-label">Authorize</div>
+          <div class="classify-step-desc">Accountable owner approves the permitted scope or requests changes</div>
+        </div>
+        <div class="classify-arrow"><svg viewBox="0 0 28 10" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="0" y1="5" x2="22" y2="5"/><polyline points="18,1.5 24,5 18,8.5"/></svg></div>
+        <div class="classify-step">
+          <div class="classify-step-icon">05</div>
+          <div class="classify-step-label">Monitor</div>
+          <div class="classify-step-desc">Monitor controls and reassess if scope or impact changes</div>
+        </div>
+      </div>
+
+      <div class="classify-note">Classification can be challenged by the use case owner or escalated by the governance lead if conditions change.</div>
+
+      <div class="prose">
+        <p>The same tool may qualify for different tiers across workflows. An AI model that summarizes internal meeting notes may be Tier 1, while one that flags students for eligibility review may be Tier 3. Review the tier when the system’s role, inputs, affected population, or downstream use changes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       PHASE 3: BUILD
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Phase 3 · Build</div>
+      <h2 id="build-on-what-exists">Build the Workflow and <em>Adoption Capability</em></h2>
+
+      <div class="prose">
+        <p>Build the future workflow and prepare the people, information, and systems that will support it. Define what a pilot-ready workflow must demonstrate before anyone uses it on live cases.</p>
+      </div>
+
+      <div class="inventory-list">
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Redesign the workflow.</strong> Map the future workflow with the people who will use it. Remove unnecessary steps and specify handoffs, decision points, exception routes, and a manual fallback.</div>
+        </div>
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Define human and AI responsibilities.</strong> Document what the system can access, suggest, or perform. Assign human accountability for consequential decisions, with approval and escalation points where the risk tier calls for them.</div>
+        </div>
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Configure and test the solution.</strong> Set permissions and data access, integrate with existing systems, and test outputs against representative cases. Include expected failures and test whether the fallback works.</div>
+        </div>
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Prepare the workforce.</strong> Give affected roles guided practice with real scenarios, job aids, and a clear support route. Ask staff what makes the new workflow hard to use and address those issues before pilot launch.</div>
+        </div>
+        <div class="inventory-item">
+          <div class="inventory-bullet"></div>
+          <div class="inventory-text"><strong>Embed controls.</strong> Build the necessary validation, approvals, records, and monitoring into day-to-day work. Assign owners for exceptions, incidents, and changes to AI scope or access.</div>
+        </div>
+      </div>
+
+      <h3>Apply Governance Frameworks to the Work</h3>
+      <div class="prose">
+        <p>Use these frameworks to choose and document controls suited to the organization’s obligations and the impact of the workflow.</p>
+      </div>
+    </div>
+
+    <div class="container-wide">
+      <div class="fw-table">
+        <div class="fw-row">
+          <div class="fw-id"><div class="fw-id-name">NIST AI Risk Management Framework</div></div>
+          <div class="fw-col">
+            <div class="fw-col-head">What It Offers</div>
+            <p>A voluntary framework organized around four functions (Govern, Map, Measure, Manage) with practical implementation guidance for each.</p>
+          </div>
+          <div class="fw-col">
+            <div class="fw-col-head">Application Within Organizations</div>
+            <p>Use its functions to organize governance responsibilities, assess AI risks, define controls, and establish monitoring and review processes within existing operations.</p>
+          </div>
+        </div>
+        <div class="fw-row">
+          <div class="fw-id"><div class="fw-id-name">OECD AI Principles</div></div>
+          <div class="fw-col">
+            <div class="fw-col-head">What It Offers</div>
+            <p>Five principles adopted by 46 countries: inclusive growth, human-centered values, transparency, robustness/security, accountability.</p>
+          </div>
+          <div class="fw-col">
+            <div class="fw-col-head">Application Within Organizations</div>
+            <p>Use the principles to assess whether internal AI policies and practices reflect human-centered values, transparency, accountability, and responsible stewardship. Translate these commitments into clear responsibilities and operating expectations.</p>
+          </div>
+        </div>
+        <div class="fw-row">
+          <div class="fw-id"><div class="fw-id-name">EU AI Act Risk Classification</div></div>
+          <div class="fw-col">
+            <div class="fw-col-head">What It Offers</div>
+            <p>A tiered approach classifying AI systems by risk level (unacceptable, high, limited, minimal) with corresponding governance requirements.</p>
+          </div>
+          <div class="fw-col">
+            <div class="fw-col-head">Application Within Organizations</div>
+            <p>Use risk classification as a reference when designing proportionate internal controls. Assess applicable legal obligations separately; the paper's three-tier model does not substitute for the EU AI Act's legal classifications or requirements.</p>
+          </div>
+        </div>
+        <div class="fw-row">
+          <div class="fw-id"><div class="fw-id-name">Nested Governance Architecture™</div></div>
+          <div class="fw-col">
+            <div class="fw-col-head">What It Offers</div>
+            <p>A governance design pattern that embeds AI-specific governance within broader organizational transformation agendas, with the MPBP Framework™ providing structured implementation and Risk-Proportional Governance providing the operational decision mechanism.</p>
+          </div>
+          <div class="fw-col">
+            <div class="fw-col-head">Application Within Organizations</div>
+            <p>Connect AI-specific governance to organizational strategy, transformation priorities, and existing accountability structures. Use MPBP to guide implementation and risk-proportional governance to align oversight with each use case.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="prose">
+        <p>Before a pilot, the workflow owner and relevant reviewers should confirm that the design, configured solution, controls, training, and fallback work together. Agree on who can authorize the pilot and what evidence they need.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       PHASE 4: PILOT
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Phase 4 · Pilot</div>
+      <h2 id="pilot-and-learn">Pilot and <em>Evaluate Outcomes</em></h2>
+
+      <div class="prose">
+        <p>Pilot the redesigned workflow with a defined team, duration, and set of cases. Choose a scope the organization can support and supervise at the assigned tier. Before launch, agree on the baseline, target outcomes, minimum safeguards, and conditions that would trigger a stop.</p>
+      </div>
+
+      <div class="advantages">
+        <div class="advantage">
+          <div class="advantage-title">Quality and outcomes</div>
+          <div class="advantage-body">Compare accuracy, completeness, rework, and the service or business outcome with the baseline. Check for uneven effects across relevant case types or groups.</div>
+        </div>
+        <div class="advantage">
+          <div class="advantage-title">Time</div>
+          <div class="advantage-body">Measure end-to-end cycle time and staff effort, including review, rework, and escalations.</div>
+        </div>
+        <div class="advantage">
+          <div class="advantage-title">Cost</div>
+          <div class="advantage-body">Track tools, integration, staff time, training, monitoring, and support. Compare cost per completed case with the baseline where the data supports it.</div>
+        </div>
+        <div class="advantage">
+          <div class="advantage-title">Adoption</div>
+          <div class="advantage-body">Measure how often eligible cases follow the redesigned workflow and whether use continues over the pilot. Use observations and staff feedback to explain workarounds and barriers.</div>
+        </div>
+        <div class="advantage">
+          <div class="advantage-title">Exceptions</div>
+          <div class="advantage-body">Record failures, rejected outputs, manual fallbacks, and recovery time. Examine which cases generate recurring problems and why.</div>
+        </div>
+        <div class="advantage">
+          <div class="advantage-title">Oversight performance</div>
+          <div class="advantage-body">Check whether required reviews occurred, approvals were recorded, and teams responded to incidents and escalations in time. Test whether staff can intervene and stop or reverse the workflow as designed.</div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>Compare results with comparable cases in the baseline and explain changes in case mix or staffing that affect the comparison. Review the evidence with the workflow owner, frontline team, and governance leads. Adapt the design when the evidence points to a fix, pause when safeguards or value fall short, and scale in stages when outcomes, adoption, and oversight meet the agreed thresholds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FROM FRAMEWORK TO OPERATING SYSTEM
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">The Operating Layer</div>
+      <h2>From Framework to <em>Operating System</em></h2>
+
+      <div class="prose">
+        <p>The operating layer gives sponsors, workflow owners, adoption teams, and reviewers a shared record of why a use case exists, how it works, and whether it delivers the intended outcome. Use the same record through intake, design, pilot, and ongoing review so decisions and evidence remain traceable.</p>
+      </div>
+
+      <div class="ops-artifacts">
+        <div class="ops-artifact">
+          <div class="ops-artifact-title">Strategic Use-Case Brief</div>
+          <div class="ops-artifact-desc">The organizational priority, outcome owner, baseline, target, investment rationale, and decision on whether to proceed.</div>
+        </div>
+        <div class="ops-artifact">
+          <div class="ops-artifact-title">Workflow Blueprint</div>
+          <div class="ops-artifact-desc">The current and redesigned workflow, showing handoffs, human and AI responsibilities, control points, exception routes, and fallback.</div>
+        </div>
+        <div class="ops-artifact">
+          <div class="ops-artifact-title">Readiness Assessment</div>
+          <div class="ops-artifact-desc">Evidence of workforce, governance, data, and technical readiness, with owners and dates for closing material gaps.</div>
+        </div>
+        <div class="ops-artifact">
+          <div class="ops-artifact-title">Workforce Enablement Plan</div>
+          <div class="ops-artifact-desc">Role-specific practice, job aids, communications, coaching, support, and a feedback process that continues after the pilot.</div>
+        </div>
+        <div class="ops-artifact">
+          <div class="ops-artifact-title">Outcome Dashboard</div>
+          <div class="ops-artifact-desc">Baseline, targets, and observed results for quality, time, cost, adoption, exceptions, and oversight, with named owners and review dates.</div>
+        </div>
+        <div class="ops-artifact">
+          <div class="ops-artifact-title">Controls-by-Tier Matrix</div>
+          <div class="ops-artifact-desc">Required documentation, testing, approval, human oversight, and monitoring for each tier.</div>
+        </div>
+        <div class="ops-artifact">
+          <div class="ops-artifact-title">Use-Case Intake Workflow</div>
+          <div class="ops-artifact-desc">How teams submit, assess, classify, and approve candidates, and how evidence or changes trigger reassessment.</div>
+        </div>
+        <div class="ops-artifact">
+          <div class="ops-artifact-title">RACI Ownership Map</div>
+          <div class="ops-artifact-desc">Who is responsible, accountable, consulted, and informed across leadership, operations, technical teams, risk, and governance.</div>
+        </div>
+        <div class="ops-artifact">
+          <div class="ops-artifact-title">Phase Gate Checklists</div>
+          <div class="ops-artifact-desc">The conditions, evidence, and named decision-maker required to move between phases or to pause.</div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>Assign an owner and review date to each artifact. Use pilot feedback, workflow performance, exceptions, and control evidence to keep the records current and revisit earlier decisions as conditions change.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       WHAT SUCCESS LOOKS LIKE
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Organizational Implementation Outcomes</div>
+      <h2>What NGA™ Implementation <em>Produces</em></h2>
+
+      <div class="prose">
+        <p>The Nested Governance Architecture™ and MPBP Framework™ help organizations build a repeatable capability for responsible AI adoption. The work produces decisions, redesigned workflows, and evidence leaders can use to allocate resources and improve performance.</p>
+      </div>
+
+      <div class="outcomes-grid">
+        <div class="outcome">
+          <div class="outcome-num">1</div>
+          <div class="outcome-text"><strong>A prioritized AI roadmap</strong> that ties investment to organizational outcomes and sequences use cases around value, feasibility, readiness, and risk.</div>
+        </div>
+        <div class="outcome">
+          <div class="outcome-num">2</div>
+          <div class="outcome-text"><strong>Redesigned workflows</strong> with clear human and AI responsibilities, better handoffs, operating safeguards, and fallback procedures.</div>
+        </div>
+        <div class="outcome">
+          <div class="outcome-num">3</div>
+          <div class="outcome-text"><strong>Capable teams</strong> that can use the redesigned workflows, exercise judgment, handle exceptions, and improve the work with ongoing support.</div>
+        </div>
+        <div class="outcome">
+          <div class="outcome-num">4</div>
+          <div class="outcome-text"><strong>Evaluated pilots</strong> that show how the workflow performed against its baseline and what teams learned about adoption, exceptions, and oversight.</div>
+        </div>
+        <div class="outcome">
+          <div class="outcome-num">5</div>
+          <div class="outcome-text"><strong>Measurable benefits</strong> reported against leadership-owned targets, with costs and unintended consequences visible alongside quality, time, and service improvements.</div>
+        </div>
+        <div class="outcome">
+          <div class="outcome-num">6</div>
+          <div class="outcome-text"><strong>A repeatable approach to responsible adoption</strong> that adjusts oversight to the risks of each use case and helps teams carry forward what they learn.</div>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>Review benefits and adoption over time. An early improvement is worth scaling when the organization can sustain it across the intended workflow, keep controls effective, and support the people responsible for the work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       CLOSING
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">The Leadership Moment</div>
+      <h2 id="responsible-ai-leadership-is-not-about-preventing-ai-adoptio">Lead Responsible <em>AI Transformation</em></h2>
+
+      <div class="prose">
+        <p>Leaders set the outcomes that justify changing how work is done. They give workflow owners the authority and resources to redesign the work, equip teams to adopt it, and define the boundaries within which AI can operate. They also decide what evidence is needed before the organization commits further.</p>
+
+        <p>Use each pilot review to make a decision. Adapt when the workflow shows promise and the gaps are manageable. Pause when the evidence is insufficient, the outcome falls short, or safeguards fail. Scale in stages when benefits are measurable, people can sustain the new way of working, and controls perform at the required level.</p>
+
+        <p>As use expands, return to the organizational priority, check where the workflow is changing, and review results with the people doing and receiving the work. Those findings should guide the next investment and any changes to governance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       ABOUT ARRELL ADVISORY
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">About</div>
+      <h2>Arrell <em>Advisory</em></h2>
+
+      <div class="prose">
+        <p>Arrell Advisory is a responsible AI transformation and adoption advisory founded by Dr Gbemisola Adetayo. We help leaders connect AI strategy to organizational priorities, redesign workflows, prepare the workforce, and guide implementation with governance built into how teams work and make decisions.</p>
+      </div>
+
+      <h3>What We Do</h3>
+      <div class="prose">
+        <p><strong>AI Strategy &amp; Organizational Alignment.</strong> Connect AI investment to outcomes leaders own. Assess candidate use cases and build a roadmap around value, feasibility, readiness, and risk.</p>
+
+        <p><strong>Workflow &amp; Use-Case Design.</strong> Work with teams to map the current workflow, establish a baseline, and design the handoffs and decisions that will change.</p>
+
+        <p><strong>AI Literacy &amp; Fluency.</strong> Build the shared understanding and practical judgment leaders and staff need as AI enters their work.</p>
+
+        <p><strong>Workforce Capability &amp; Change.</strong> Assess workforce and operational readiness, then plan role-specific practice, communications, and ongoing support for adoption.</p>
+
+        <p><strong>Adoption &amp; Pilot Advisory.</strong> Guide implementation planning and bounded pilots. Help teams evaluate workflow performance, staff adoption, and what is ready to expand.</p>
+
+        <p><strong>Organizational AI Governance.</strong> Build proportionate oversight into the workflow through clear ownership, limits on AI authority, human decision rights, and monitoring.</p>
+      </div>
+
+      <h3>Get in Touch</h3>
+      <div class="prose">
+        <p>Tell us which organizational outcome you want to improve and where your team is in the adoption process. We can help you identify a starting point. <a href="/strategy">Book a Strategy Call</a> or <a href="/ai-transformation-readiness-assessment">take the AI Transformation Readiness Assessment</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-label">Acknowledgements</div>
+      <h2>Acknowledgements</h2>
+      <div class="prose">
+        <p>The author gratefully acknowledges the learning communities at the Center for AI and Digital Policy and the AI Leadership: Strategy, Governance &amp; Agentic Systems program for the teaching, research, and professional dialogue that informed her thinking on responsible AI transformation and governance.</p>
+      </div>
+      <h3>Center for AI and Digital Policy</h3>
+      <div class="prose">
+        <p><strong>Merve Hickok</strong><br>President and Policy Director</p>
+        <p><strong>Marc Rotenberg</strong><br>Executive Director and Founder</p>
+        <p><strong>Dr. Grace Thomson</strong><br>AI Policy Clinic Director</p>
+      </div>
+      <h3>Academic Faculty</h3>
+      <div class="prose">
+        <p><strong>Prof. Xiao-Li Meng</strong><br>Harvard University; founding editor-in-chief, Harvard Data Science Review</p>
+        <p><strong>Prof. Suraj Srinivasan</strong><br>Harvard Business School</p>
+        <p><strong>Prof. Ani Adhikari</strong><br>University of California, Berkeley</p>
+        <p><strong>Prof. Giovanni Parmigiani</strong><br>Harvard University</p>
+        <p><strong>Prof. Stephanie Dick</strong><br>Simon Fraser University</p>
+      </div>
+      <h3>Industry Practitioners</h3>
+      <div class="prose">
+        <p><strong>Dr. Miguel Paredes</strong><br>Kearney; AI Fund</p>
+        <p><strong>Dr. Ulla Kruhse-Lehtonen</strong><br>Co-founder and CEO, DAIN Studios Finland</p>
+        <p><strong>Dirk Hofmann</strong><br>Co-founder and CEO, DAIN Studios Germany</p>
+        <p><strong>Dr. Vinitra Swamy</strong><br>CEO and co-founder, Scholé AI</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       REFERENCES
+       ══════════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">References</div>
+      <h2>Sources and <em>Further Reading</em></h2>
+
+      <h3>Missouri Executive Orders</h3>
+      <div class="prose">
+        <p>Executive Order 26-02: Establishing Frameworks for the Safe and Effective Integration of Artificial Intelligence within State Government Operations. State of Missouri, January 13, 2026. Available at sos.mo.gov.</p>
+        <p>Executive Order 26-03: Establishing the Missouri GREAT Initiative. State of Missouri, January 13, 2026. Available at sos.mo.gov.</p>
+      </div>
+
+      <h3>Missouri State Departments</h3>
+      <div class="prose">
+        <p>Missouri Office of Administration. Division of Purchasing, Division of Personnel, Information Technology Services Division. oa.mo.gov.</p>
+        <p>Missouri Department of Natural Resources. Permits, Certifications, Registrations and Licenses; Missouri Gateway for Environmental Management (MoGEM); Air Pollution Control Program; Water Protection Program; Land Reclamation Program. dnr.mo.gov.</p>
+        <p>Missouri Department of Economic Development. Division of Business and Community Solutions; Missouri One Start; Regional Engagement. ded.mo.gov.</p>
+        <p>Missouri Department of Higher Education and Workforce Development. Access Missouri Financial Assistance Program; Division of Workforce Development; Coordinating Board for Higher Education. dhewd.mo.gov.</p>
+      </div>
+
+      <h3>International Frameworks and Standards</h3>
+      <div class="prose">
+        <p>National Institute of Standards and Technology. AI Risk Management Framework (AI RMF 1.0). NIST AI 100-1, January 2023. nist.gov/ai.</p>
+        <p>Organisation for Economic Co-operation and Development. OECD Principles on AI. OECD, May 2019, updated 2024. oecd.ai.</p>
+        <p>European Parliament and Council of the European Union. Regulation (EU) 2024/1689 (EU AI Act). Official Journal of the European Union, July 2024.</p>
+        <p>OECD AI Policy Observatory. National AI policies and strategies repository. oecd.ai/en/dashboards.</p>
+      </div>
+
+      <h3>U.S. Federal AI Policy</h3>
+      <div class="prose">
+        <p>The White House. Executive Order on the Safe, Secure, and Trustworthy Development and Use of Artificial Intelligence (EO 14110). October 30, 2023.</p>
+        <p>Office of Management and Budget. Memorandum M-24-10: Advancing Governance, Innovation, and Risk Management for Agency Use of Artificial Intelligence. March 28, 2024.</p>
+        <p>National Institute of Standards and Technology. Artificial Intelligence Risk Management Framework: Generative AI Profile. NIST AI 600-1, July 2024.</p>
+      </div>
+
+      <h3>Workflow Redesign and AI Adoption</h3>
+      <div class="prose">
+        <p>Ulla Kruhse-Lehtonen and Dirk Hofmann, <a href="https://hdsr.mitpress.mit.edu/pub/0mrfxamu/release/3">The Agent-Centric Enterprise: Why 2–10x Productivity Gains Demand Radical Workflow Redesign</a>. <em>Harvard Data Science Review</em>, 8(1), 2026.</p>
+      </div>
+
+      <h3>CAIDP and Research</h3>
+      <div class="prose">
+        <p>Center for AI and Digital Policy (CAIDP). Artificial Intelligence and Democratic Values Index. 2024 Edition. caidp.org.</p>
+        <p>CAIDP AI Policy Clinic. Research methodology and comparative governance analysis across OECD member states.</p>
+      </div>
+
+      <h3>State and Comparative Governance</h3>
+      <div class="prose">
+        <p>Republic of Korea. Framework Act on Artificial Intelligence. 2025.</p>
+        <p>National Association of State Chief Information Officers (NASCIO). State CIO priorities and digital transformation reports. nascio.org.</p>
+        <p>MissouriBUYS eProcurement System. State of Missouri, Office of Administration. missouribuys.mo.gov.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════ -->
+  <footer class="section report-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <strong>Dr Gbemisola Adetayo</strong>
+          AI Transformation Strategist &amp; Governance Advisor<br>
+          Principal, Arrell Advisory
+        </div>
+        <div class="footer-right">
+          THE NESTED GOVERNANCE ARCHITECTURE™<br>
+          ARRELL ADVISORY 2026<br>
+          WWW.ARRELLADVISORY.COM
+        </div>
+      </div>
+
+      <div class="footer-sources">
+        <p>The Nested Governance Architecture™, MPBP Framework™, and Risk-Proportional Governance model are original governance design methodologies developed by Dr Gbemisola Adetayo, Principal of Arrell Advisory.</p>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page -->
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const winH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = (window.scrollY / winH) * 100;
+    document.getElementById('progressBar').style.width = Math.min(pct, 100) + '%';
+  });
+</script>
+
+<script src="/report-nav.js?v=1" defer></script></body>
 </html>
