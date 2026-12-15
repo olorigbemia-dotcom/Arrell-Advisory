@@ -53,7 +53,21 @@ function initReveals() {
     return;
   }
 
-  document.documentElement.classList.add('js-reveal');
+  /* scripts.js sits at the end of <body> with no defer, so the page has
+     already painted with every .reveal fully visible by the time this runs.
+     Adding js-reveal on its own would therefore animate the hide as well as
+     the reveal: content appeared, faded out over 0.6s, then faded back in,
+     which read as a pulse on anything near the fold.
+
+     js-reveal-init suppresses the transition for that first hide only. Two
+     frames are needed: the first lets the browser apply opacity:0 with
+     transitions off, the second removes the suppressor so every later change
+     animates normally. */
+  var root = document.documentElement;
+  root.classList.add('js-reveal', 'js-reveal-init');
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() { root.classList.remove('js-reveal-init'); });
+  });
 
   var observer = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
