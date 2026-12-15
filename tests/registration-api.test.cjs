@@ -285,9 +285,10 @@ test('the email address is matched case-insensitively for idempotency', async ()
 test('rescheduled registrations stay open beyond the old dates and close at the new session ends', async () => {
   const cases = [
     ['ai-powered-thought-leader', Date.UTC(2026, 11, 8, 20, 1, 0), true, 'after the former December 8 cutoff'],
-    ['ai-powered-thought-leader', Date.UTC(2026, 11, 11, 19, 59, 0), true, 'one minute before the December 11 cutoff'],
-    ['ai-powered-thought-leader', Date.UTC(2026, 11, 11, 20, 0, 0), true, 'exactly at the December 11 cutoff'],
-    ['ai-powered-thought-leader', Date.UTC(2026, 11, 11, 20, 0, 0) + 1, false, 'immediately after the December 11 cutoff'],
+    ['ai-powered-thought-leader', Date.UTC(2026, 11, 11, 20, 1, 0), true, 'after the former December 11 cutoff'],
+    ['ai-powered-thought-leader', Date.UTC(2026, 11, 29, 19, 59, 0), true, 'one minute before the December 29 cutoff'],
+    ['ai-powered-thought-leader', Date.UTC(2026, 11, 29, 20, 0, 0), true, 'exactly at the December 29 cutoff'],
+    ['ai-powered-thought-leader', Date.UTC(2026, 11, 29, 20, 0, 0) + 1, false, 'immediately after the December 29 cutoff'],
     ['linkedin-profile-discovery', Date.UTC(2026, 11, 11, 20, 1, 0), true, 'after the former December 11 cutoff'],
     ['linkedin-profile-discovery', Date.UTC(2026, 11, 15, 19, 59, 0), true, 'one minute before the December 15 cutoff'],
     ['linkedin-profile-discovery', Date.UTC(2026, 11, 15, 20, 0, 0), true, 'exactly at the December 15 cutoff'],
@@ -309,8 +310,8 @@ test('rescheduled registrations stay open beyond the old dates and close at the 
 test('the rescheduled cutoffs do not depend on the server timezone', async () => {
   const saved = process.env.TZ;
   const cases = [
-    ['ai-powered-thought-leader', Date.UTC(2026, 11, 8, 20, 1, 0), 200],
-    ['ai-powered-thought-leader', Date.UTC(2026, 11, 11, 20, 0, 0) + 1, 410],
+    ['ai-powered-thought-leader', Date.UTC(2026, 11, 11, 20, 1, 0), 200],
+    ['ai-powered-thought-leader', Date.UTC(2026, 11, 29, 20, 0, 0) + 1, 410],
     ['linkedin-profile-discovery', Date.UTC(2026, 11, 11, 20, 1, 0), 200],
     ['linkedin-profile-discovery', Date.UTC(2026, 11, 15, 20, 0, 0) + 1, 410]
   ];
