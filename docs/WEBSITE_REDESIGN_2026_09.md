@@ -14,9 +14,9 @@ The original 15-question, three-pillar assessment is preserved at `/advanced-gov
 
 ## Introductory conversation
 
-The old session pricing and direct Calendly strategy links are removed. `/strategy` captures an introductory-call inquiry through the existing FormSubmit destination. It does not claim to book a calendar slot. An accepted submission explains that Arrell will follow up to arrange a conversation. The form includes organization, role, team size, AI use, business outcome, timing, desired support, and explicit inquiry-processing consent. It is not a marketing subscription.
+Update 2026-12: the site-wide CTA reads "Book an Intro Call". `/strategy` asks for four details (name, work email, organization, what to discuss) plus inquiry-processing consent, sends them through FormSubmit, and an accepted submission shows the Calendly link to choose a time. On phones the form sits directly under the hero. The earlier nine-field version asked for role, team size, AI use, timing and desired support as well.
 
-The existing Calendly event may still represent the former paid offer. It is intentionally not linked. A future direct scheduling flow needs a confirmed introductory-call event and aligned intake settings.
+Since #56 the success message links the Calendly event `arrelladvisory/strategy`. Confirm that event is set up as the intro call (length, price, intake questions) whenever the offer changes.
 
 ## URL preservation
 

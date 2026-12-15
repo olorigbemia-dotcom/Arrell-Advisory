@@ -26,3 +26,13 @@
   .strategy-page .discussion-grid p{max-width:58ch}
   .strategy-page .discussion-grid h3{font-size:1.65rem}
 }
+.strategy-page .form-intro{color:#4a5663;margin:-.5rem 0 1.5rem;max-width:52ch}
+/* Phones: show the form straight after the hero, before "What we will discuss". */
+@media(max-width:700px){
+  .strategy-page main.page-content{display:flex;flex-direction:column}
+  .strategy-page main>.strategy-hero{order:1}
+  .strategy-page main>.strategy-form-section{order:2;padding-top:2rem}
+  .strategy-page main>.strategy-discussion{order:3}
+  .strategy-page main>.strategy-hero{padding:4.5rem 0 1.5rem!important}
+  .strategy-page .strategy-hero-picture{display:none}
+}

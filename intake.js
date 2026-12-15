@@ -8,7 +8,7 @@
     const button=form.querySelector('button[type=submit]');
     const status=document.getElementById('intake-status');
     const data=Object.fromEntries(new FormData(form));
-    data._subject='Arrell Advisory: introductory conversation inquiry';
+    data._subject='Arrell Advisory: intro call request';
     data.consent='Agreed to processing for this inquiry; no marketing subscription';
     button.disabled=true;
     status.textContent='Sending your inquiry…';
@@ -19,12 +19,12 @@
       if(!response.ok)throw new Error('Request failed');
       const result=await response.json();
       if(result.success!==true && result.success!=='true')throw new Error('Submission not accepted');
-      status.textContent='Thank you. Your inquiry has been sent. Choose a time for your 30-minute AI Strategy Consultation.';
+      status.textContent='Thank you. Your details have been sent. Your call has not been booked yet: choose a time below to confirm it.';
       const bookingLink=document.createElement('a');
       bookingLink.href='https://calendly.com/arrelladvisory/strategy';
-      bookingLink.textContent='Choose a time for your strategy call';
+      bookingLink.textContent='Choose a time for your intro call';
       status.append(document.createElement('br'),bookingLink);
-      if(typeof aaTrack==='function')aaTrack('introductory_call_inquiry',{support:data.desired_support});
+      if(typeof aaTrack==='function')aaTrack('introductory_call_inquiry');
       form.reset();
     } catch(error) {
       status.textContent='We could not confirm delivery. Your details are still here. Please try again, or email hello@arrelladvisory.com. If you already received a confirmation email, there is no need to resend.';

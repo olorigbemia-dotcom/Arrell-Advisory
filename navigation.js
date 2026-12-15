@@ -64,7 +64,7 @@ function aaPrepareMobileMenu(menu) {
   });
   var footer = document.createElement('div');
   footer.className = 'mobile-menu-footer';
-  footer.appendChild(aaMobileLink('Book a Strategy Call','/strategy','mobile-menu-cta',false));
+  footer.appendChild(aaMobileLink('Book an Intro Call','/strategy','mobile-menu-cta',false));
   menu.replaceChildren(header,scroll,footer);
   menu.classList.add('mobile-menu-enhanced');
   menu.addEventListener('click',function(e) { if (e.target.closest('a[href]')) closeMobileMenu(false); });
@@ -151,7 +151,7 @@ function aaInitNavigation() {
     });
     desktop.appendChild(details);
   });
-  desktop.appendChild(aaMobileLink('Book a Strategy Call','/strategy','aa-nav-cta',false));
+  desktop.appendChild(aaMobileLink('Book an Intro Call','/strategy','aa-nav-cta',false));
   if (oldLinks) oldLinks.replaceWith(desktop); else nav.appendChild(desktop);
   var toggle = nav.querySelector('.mobile-toggle');
   if (!toggle) {
