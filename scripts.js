@@ -163,11 +163,21 @@ function aaShowConsentBanner() {
   banner.setAttribute('role', 'dialog');
   banner.setAttribute('aria-label', 'Cookie consent');
   banner.innerHTML =
-    '<span class="cb-text">We use strictly necessary cookies for site functionality. Analytics cookies are only used with your consent. No data is sold or shared for advertising. <a href="/privacy">Privacy Policy</a></span>' +
+    '<span class="cb-text"><span class="cb-long">We use strictly necessary cookies for site functionality. Analytics cookies are only used with your consent. No data is sold or shared for advertising. </span><span class="cb-short">Analytics cookies only with your consent. </span><a href="/privacy">Privacy Policy</a></span>' +
     '<span class="cb-actions">' +
     '<button class="cb-btn cb-reject" onclick="aaSetConsent(\'essential\',\'cookie_reject\')">Reject Non-Essential</button>' +
     '<button class="cb-btn cb-accept" onclick="aaSetConsent(\'all\',\'cookie_accept_all\')">Accept All</button>' +
     '</span>';
+  if (!document.getElementById('consent-banner-mobile')) {
+    // Phone layout: one short line and tighter buttons so the banner does not cover the page's first call to action.
+    var st = document.createElement('style');
+    st.id = 'consent-banner-mobile';
+    st.textContent = '#consent-banner .cb-short{display:none}' +
+      '@media(max-width:768px){#consent-banner{gap:0.6rem;padding:0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));font-size:0.78rem;line-height:1.45}' +
+      '#consent-banner .cb-text{min-width:0;flex-basis:100%}#consent-banner .cb-long{display:none}#consent-banner .cb-short{display:inline}' +
+      '#consent-banner .cb-btn{padding:0.5rem 0.75rem}}';
+    document.head.appendChild(st);
+  }
   document.body.appendChild(banner);
 }
 
