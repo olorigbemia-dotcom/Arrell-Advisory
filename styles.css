@@ -257,8 +257,43 @@ footer{padding:2.5rem 3rem;border-top:1px solid var(--border);display:flex;justi
 
 /* ANIMATIONS */
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.reveal{opacity:0;transform:translateY(25px);transition:opacity 0.7s ease,transform 0.7s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
+/* Scroll reveals.
+
+   Gated on html.js-reveal, which scripts.js adds only once it has confirmed
+   IntersectionObserver is available and the visitor has not asked for reduced
+   motion. Without that class nothing here applies, so content is visible when
+   the script is blocked, fails or has not run yet. Previously .reveal set
+   opacity:0 unconditionally, which left the article pages blank in those cases.
+
+   18px and 0.6s match the reference site, and are deliberately short: the
+   movement should be noticed only as the page feeling settled, not as an
+   effect. Only opacity and transform are animated, both compositor
+   properties, so a reveal cannot reflow the page or shift what is around it. */
+.js-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease,transform 0.6s ease}
+.js-reveal .reveal.visible{opacity:1;transform:none}
+
+/* Fade without movement. For anything whose position is load-bearing, such as
+   a photograph in a fixed frame or a block already pinned to a grid line. */
+.js-reveal .reveal-fade{transform:none}
+
+/* Staggered groups. Put .reveal-stagger on the container and .reveal on each
+   child; the children arrive in sequence instead of as one block. Delays stop
+   at the sixth item and at 0.4s, past which a grid feels slow to assemble
+   rather than alive. Applied to the direct children only, so a nested group
+   keeps its own numbering. */
+.js-reveal .reveal-stagger > .reveal:nth-child(2){transition-delay:0.08s}
+.js-reveal .reveal-stagger > .reveal:nth-child(3){transition-delay:0.16s}
+.js-reveal .reveal-stagger > .reveal:nth-child(4){transition-delay:0.24s}
+.js-reveal .reveal-stagger > .reveal:nth-child(5){transition-delay:0.32s}
+.js-reveal .reveal-stagger > .reveal:nth-child(n+6){transition-delay:0.4s}
+
+/* A second guard behind the one in scripts.js: if the preference changes after
+   load, or the class is somehow present, the page stops moving immediately. */
+@media(prefers-reduced-motion:reduce){
+  .js-reveal .reveal,
+  .js-reveal .reveal.visible,
+  .js-reveal .reveal-stagger > .reveal{opacity:1;transform:none;transition:none;transition-delay:0s}
+}
 
 /* RESPONSIVE */
 @media(max-width:900px){

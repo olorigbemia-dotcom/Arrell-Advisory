@@ -28,22 +28,49 @@ window.addEventListener('scroll', function() {
   else { nav.classList.remove('scrolled'); }
 });
 
-// Scroll reveal animations
+/* Scroll reveal animations
+
+   Content is NOT hidden until this function has decided it can animate it.
+   .reveal only starts transparent under html.js-reveal, so a blocked, failed
+   or still-loading script leaves every section plainly visible rather than
+   permanently blank. The class is therefore added here, after the two
+   conditions that make the animation safe have been checked, and never in
+   the markup.
+
+   Elements animate once. Re-hiding them on the way back up reads as a glitch
+   on a long page, so each is unobserved as it arrives. */
 function initReveals() {
   var reveals = document.querySelectorAll('.reveal:not(.visible)');
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    reveals.forEach(function(el) { observer.observe(el); });
-  } else {
+  if (!reveals.length) return;
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    /* Nothing is gated, so nothing needs revealing: the markup is already
+       in its finished state. .visible is still set so any later code that
+       reads it sees the same thing it would after an animation. */
     reveals.forEach(function(el) { el.classList.add('visible'); });
+    return;
   }
+
+  document.documentElement.classList.add('js-reveal');
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    /* A low threshold with a small bottom inset starts the transition just
+       as an element clears the fold, so it is finished by the time it is
+       properly in view instead of animating under the reader's eye. */
+    threshold: 0.1,
+    rootMargin: '0px 0px -8% 0px'
+  });
+
+  reveals.forEach(function(el) { observer.observe(el); });
 }
 
 // Shared navigation loads independently of analytics and workshop forms.
