@@ -246,8 +246,8 @@ footer{padding:2.5rem 3rem;border-top:1px solid var(--border);display:flex;justi
 .insights-hero{padding:8rem 3rem 3rem;text-align:center}
 .insights-hero .sh{margin:0 auto 0.5rem;text-align:center}
 .insights-hero .sb{margin:0 auto;text-align:center}
-.insights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem;max-width:1100px;margin:3rem auto 0;padding:0 3rem}
-.insight-card{text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:2rem;transition:all 0.4s;display:flex;flex-direction:column;cursor:pointer}
+.insights-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.75rem;max-width:1100px;margin:3rem auto 0;padding:0 3rem}
+.insight-card{border:1px solid var(--border);border-radius:3px;padding:2rem;transition:all 0.4s;display:flex;flex-direction:column;cursor:pointer}
 .insight-card:hover{border-color:rgba(184,148,95,0.2);background:rgba(184,148,95,0.02)}
 .insight-card-type{font-size:0.62rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}
 .insight-card h3{font-family:var(--serif);font-size:1.25rem;font-weight:400;margin-bottom:0.6rem;line-height:1.35}
@@ -424,8 +424,6 @@ footer{padding:2.5rem 3rem;border-top:1px solid var(--border);display:flex;justi
 #consent-banner .cb-text{flex:1;min-width:260px}
 #consent-banner a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(184,148,95,0.4)}
 #consent-banner .cb-actions{display:flex;gap:0.6rem;flex-shrink:0}
-#consent-banner .cb-short{display:none}
-@media(max-width:768px){#consent-banner .cb-long{display:none}#consent-banner .cb-short{display:inline}}
 .cb-btn{font-family:var(--sans);font-size:0.78rem;padding:0.5rem 1.15rem;border-radius:2px;cursor:pointer;letter-spacing:0.04em;transition:all 0.3s;white-space:nowrap}
 .cb-accept{background:var(--gold);color:var(--bg);border:none;font-weight:500}
 .cb-accept:hover{background:var(--gold-h)}
@@ -458,11 +456,8 @@ footer{padding:2.5rem 3rem;border-top:1px solid var(--border);display:flex;justi
   .aud-grid{grid-template-columns:1fr 1fr}
   .check-grid{grid-template-columns:1fr}
   .start-hero{padding:6.5rem 1.5rem 3rem}
-  #consent-banner{gap:0.6rem;padding:0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));font-size:0.78rem;line-height:1.45}
-  #consent-banner .cb-text{min-width:0;flex-basis:100%}
   #consent-banner .cb-actions{width:100%}
-  .cb-btn{flex:1;padding:0.5rem 0.75rem}
-  .insights-grid{grid-template-columns:minmax(0,1fr);gap:1.25rem;padding:0 1.5rem}
+  .cb-btn{flex:1}
 }
 
 /* ============================================================

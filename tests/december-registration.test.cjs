@@ -266,6 +266,8 @@ test('implementation changes stay within the authorized website wording and navi
     'tests/december-registration.test.cjs',
     'tests/photography.test.cjs',
     'tests/registration-api.test.cjs',
+    // Phone layout fix: compact cookie banner on small screens.
+    'scripts.js',
     // Business Labs waiting list, Stage 1.
     'ai-workshops-springfield/index.html',
     'ai-workshops-springfield/waitlist.js',
