@@ -29,7 +29,10 @@ const WORKSHOPS = {
     kind: 'workshop',
     groupId: '205820542965516161',
     name: "The AI-Powered Thought Leader: What's Now Possible?",
-    closesAt: Date.UTC(2026, 11, 11, 20, 0, 0)
+    /* Rescheduled from 11 to 29 December 2026. Same hour: 20:00 UTC is
+       2:00 p.m. CST, an hour after the session starts, as before. Without
+       this the server would refuse every registration as past its cutoff. */
+    closesAt: Date.UTC(2026, 11, 29, 20, 0, 0)
   },
   'linkedin-profile-discovery': {
     kind: 'workshop',

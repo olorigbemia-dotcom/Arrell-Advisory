@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 
 const PAGES = [
-  { slug: 'ai-powered-thought-leader', closes: '2026-12-11T20:00:00Z' },
+  { slug: 'ai-powered-thought-leader', closes: '2026-12-29T20:00:00Z' },
   { slug: 'linkedin-profile-discovery', closes: '2026-12-15T20:00:00Z' }
 ];
 const pagePath = slug => `ai-ready-leaders/${slug}/index.html`;
@@ -193,7 +193,9 @@ test('the AIUSI integration and account are untouched by this work', () => {
 
 test('the December catalogue and detail pages agree on the revised dates and CST start time', () => {
   const schedule = [
-    { slug: 'ai-powered-thought-leader', date: '2026-12-11', label: 'Friday, December 11, 2026', time: '1:00–2:00 p.m. CST' },
+    /* Rescheduled from 11 to 29 December 2026. The session itself, its
+       title, content and start time are unchanged. */
+    { slug: 'ai-powered-thought-leader', date: '2026-12-29', label: 'Tuesday, December 29, 2026', time: '1:00–2:00 p.m. CST' },
     { slug: 'linkedin-profile-discovery', date: '2026-12-15', label: 'Tuesday, December 15, 2026', time: '1:00–2:00 p.m. CST' },
     { slug: 'ai-for-linkedin', date: '2026-12-23', label: 'Wednesday, December 23, 2026', time: '1:00–4:00 p.m. CST' }
   ];
