@@ -217,6 +217,11 @@ test('training, workshops and their shared presentation remain unchanged', () =>
     'styles.css', 'adoption.css', 'redesign.css', 'light.css', 'editorial-pages.css',
     'home-services.css', 'navigation.css', 'navigation.js', 'capability.css'
   ];
-  const changed = execFileSync('git', ['diff', '--name-only', 'origin/main', '--', ...protectedPaths], { cwd: root, encoding: 'utf8' }).trim();
-  assert.equal(changed, '', `Protected training/workshop files changed:\n${changed}`);
+  /* The site-wide CTA was renamed (owner approved, December 15). A protected file
+     counts as unchanged when its only difference from origin/main is that label. */
+  const ctaRename = text => text.replaceAll('Book a Strategy Call', 'Book an Intro Call');
+  const changed = execFileSync('git', ['diff', '--name-only', 'origin/main', '--', ...protectedPaths], { cwd: root, encoding: 'utf8' })
+    .trim().split('\n').filter(Boolean)
+    .filter(file => ctaRename(execFileSync('git', ['show', `origin/main:${file}`], { cwd: root, encoding: 'utf8' })) !== fs.readFileSync(path.join(root, file), 'utf8'));
+  assert.deepEqual(changed, [], `Protected training/workshop files changed:\n${changed.join('\n')}`);
 });

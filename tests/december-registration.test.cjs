@@ -8,6 +8,13 @@ const { execFileSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
+/* The site-wide CTA was renamed (owner approved, December 15). A protected file
+   counts as unchanged when its only difference from origin/main is that label. */
+const ctaRename = text => text.replaceAll('Book a Strategy Call', 'Book an Intro Call');
+const changedBeyondCtaRename = files => execFileSync('git',
+  ['diff', '--name-only', 'origin/main', '--', ...files], { cwd: root, encoding: 'utf8' })
+  .trim().split('\n').filter(Boolean)
+  .filter(file => ctaRename(execFileSync('git', ['show', `origin/main:${file}`], { cwd: root, encoding: 'utf8' })) !== read(file));
 
 const PAGES = [
   { slug: 'ai-powered-thought-leader', closes: '2026-12-29T20:00:00Z' },
@@ -178,11 +185,9 @@ test('the AIUSI integration and account are untouched by this work', () => {
   // The newsletter keeps pointing at the AIUSI account on purpose.
   assert(read('newsletter.js').includes(AIUSI_ACCOUNT),
     'the newsletter integration was changed');
-  const changed = execFileSync('git',
-    ['diff', '--name-only', 'origin/main', '--',
-     'newsletter.js', 'subscribe.html', 'training.html', 'book.html'],
-    { cwd: root, encoding: 'utf8' }).trim();
-  assert.equal(changed, '', `AIUSI files changed:\n${changed}`);
+  const changed = changedBeyondCtaRename(
+    ['newsletter.js', 'subscribe.html', 'training.html', 'book.html']);
+  assert.deepEqual(changed, [], `AIUSI files changed:\n${changed.join('\n')}`);
   /* Business Labs is now in scope and has been moved to the Arrell account, so
      the stronger guarantee is that it no longer reaches for AIUSI at all. */
   const labs = read('ai-workshops-springfield/index.html');
@@ -240,7 +245,9 @@ test('shared styles are unchanged outside the authorized workshop presentation f
   const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard'],
     { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
   // The owner authorized catalogue styling and clearer workshop back navigation.
-  const presentation = ['ai-ready-leaders/workshop-cards.css', 'ai-ready-leaders/leaders.css'];
+  const presentation = ['ai-ready-leaders/workshop-cards.css', 'ai-ready-leaders/leaders.css',
+    // The /strategy page's own stylesheet (intro call form layout).
+    'strategy.css'];
   const css = [...tracked, ...untracked].filter(f => f.endsWith('.css') && !presentation.includes(f));
   assert.deepEqual(css, [], `shared stylesheets changed: ${css.join(', ')}`);
 });
@@ -294,7 +301,14 @@ test('implementation changes stay within the authorized website wording and navi
     'ai-ready-leaders/signature-framework/index.html',
     'ai-ready-leaders/thought-leadership-studio/index.html',
     'ai-ready-leaders/thought-leadership-team/index.html',
-    'ai-ready-leaders/why-your-ai-results-are-average/index.html'
+    'ai-ready-leaders/why-your-ai-results-are-average/index.html',
+    // Intro call CTA and shorter /strategy form (owner approved, December 15).
+    'strategy.html',
+    'strategy.css',
+    'intake.js',
+    'navigation.js',
+    'tests/intake.test.cjs',
+    'docs/WEBSITE_REDESIGN_2026_09.md'
   ];
   // The current request explicitly authorizes wording edits across public pages.
   const publicHtml = file => file.endsWith('.html') && !/^(?:docs|research|tests|\.)\//.test(file);
