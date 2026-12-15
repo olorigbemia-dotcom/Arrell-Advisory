@@ -163,7 +163,7 @@ function aaShowConsentBanner() {
   banner.setAttribute('role', 'dialog');
   banner.setAttribute('aria-label', 'Cookie consent');
   banner.innerHTML =
-    '<span class="cb-text">We use strictly necessary cookies for site functionality. Analytics cookies are only used with your consent. No data is sold or shared for advertising. <a href="/privacy">Privacy Policy</a></span>' +
+    '<span class="cb-text"><span class="cb-long">We use strictly necessary cookies for site functionality. Analytics cookies are only used with your consent. No data is sold or shared for advertising. </span><span class="cb-short">Analytics cookies only with your consent. </span><a href="/privacy">Privacy Policy</a></span>' +
     '<span class="cb-actions">' +
     '<button class="cb-btn cb-reject" onclick="aaSetConsent(\'essential\',\'cookie_reject\')">Reject Non-Essential</button>' +
     '<button class="cb-btn cb-accept" onclick="aaSetConsent(\'all\',\'cookie_accept_all\')">Accept All</button>' +

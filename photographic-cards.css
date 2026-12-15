@@ -61,4 +61,17 @@
   .verified-photography .advisory-hero .photo-hero-image,.verified-photography .verified-photo-hero .photo-hero-image{object-position:var(--photo-position,center 60%)}
   .verified-photography.aa-home main>.advisory-hero,.verified-photography .verified-photo-hero{padding-top:20rem!important}
   .verified-photography .advisory-hero::after,.verified-photography .verified-photo-hero::after{background:linear-gradient(180deg,rgba(8,23,38,.06),rgba(8,23,38,.12) 10rem,#081726 22rem)}
+  /* Homepage: keep the first call to action within the first phone screen */
+  .verified-photography.aa-home .advisory-hero .photo-hero{height:13rem}
+  .verified-photography.aa-home main>.advisory-hero{padding-top:12rem!important;padding-bottom:2.5rem}
+  .verified-photography.aa-home .advisory-hero::after{background:linear-gradient(180deg,rgba(8,23,38,.06),rgba(8,23,38,.12) 6rem,#081726 13rem)}
+  .verified-photography.aa-home .advisory-hero h1{font-size:2.3rem;margin:.4rem 0 .8rem}
+  .verified-photography.aa-home .advisory-hero .eyebrow{font-size:.7rem}
+  .verified-photography.aa-home .advisory-hero .lead{font-size:1rem;line-height:1.55;margin-bottom:1.1rem}
 }
+
+/* Calls to action inside dark photo heroes */
+.verified-photo-hero .sc>.btn-row.hero-actions{justify-content:flex-start;margin-top:1.5rem}
+.verified-photo-hero .hero-actions .btn-primary{background:#e3c28f;border-color:#e3c28f;color:#081726}
+.verified-photo-hero .hero-actions .btn-secondary{color:#f5f0e6;border-color:rgba(245,240,230,.6);background:transparent}
+.verified-photo-hero .hero-actions .btn-secondary:hover{color:#081726;background:#f5f0e6;border-color:#f5f0e6}
