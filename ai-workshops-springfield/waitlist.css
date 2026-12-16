@@ -85,7 +85,7 @@
 .business-labs-hero .btn-primary { background: var(--gold); border-color: var(--gold); color: #0a0f19; }
 .business-labs-hero .btn-primary:hover { background: #d7b17b; border-color: #d7b17b; }
 .business-labs-hero :focus-visible { outline-color: #f0ce9c; }
-.business-labs-hero-facts { margin-top: 1.25rem; color: #f0ede6; }
+.business-labs-hero-facts { max-width: 34rem; margin-top: 1.25rem; color: #f0ede6; }
 .section-intro { max-width: 46rem; }
 
 .business-labs-grid {
@@ -210,19 +210,20 @@
 @media (max-width: 850px) { .business-labs-requirements-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .business-labs-requirements-grid { grid-template-columns: 1fr; } }
 
-/* The opening training photograph uses the responsive crop from the homepage. */
-.business-labs .hero-bleed h1 { max-width: none; }
-.business-labs .hero-bleed .hero-note { margin-top: 1.4rem; font-size: .95rem; }
-.business-labs .hero-bleed .btn-primary {
-  font-size: 1rem;
-  letter-spacing: normal;
-  text-transform: none;
+/* The public lab series has its own schedule and in-person requirements. */
+.business-labs .workshop-hero-media { filter: none; transform: none; object-position: 65% 42%; }
+.business-labs .workshop-hero-scrim {
+  background: linear-gradient(95deg, rgba(10,15,25,.97), rgba(23,34,57,.84) 54%, rgba(23,34,57,.15) 78%);
 }
-.business-labs .business-labs-overview {
-  min-height: 0;
-  padding-block: clamp(3rem, 6vw, 5rem);
-}
-.business-labs .business-labs-overview h2 { color: #fff; max-width: 20ch; }
-@media (max-width: 900px) {
-  .business-labs .home-hero.hero-bleed { padding-top: 0 !important; }
+.business-labs .lab-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.5rem; }
+.business-labs .lab-actions a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+.business-labs .btn-primary { font-size: 1rem; letter-spacing: normal; text-transform: none; padding: .95rem 1.35rem; }
+.business-labs main a { text-underline-offset: .2em; }
+.business-labs .other-formats { margin-top: 1.3rem; }
+.business-labs .business-labs-lineup .eyebrow { color: var(--gold-ink); }
+.business-labs .business-labs-form-card { min-width: 0; overflow-wrap: anywhere; }
+.business-labs .waitlist-form { grid-template-columns: minmax(0,1fr); }
+.business-labs .waitlist-form select { min-width: 0; max-width: 100%; }
+@media (max-width: 1024px) {
+  .business-labs .workshop-hero-scrim { background: rgba(10,15,25,.8); }
 }

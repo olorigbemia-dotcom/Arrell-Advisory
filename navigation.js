@@ -4,7 +4,7 @@ var aaMobileState = null;
 var aaContextLinks = [];
 var aaMobileGroups = [
   ['Training & workshops', [
-    ['AI Business Labs','/ai-workshops-springfield/'],
+    ['AI for Small Businesses','/ai-for-small-businesses/'],
     ['AI Ready Leaders','/ai-ready-leaders/'],
     ['Organizational Training','/training']
   ]],
@@ -127,7 +127,7 @@ function aaInitNavigation() {
   if (isLabs && path.indexOf('/ai-ready-leaders/') === 0) {
     aaContextLinks = [['Workshops','/ai-ready-leaders/#workshops'],['Coaching','/ai-ready-leaders/coaching/']];
   } else if (isLabs && path.indexOf('/ai-workshops-springfield/') === 0) {
-    aaContextLinks = [['The labs','/ai-workshops-springfield/#workshops'],['Priority waitlist','/ai-workshops-springfield/#waitlist']];
+    aaContextLinks = [['Small business services','/ai-for-small-businesses/'],['Labs','/ai-workshops-springfield/#workshops'],['Waitlist','/ai-workshops-springfield/#waitlist']];
   }
   nav.classList.add('aa-site-nav');
   var oldLinks = nav.querySelector('.nav-links,.labnavlinks,.business-labs-nav-links');

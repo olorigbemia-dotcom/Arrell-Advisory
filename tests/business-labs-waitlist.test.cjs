@@ -16,6 +16,44 @@ const AIUSI_ACCOUNT = '1271838';
 
 /* ---- what ships on the page ------------------------------------------- */
 
+const siteFile = file => fs.readFileSync(path.resolve(folder, '..', file), 'utf8');
+const overview = siteFile('ai-for-small-businesses/index.html');
+
+test('the homepage, training page and shared menu lead to services before the workshop waitlist', () => {
+  for (const file of ['index.html', 'training.html']) {
+    const main = siteFile(file).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+    assert(main.includes('href="/ai-for-small-businesses/"'), file);
+    assert(!main.includes('href="/ai-workshops-springfield/'), file);
+  }
+  const menu = siteFile('navigation.js').split('function aaNavPath')[0];
+  assert(menu.includes("['AI for Small Businesses','/ai-for-small-businesses/']"));
+  assert(!menu.includes('/ai-workshops-springfield/'));
+  for (const slug of ['ai-for-small-businesses', 'ai-workshops-springfield']) {
+    const url = 'https://www.arrelladvisory.com/' + slug + '/';
+    assert(siteFile('sitemap.xml').includes('<loc>' + url + '</loc>'));
+    assert(siteFile(slug + '/index.html').includes('rel="canonical" href="' + url + '"'));
+  }
+});
+
+test('owners have online and in-person options separate from the in-person series', () => {
+  const hero = overview.match(/<section class="business-hero"[\s\S]*?<\/section>/)[0];
+  assert.match(hero, /small business owners/i);
+  assert.match(hero, /consulting, coaching and training/i);
+  assert.match(hero, /online or in person/i);
+  assert.doesNotMatch(hero, /Springfield businesses|in Springfield/i);
+  assert(overview.includes('id="services"'));
+  assert(overview.includes('href="/strategy"'));
+  assert(overview.includes('href="mailto:hello@arrelladvisory.com?subject='));
+  assert(overview.includes('href="/book"'));
+  assert(overview.includes('href="/ai-workshops-springfield/"'));
+  assert(!overview.includes('id="interest-form"'));
+  assert(page.includes('href="/ai-for-small-businesses/#services"'));
+  assert(page.includes('href="/book"'));
+  for (const id of ['workshops', 'requirements', 'waitlist']) assert(page.includes('id="' + id + '"'));
+  assert.match(page, /in person in Springfield/i);
+  assert.match(page, /these are in-person workshops/);
+});
+
 test('the page posts to the registration function, by slug and never by group', () => {
   assert.match(page, /data-wl-endpoint="https:\/\/arrelladvisory\.vercel\.app\/api\/register"/);
   assert.match(page, /data-wl-slug="business-labs-waiting-list"/);
