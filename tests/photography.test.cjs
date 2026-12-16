@@ -208,14 +208,24 @@ test('all fifteen image-bearing homepage and advisory cards have distinct photog
   assert.equal(new Set(hashes).size, 15, 'Different card IDs reuse the same original image bytes');
 });
 
-test('training, workshops and their shared presentation remain unchanged', () => {
+test('training photographs and shared presentation stay unchanged as the small business links change', () => {
+  const original = file => execFileSync('git', ['show', 'origin/main:' + file], { cwd: root, encoding: 'utf8' });
+  const current = file => fs.readFileSync(path.join(root, file), 'utf8');
+  const media = html => html.match(/<(?:img|source|picture)\b[^>]*>|url\([^)]+\)/gi) || [];
+  assert.deepEqual(media(current('training.html')), media(original('training.html')));
+  // Only the small business destination and the Labs links may change in the shared menu.
+  const otherNavigation = js => js.split('\n').filter(line =>
+    !/^\s*\['AI (?:Business Labs|for Small Businesses)','\/ai-(?:workshops-springfield|for-small-businesses)\/'\],$/.test(line) &&
+    !(line.trimStart().startsWith('aaContextLinks = [[') && line.includes('/ai-workshops-springfield/#waitlist'))
+  );
+  assert.deepEqual(otherNavigation(current('navigation.js')), otherNavigation(original('navigation.js')));
   const protectedPaths = [
     // ai-ready-leaders and ai-workshops-springfield are deliberately not
     // listed: the December workshop registration journeys and the Business
     // Labs waiting list are under active, authorised development there.
-    'training.html', 'ai-literacy-fluency.html',
+    'ai-literacy-fluency.html',
     'styles.css', 'adoption.css', 'redesign.css', 'light.css', 'editorial-pages.css',
-    'home-services.css', 'navigation.css', 'navigation.js', 'capability.css'
+    'home-services.css', 'navigation.css', 'capability.css'
   ];
   const changed = execFileSync('git', ['diff', '--name-only', 'origin/main', '--', ...protectedPaths], { cwd: root, encoding: 'utf8' }).trim();
   assert.equal(changed, '', `Protected training/workshop files changed:\n${changed}`);

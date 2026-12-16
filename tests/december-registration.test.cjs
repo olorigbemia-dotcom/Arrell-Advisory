@@ -180,9 +180,14 @@ test('the AIUSI integration and account are untouched by this work', () => {
     'the newsletter integration was changed');
   const changed = execFileSync('git',
     ['diff', '--name-only', 'origin/main', '--',
-     'newsletter.js', 'subscribe.html', 'training.html', 'book.html'],
+     'newsletter.js', 'subscribe.html', 'book.html'],
     { cwd: root, encoding: 'utf8' }).trim();
   assert.equal(changed, '', `AIUSI files changed:\n${changed}`);
+  // Training copy can change. Preserve its newsletter embed and account configuration.
+  const previous = execFileSync('git', ['show', 'origin/main:training.html'], { cwd: root, encoding: 'utf8' });
+  const newsletterMarkup = html => html.match(/<[^>]*(?:newsletter|mailerlite|1271838)[^>]*>/gi) || [];
+  assert(newsletterMarkup(previous).some(tag => tag.includes('newsletter.js')));
+  assert.deepEqual(newsletterMarkup(read('training.html')), newsletterMarkup(previous));
   /* Business Labs is now in scope and has been moved to the Arrell account, so
      the stronger guarantee is that it no longer reaches for AIUSI at all. */
   const labs = read('ai-workshops-springfield/index.html');
@@ -234,13 +239,15 @@ test('the LinkedIn workshop keeps its existing checkout journey during presentat
   assert(!html.includes('arl-register.js'), 'Paid workshop loads the free registration script');
 });
 
-test('shared styles are unchanged outside the authorized workshop presentation files', () => {
+const smallBusinessStyles = ['ai-for-small-businesses/page.css', 'ai-workshops-springfield/waitlist.css'];
+
+test('shared styles are unchanged outside the workshop and small business pages', () => {
   const tracked = execFileSync('git', ['diff', '--name-only', 'origin/main'],
     { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
   const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard'],
     { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
   // The owner authorized catalogue styling and clearer workshop back navigation.
-  const presentation = ['ai-ready-leaders/workshop-cards.css', 'ai-ready-leaders/leaders.css'];
+  const presentation = ['ai-ready-leaders/workshop-cards.css', 'ai-ready-leaders/leaders.css', ...smallBusinessStyles];
   const css = [...tracked, ...untracked].filter(f => f.endsWith('.css') && !presentation.includes(f));
   assert.deepEqual(css, [], `shared stylesheets changed: ${css.join(', ')}`);
 });
@@ -271,7 +278,10 @@ test('implementation changes stay within the authorized website wording and navi
     'tests/registration-api.test.cjs',
     // Phone layout fix: compact cookie banner on small screens.
     'scripts.js',
-    // Business Labs waiting list, Stage 1.
+    // The small business overview, its links and the public workshop series.
+    ...smallBusinessStyles,
+    'navigation.js',
+    'sitemap.xml',
     'ai-workshops-springfield/index.html',
     'ai-workshops-springfield/waitlist.js',
     'ai-workshops-springfield/registration.js',

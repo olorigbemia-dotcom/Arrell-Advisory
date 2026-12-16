@@ -92,7 +92,7 @@ window.openMobileMenu = function() { window.aaNavOpenRequested = true; };
 (function() {
   if (document.querySelector('script[data-aa-navigation]')) return;
   var script = document.createElement('script');
-  script.src = '/navigation.js?v=1';
+  script.src = '/navigation.js?v=2';
   script.setAttribute('data-aa-navigation','');
   document.head.appendChild(script);
 })();
