@@ -3,8 +3,11 @@
 .arl-page .arl-pathways .arl-intro{color:#e9e6df}
 .arl-page .arl-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.5rem;margin-top:1.5rem}
 .arl-page .arl-actions .btn-primary{margin:0}
-.arl-page .arl-text-link{color:#fff!important;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
-.arl-page .arl-text-link:hover{color:#f0ce9c!important}
+.arl-page.leaders.theme-light .leaders-bleed h1{max-width:min(23ch,64vw);font-size:clamp(3.25rem,5vw,4.75rem);line-height:1.03}
+.arl-page.leaders.theme-light .leaders-hero-copy .arl-actions{max-width:none}
+.arl-page .arl-text-link{display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1rem;border:1px solid #172239;border-radius:4px;background:rgba(245,240,230,.96);color:#172239!important;text-decoration:none;font-weight:600}
+.arl-page .arl-text-link:hover{background:#172239;color:#fff!important}
+.arl-page .arl-text-link:focus-visible{outline:3px solid #172239;outline-offset:3px}
 .arl-page .arl-audience-card,.arl-page .arl-outcome-card{border-top:2px solid var(--aa-gold);padding:1.25rem 1.4rem;background:#f9f7f2;border-radius:0 0 8px 8px}
 .arl-page .arl-audience-card h3,.arl-page .arl-outcome-card h3{font-size:clamp(1.45rem,2vw,1.85rem);margin:0 0 .65rem}
 .arl-page .arl-audience-card p,.arl-page .arl-outcome-card p{margin:0;color:#303a43}
@@ -22,4 +25,5 @@
 .arl-page .arl-faq details p{max-width:780px;margin:.8rem 0 .25rem}
 .arl-page #pathways,.arl-page #workshops{scroll-margin-top:6rem}
 @media(max-width:850px){.arl-page .arl-pathways .aa-photo-tile{min-height:360px}}
-@media(max-width:650px){.arl-page .arl-audience-card,.arl-page .arl-outcome-card{padding:1.15rem}}
+@media(max-width:900px){.arl-page .leaders-bleed-scrim{background:linear-gradient(180deg,rgba(245,240,230,.72) 0%,rgba(245,240,230,.91) 28%,rgba(245,240,230,.97) 60%,#f5f0e6 100%)}}
+@media(max-width:650px){.arl-page .arl-audience-card,.arl-page .arl-outcome-card{padding:1.15rem}.arl-page.leaders.theme-light .leaders-bleed h1{max-width:none;font-size:clamp(3rem,12vw,3.7rem)}.arl-page .arl-actions{align-items:stretch}.arl-page .arl-text-link{justify-content:center}}
