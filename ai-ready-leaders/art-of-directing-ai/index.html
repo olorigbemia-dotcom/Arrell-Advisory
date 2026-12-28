@@ -48,7 +48,7 @@
 
 .aa-redesign .directing-hero .lead,
 .aa-redesign .directing-hero .tags {
-  max-width: min(46%, 36rem);
+  max-width: 46%;
 }
 
 @media (max-width: 850px) {
@@ -75,12 +75,12 @@
 
   .aa-redesign .directing-hero .lead,
   .aa-redesign .directing-hero .tags {
-    max-width: 38rem;
+    max-width: 100%;
   }
 }
 
 .directing-hero .labwrap h1 {
-  max-width: min(46%, 11ch);
+  max-width: 46%;
   line-height: .98;
   text-wrap: balance;
 }
@@ -108,19 +108,32 @@
 .directing-hero .labwrap .btn-primary:focus-visible { outline-color: white; }
 
 .directing .aa-split { align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.directing .aa-split h2 { text-wrap: balance; font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+.directing .aa-split h2 { text-wrap: pretty; font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
 .directing .aa-site-nav .aa-nav-cta { color: white; }
-.directing .labwrap { overflow-wrap: break-word; }
+.directing.leaders main .labwrap {
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(1.25rem, 5vw, 6rem);
+  overflow-wrap: break-word;
+}
+
+.directing .workshop-copy :is(p:not(.eyebrow), li) {
+  font-size: clamp(1rem, 1.2vw, 1.16rem);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.directing .workshop-copy h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.directing .workshop-copy :is(h2, h3) { text-wrap: pretty; }
 .directing .labwrap p:last-child, .directing .lablist { margin-bottom: 0; }
-.directing .lesson { display: grid; grid-template-columns: auto 1fr; gap: 1rem; }
+.directing .lesson { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; padding: 1.5rem 0; }
 .directing .lesson h3 { margin-top: 0; }
 .directing .lesson .number { font: 600 1.55rem/1.2 var(--serif); color: var(--gold-ink); }
-.directing .lessons { row-gap: 2.2rem; column-gap: clamp(2rem, 5vw, 4rem); }
-.directing .takeaways { background: var(--aa-ivory); padding: clamp(1.5rem, 3vw, 2.6rem); border-top: 3px solid var(--aa-gold); }
+.directing .lessons { gap: 0; }
+.directing .takeaways { margin-top: clamp(2rem, 4vw, 3.5rem); background: var(--aa-ivory); padding: clamp(1.5rem, 3vw, 2.6rem); border-top: 3px solid var(--aa-gold); }
 .directing .lablist li { color: var(--aa-ink); padding-left: .25rem; }
 .directing .lablist li::marker { color: var(--gold-ink); }
 .directing #register { scroll-margin-top: 1rem; }
-.directing #register .aa-register-panel { max-width: 1160px; }
 .directing #register .tags { color: inherit; font-size: 1.05rem; }
 .directing #register .aa-price { color: var(--aa-navy); margin-bottom: .35rem; }
 .directing #register [data-discount] { color: var(--gold-ink); }
@@ -129,7 +142,7 @@
 
 @media (max-width: 850px) {
   .directing .aa-split { grid-template-columns: 1fr; }
-  .directing-hero .labwrap h1 { max-width: 11ch; margin-bottom: .75rem; font-size: clamp(2.75rem, 10vw, 4rem); }
+  .directing-hero .labwrap h1 { max-width: 100%; margin-bottom: .75rem; font-size: clamp(2.75rem, 10vw, 4rem); }
   .directing-hero .labwrap .lead { font-size: 1.15rem; }
   .directing-hero .labwrap a.back { margin-bottom: .65rem; }
   .directing-hero .labwrap .eyebrow { margin-bottom: .35rem; }
@@ -137,26 +150,39 @@
   .directing-hero .class-offer { max-width: 100%; margin-bottom: 1rem; }
   .directing-hero .labwrap .btn-primary { padding-block: .75rem; }
   .directing .lesson { gap: .75rem; }
-  .directing .lessons { row-gap: 1.5rem; }
+  .directing .workshop-copy :is(p, li) { hyphens: auto; }
 }
 
 @media (max-width: 400px) {
-  .directing .labwrap { padding-inline: 1.1rem; }
+  .directing.leaders main .labwrap { padding-inline: 1.1rem; }
   .directing-hero .tags { gap: .2rem .9rem; font-size: .95rem; }
 }
 
 .directing [data-discount] { margin-inline-start: .45rem; }
 .directing [data-current="offer"] [data-standard] { text-decoration: line-through; font-size: 1rem; font-weight: 400; }
 .directing [data-current="regular"] [data-discount],
-.directing [data-current="offer"] .upcoming-only,
-.directing [data-current="upcoming"] .live-only { display: none; }
-.directing .class-offer[data-current="upcoming"] [data-standard],
-.directing #register [data-current="upcoming"] :is([data-promo], [data-discount]) { display: none; }
-.directing [data-current="upcoming"] [data-discount] { margin-inline-start: 0; }
+.directing .class-offer[data-current="before"] [data-standard],
+.directing #register [data-current="before"] :is([data-promo], [data-discount]) { display: none; }
+.directing [data-current="before"] [data-discount] { margin-inline-start: 0; }
 
-
+.directing .offer-clock {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .15rem .75rem;
+  margin: .25rem 0 0;
+  font-size: 1rem;
+}
+.directing .offer-clock [role="timer"] {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.directing-hero [role="timer"] { color: #f0ce9c; }
+.directing #register [role="timer"] { color: var(--gold-ink); }
 .directing .tags, .directing .class-offer { font-variant-numeric: tabular-nums; }
-
   </style>
 </head>
 <body class="labs leaders theme-light aa-redesign directing">
@@ -181,17 +207,21 @@
           <span>10:00 AM CST</span>
           <span>Live Virtual Masterclass</span>
         </div>
-        <div class="class-offer" data-offer data-current="upcoming">
-          <p class="eyebrow" data-promo><span class="upcoming-only">Upcoming 24-hour offer</span><span class="live-only">Exclusive 24-hour offer</span></p>
+        <div class="class-offer" data-offer data-current="before">
+          <p class="eyebrow" data-promo>Exclusive 24-hour offer</p>
           <p class="aa-price"><span data-standard>$198</span> <strong data-discount>$99 &nbsp;|&nbsp; 50% OFF</strong></p>
-          <small data-promo><time datetime="2026-12-29T14:00:00-06:00">Dec 29, 2:00 PM</time> – <time datetime="2026-12-30T14:00:00-06:00">Dec 30, 2:00 PM CST</time></small>
+          <div class="offer-clock" data-promo hidden>
+            <span data-countdown-label></span>
+            <span role="timer" aria-live="off"></span>
+          </div>
+          <small data-window><time datetime="2026-12-29T14:00:00-06:00">Dec 29, 2:00 PM</time> – <time datetime="2026-12-30T14:00:00-06:00">Dec 30, 2:00 PM CST</time></small>
         </div>
         <a class="btn-primary" href="#register" data-hero-link>Register Now</a>
       </div>
     </section>
 
     <section class="aa-band-paper">
-      <div class="labwrap aa-split">
+      <div class="labwrap workshop-copy">
         <div>
           <p class="eyebrow">Workshop Details</p>
           <h2>An Advanced Masterclass in Cognitive Partnership for Professionals, Thought Leaders and Executives</h2>
@@ -206,9 +236,9 @@
     </section>
 
     <section class="aa-band-ivory" aria-labelledby="curriculum">
-      <div class="labwrap">
+      <div class="labwrap workshop-copy">
         <h2 id="curriculum">What You Will Learn</h2>
-        <div class="aa-card-grid aa-two lessons">
+        <div class="aa-card-grid lessons">
           <div class="lesson aa-simple-card">
             <span class="number" aria-hidden="true">01</span>
             <div>
@@ -256,7 +286,7 @@
     </section>
 
     <section class="aa-band-paper">
-      <div class="labwrap aa-split">
+      <div class="labwrap workshop-copy">
         <div>
           <h2>Workshop Outcomes</h2>
           <p>By the end of this masterclass, participants will be able to:</p>
@@ -293,10 +323,14 @@
           </div>
         </div>
         <div>
-          <div data-offer data-current="upcoming">
+          <div data-offer data-current="before">
             <p class="eyebrow" data-promo>Exclusive 24-hour offer</p>
             <p class="aa-price"><span data-standard>$198</span> <strong data-discount>$99 &nbsp;|&nbsp; 50% OFF</strong></p>
-            <p data-promo>December 29, 2:00 PM – December 30, 2:00 PM CST</p>
+            <div class="offer-clock" data-promo hidden>
+              <span data-countdown-label></span>
+              <span role="timer" aria-live="off"></span>
+            </div>
+            <p data-window>December 29, 2:00 PM – December 30, 2:00 PM CST</p>
           </div>
           <a class="btn-primary" data-checkout href="mailto:hello@arrelladvisory.com?subject=Registration%20%E2%80%94%20The%20Art%20of%20Directing%20AI%20%7C%20January%2016%2C%202027">Register Now</a>
           <a class="btn-primary" hidden data-ended href="/ai-ready-leaders/#workshops">Explore workshops</a>
@@ -314,33 +348,54 @@
       const button = document.querySelector('[data-checkout]');
       const hero = document.querySelector('[data-hero-link]');
       const email = button.href;
+      const offers = document.querySelectorAll('[data-offer]');
+      const counters = document.querySelectorAll('.offer-clock [role="timer"]');
+      const pad = value => String(value).padStart(2, '0');
       let timer;
       let lastState;
 
-      function update() {
-        clearTimeout(timer);
-        const now = Date.now();
-        const closed = now >= starts;
-        const active = now >= begins && now < ends;
-        const current = active ? 'offer' : now < begins ? 'upcoming' : 'regular';
-
-        lastState = current;
-        document.querySelectorAll('[data-offer]').forEach(panel => {
+      function render(state) {
+        const closed = state === 'closed';
+        const active = state === 'offer';
+        offers.forEach(panel => {
           panel.hidden = closed;
-          panel.dataset.current = current;
-          panel.querySelectorAll('[data-promo]').forEach(node => node.hidden = now >= ends);
+          panel.dataset.current = state;
+          panel.querySelector('[data-window]').hidden = true;
+          panel.querySelectorAll('[data-promo]').forEach(node => {
+            node.hidden = closed || state === 'regular';
+          });
+          panel.querySelector('[data-countdown-label]').textContent = active ? 'Offer ends in' : 'Offer starts in';
         });
-        const target = active ? checkout.offer : checkout.regular;
-        button.href = target || email;
+
+        button.href = (active ? checkout.offer : checkout.regular) || email;
         button.hidden = closed;
         hero.href = closed ? '/ai-ready-leaders/#workshops' : '#register';
         hero.textContent = closed ? 'Explore workshops' : 'Register Now';
         document.querySelector('[data-ended]').hidden = !closed;
+      }
 
-        if (!closed) {
-          const next = now < begins ? begins : active ? ends : starts;
-          timer = setTimeout(update, Math.min(next - now, 24 * 60 * 60 * 1000));
+      function update() {
+        clearTimeout(timer);
+        const now = Date.now();
+        const state = now < begins ? 'before' : now < ends ? 'offer' : now < starts ? 'regular' : 'closed';
+        if (state !== lastState) {
+          render(state);
+          lastState = state;
         }
+        if (state === 'closed') return;
+        if (state === 'regular') {
+          timer = setTimeout(update, Math.min(starts - now, 86400000));
+          return;
+        }
+
+        // Both counters use the same fixed Central time boundary, including after tab suspension.
+        const remaining = (state === 'before' ? begins : ends) - now;
+        const seconds = Math.ceil(remaining / 1000);
+        const hours = pad(Math.floor(seconds / 3600));
+        const minutes = pad(Math.floor(seconds / 60) % 60);
+        const display = `${hours}h ${minutes}m ${pad(seconds % 60)}s`;
+        counters.forEach(counter => { counter.textContent = display; });
+        timer = setTimeout(update, remaining % 1000 || 1000);
       }
 
       update();
