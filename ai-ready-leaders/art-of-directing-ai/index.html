@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Art of Directing AI | AI Ready Leaders</title>
-  <meta name="description" content="How to Get AI to Work at Your Professional Standard. An advanced masterclass in Cognitive Partnership for professionals, thought leaders and executives.">
-  <link rel="canonical" href="https://www.arrelladvisory.com/ai-ready-leaders/art-of-directing-ai/">
+  <meta name="description" content="Amplify Your Expertise, Strengthen Your Thinking and Build High-Performance AI Workflows. Join the live masterclass on January 16, 2027.">
+  <link rel="canonical" href="https://www.arrelladvisory.com/ai-ready-leaders/art-of-directing-ai">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Arrell Advisory · AI Ready Leaders">
   <meta property="og:title" content="The Art of Directing AI | AI Ready Leaders">
-  <meta property="og:description" content="How to Get AI to Work at Your Professional Standard. An advanced masterclass in Cognitive Partnership for professionals, thought leaders and executives.">
-  <meta property="og:url" content="https://www.arrelladvisory.com/ai-ready-leaders/art-of-directing-ai/">
+  <meta property="og:description" content="Amplify Your Expertise, Strengthen Your Thinking and Build High-Performance AI Workflows. Join the live masterclass on January 16, 2027.">
+  <meta property="og:url" content="https://www.arrelladvisory.com/ai-ready-leaders/art-of-directing-ai">
   <meta property="og:image" content="https://www.arrelladvisory.com/img/og-ai-ready-leaders.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AI Ready Leaders — Advance your ideas. Amplify your impact.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Art of Directing AI | AI Ready Leaders">
-  <meta name="twitter:description" content="How to Get AI to Work at Your Professional Standard. An advanced masterclass in Cognitive Partnership for professionals, thought leaders and executives.">
+  <meta name="twitter:description" content="Amplify Your Expertise, Strengthen Your Thinking and Build High-Performance AI Workflows. Join the live masterclass on January 16, 2027.">
   <meta name="twitter:image" content="https://www.arrelladvisory.com/img/og-ai-ready-leaders.png">
   <meta name="twitter:image:alt" content="AI Ready Leaders — Advance your ideas. Amplify your impact.">
   <link rel="icon" href="/favicon.png">
@@ -158,12 +158,19 @@
   .directing-hero .tags { gap: .2rem .9rem; font-size: .95rem; }
 }
 
-.directing [data-discount] { margin-inline-start: .45rem; }
-.directing [data-current="offer"] [data-standard] { text-decoration: line-through; font-size: 1rem; font-weight: 400; }
-.directing [data-current="regular"] [data-discount],
-.directing .class-offer[data-current="before"] [data-standard],
-.directing #register [data-current="before"] :is([data-promo], [data-discount]) { display: none; }
-.directing [data-current="before"] [data-discount] { margin-inline-start: 0; }
+.directing [data-offer] .aa-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem 1.2rem;
+  font-size: 1.05rem;
+  margin: 0 0 .35rem;
+}
+.directing [data-offer] .aa-price span { white-space: nowrap; }
+.directing [data-offer] [data-discount] { font-size: 1.35rem; line-height: 1.35; }
+.directing [data-offer] [data-promo] p { font-size: 1rem; line-height: 1.45; margin: .2rem 0; }
+.directing [data-offer] [hidden] { display: none !important; }
+.directing [data-current="offer"] [data-standard] b { text-decoration: line-through; }
 
 .directing .offer-clock {
   display: flex;
@@ -201,15 +208,18 @@
         <a class="back" href="/ai-ready-leaders/#workshops"><span aria-hidden="true">←</span>Back to workshops</a>
         <p class="eyebrow">AI Ready Leaders</p>
         <h1>The Art of Directing AI</h1>
-        <p class="lead">How to Get AI to Work at Your Professional Standard</p>
+        <p class="lead">Amplify Your Expertise, Strengthen Your Thinking and Build High-Performance AI Workflows</p>
         <div class="tags">
           <time datetime="2027-01-16T10:00:00-06:00">Saturday, January 16, 2027</time>
           <span>10:00 AM CST</span>
           <span>Live Virtual Masterclass</span>
         </div>
         <div class="class-offer" data-offer data-current="before">
-          <p class="eyebrow" data-promo>Exclusive 24-hour offer</p>
-          <p class="aa-price"><span data-standard>$198</span> <strong data-discount>$99 &nbsp;|&nbsp; 50% OFF</strong></p>
+          <p class="aa-price"><span>Masterclass value <b>$199</b></span> <span data-standard>Regular price <b>$99</b></span></p>
+          <div data-promo>
+            <strong data-discount>$49 · 24-hour attendee offer</strong>
+            <p>Exclusively for attendees of The AI-Powered Thought Leader on December 29.</p>
+          </div>
           <div class="offer-clock" data-promo hidden>
             <span data-countdown-label></span>
             <span role="timer" aria-live="off"></span>
@@ -324,8 +334,11 @@
         </div>
         <div>
           <div data-offer data-current="before">
-            <p class="eyebrow" data-promo>Exclusive 24-hour offer</p>
-            <p class="aa-price"><span data-standard>$198</span> <strong data-discount>$99 &nbsp;|&nbsp; 50% OFF</strong></p>
+            <p class="aa-price"><span>Masterclass value <b>$199</b></span> <span data-standard>Regular price <b>$99</b></span></p>
+            <div data-promo>
+              <strong data-discount>$49 · 24-hour attendee offer</strong>
+              <p>Exclusively for attendees of The AI-Powered Thought Leader on December 29.</p>
+            </div>
             <div class="offer-clock" data-promo hidden>
               <span data-countdown-label></span>
               <span role="timer" aria-live="off"></span>
@@ -333,6 +346,7 @@
             <p data-window>December 29, 2:00 PM – December 30, 2:00 PM CST</p>
           </div>
           <a class="btn-primary" data-checkout href="mailto:hello@arrelladvisory.com?subject=Registration%20%E2%80%94%20The%20Art%20of%20Directing%20AI%20%7C%20January%2016%2C%202027">Register Now</a>
+          <a class="btn-primary" data-regular hidden>Register at the regular price of $99</a>
           <a class="btn-primary" hidden data-ended href="/ai-ready-leaders/#workshops">Explore workshops</a>
         </div>
       </div>
@@ -348,6 +362,9 @@
       const button = document.querySelector('[data-checkout]');
       const hero = document.querySelector('[data-hero-link]');
       const email = button.href;
+      const attendeeEmail = email + '&body=' + encodeURIComponent(
+        'I attended The AI-Powered Thought Leader on December 29 and would like to register for the January 16 masterclass at the $49 attendee rate.'
+      );
       const offers = document.querySelectorAll('[data-offer]');
       const counters = document.querySelectorAll('.offer-clock [role="timer"]');
       const pad = value => String(value).padStart(2, '0');
@@ -367,10 +384,14 @@
           panel.querySelector('[data-countdown-label]').textContent = active ? 'Offer ends in' : 'Offer starts in';
         });
 
-        button.href = (active ? checkout.offer : checkout.regular) || email;
+        button.href = active ? (checkout.offer || attendeeEmail) : (checkout.regular || email);
+        button.textContent = active ? 'Request the $49 attendee rate' : 'Register Now';
         button.hidden = closed;
+        const regular = document.querySelector('[data-regular]');
+        regular.hidden = !active;
+        regular.href = checkout.regular || email;
         hero.href = closed ? '/ai-ready-leaders/#workshops' : '#register';
-        hero.textContent = closed ? 'Explore workshops' : 'Register Now';
+        hero.textContent = closed ? 'Explore workshops' : active ? 'See registration options' : 'Register Now';
         document.querySelector('[data-ended]').hidden = !closed;
       }
 
