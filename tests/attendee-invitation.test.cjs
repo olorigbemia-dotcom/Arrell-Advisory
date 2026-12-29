@@ -24,7 +24,6 @@ test('the invitation starts hidden and carries only the existing $49 link', () =
   assert.doesNotMatch(page.match(/<a class="cta"[^>]*>/)[0], /href/, 'the checkout is attached only while the offer is open');
 });
 
-test('the publication time is empty or an exact time, and the offer lasts 24 hours', () => {
-  assert.match(page.match(/const published = '([^']*)'/)[1], /^$|^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d-06:00$/);
-  assert.ok(page.includes('Date.parse(published) + 24 * 60 * 60 * 1000'));
+test('the offer lasts exactly 24 hours from its opening time', () => {
+  assert.ok(page.includes('const ends = starts + 24 * 60 * 60 * 1000;'));
 });

@@ -151,11 +151,13 @@ footer a:focus-visible { outline-color: var(--gold-light); }
   <footer>Questions? <a href="mailto:hello@arrelladvisory.com">hello@arrelladvisory.com</a> · <a href="/privacy">Privacy</a></footer>
   <script>
     (() => {
-      // When this page was published, with its offset, such as 2026-12-29T15:00:00-06:00.
-      // The invitation shows for exactly 24 hours from then. Empty means it does not show.
+      // When the invitation opens, with its offset, such as 2026-12-29T15:00:00-06:00: a time
+      // after the deployment is confirmed, so a slow or failed one uses up none of the 24 hours.
+      // It closes exactly 24 hours later. Empty means it does not show.
       // Hiding it does not close the checkout: deactivate its Payment Link in Stripe as well.
-      const published = '';
-      const ends = Date.parse(published) + 24 * 60 * 60 * 1000;
+      const opens = '';
+      const starts = Date.parse(opens);
+      const ends = starts + 24 * 60 * 60 * 1000;
       const invitation = document.querySelector('[data-invitation]');
       const closed = document.querySelector('[data-closed]');
       const claim = document.querySelector('[data-claim]');
@@ -164,7 +166,7 @@ footer a:focus-visible { outline-color: var(--gold-light); }
       function update() {
         clearTimeout(timer);
         const now = Date.now();
-        const open = now < ends;
+        const open = now >= starts && now < ends;
         invitation.hidden = !open;
         closed.hidden = open;
         if (open) {
@@ -173,6 +175,7 @@ footer a:focus-visible { outline-color: var(--gold-light); }
           return;
         }
         claim.removeAttribute('href');
+        if (now < starts) timer = setTimeout(update, Math.min(starts - now, 86400000));
         if (now >= ends) closed.querySelector('h1').textContent = 'This invitation has now closed';
       }
 
