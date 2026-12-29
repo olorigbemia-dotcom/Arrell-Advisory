@@ -155,7 +155,7 @@ footer a:focus-visible { outline-color: var(--gold-light); }
       // after the deployment is confirmed, so a slow or failed one uses up none of the 24 hours.
       // It closes exactly 24 hours later. Empty means it does not show.
       // Hiding it does not close the checkout: deactivate its Payment Link in Stripe as well.
-      const opens = '';
+      const opens = '2026-12-29T15:00:00-06:00';
       const starts = Date.parse(opens);
       const ends = starts + 24 * 60 * 60 * 1000;
       const invitation = document.querySelector('[data-invitation]');
