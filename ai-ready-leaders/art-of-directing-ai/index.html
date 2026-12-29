@@ -365,7 +365,7 @@
       // When this page was published, with its offset, such as 2026-12-29T15:00:00-06:00.
       // The $49 attendee option shows for 24 hours from then. Empty means it does not show.
       // Hiding it does not close the checkout: deactivate its Payment Link in Stripe as well.
-      const published = '';
+      const published = '2026-12-29T13:37:00-06:00';
       const ends = Date.parse(published) + 24 * 60 * 60 * 1000;
       const starts = Date.parse(document.querySelector('.directing-hero .tags time').dateTime);
       const button = document.querySelector('[data-checkout]');
