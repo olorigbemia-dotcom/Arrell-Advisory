@@ -139,6 +139,9 @@
 .directing #register [data-discount] { color: var(--gold-ink); }
 .directing #register .btn-primary { margin-top: 1rem; }
 .directing #register .eyebrow { margin-bottom: .4rem; }
+.directing #register [data-attendee] { margin: 1rem 0 0; }
+.directing #register [data-attendee] a { color: var(--gold-ink); text-decoration: underline; }
+.directing #register [data-return] { margin: 0 0 .5rem; padding: 1rem 1.2rem; background: white; border-left: 3px solid var(--gold-ink); }
 
 @media (max-width: 850px) {
   .directing .aa-split { grid-template-columns: 1fr; }
@@ -170,7 +173,6 @@
 .directing [data-offer] [data-discount] { font-size: 1.35rem; line-height: 1.35; }
 .directing [data-offer] [data-promo] p { font-size: 1rem; line-height: 1.45; margin: .2rem 0; }
 .directing [data-offer] [hidden] { display: none !important; }
-.directing [data-current="offer"] [data-standard] b { text-decoration: line-through; }
 
 .directing .offer-clock {
   display: flex;
@@ -345,8 +347,9 @@
             </div>
             <p data-window>December 29, 2:00 PM – December 30, 2:00 PM CST</p>
           </div>
+          <p data-return role="status" tabindex="-1" hidden></p>
           <a class="btn-primary" data-checkout href="mailto:hello@arrelladvisory.com?subject=Registration%20%E2%80%94%20The%20Art%20of%20Directing%20AI%20%7C%20January%2016%2C%202027">Register Now</a>
-          <a class="btn-primary" data-regular hidden>Register at the regular price of $99</a>
+          <p data-attendee hidden>Attended on December 29? <a href="mailto:hello@arrelladvisory.com">Request the $49 attendee rate by email</a>.</p>
           <a class="btn-primary" hidden data-ended href="/ai-ready-leaders/#workshops">Explore workshops</a>
         </div>
       </div>
@@ -356,13 +359,17 @@
   <script src="/ai-ready-leaders/leaders.js" defer></script>
   <script id="masterclass-registration">
     (() => {
-      const checkout = { regular: '', offer: '' };
+      // The public $99 checkout. The attendee checkout is private: this file is public, so it must never be added here.
+      // Previews keep the email link, so a live payment can only start from the published site.
+      const live = /^(www\.)?arrelladvisory\.com$/.test(location.hostname);
+      const checkout = live ? 'https://buy.stripe.com/7sY8wJghF7kD1SV3CX2Fa03' : '';
       const [begins, ends] = Array.from(document.querySelectorAll('.class-offer time'), t => Date.parse(t.dateTime));
       const starts = Date.parse(document.querySelector('.directing-hero .tags time').dateTime);
       const button = document.querySelector('[data-checkout]');
       const hero = document.querySelector('[data-hero-link]');
       const email = button.href;
-      const attendeeEmail = email + '&body=' + encodeURIComponent(
+      const attendee = document.querySelector('[data-attendee]');
+      attendee.querySelector('a').href = email + '&body=' + encodeURIComponent(
         'I attended The AI-Powered Thought Leader on December 29 and would like to register for the January 16 masterclass at the $49 attendee rate.'
       );
       const offers = document.querySelectorAll('[data-offer]');
@@ -384,12 +391,10 @@
           panel.querySelector('[data-countdown-label]').textContent = active ? 'Offer ends in' : 'Offer starts in';
         });
 
-        button.href = active ? (checkout.offer || attendeeEmail) : (checkout.regular || email);
-        button.textContent = active ? 'Request the $49 attendee rate' : 'Register Now';
+        button.href = checkout || email;
+        button.textContent = 'Register Now for $99';
         button.hidden = closed;
-        const regular = document.querySelector('[data-regular]');
-        regular.hidden = !active;
-        regular.href = checkout.regular || email;
+        attendee.hidden = !active;
         hero.href = closed ? '/ai-ready-leaders/#workshops' : '#register';
         hero.textContent = closed ? 'Explore workshops' : active ? 'See registration options' : 'Register Now';
         document.querySelector('[data-ended]').hidden = !closed;
@@ -417,6 +422,16 @@
         const display = `${hours}h ${minutes}m ${pad(seconds % 60)}s`;
         counters.forEach(counter => { counter.textContent = display; });
         timer = setTimeout(update, remaining % 1000 || 1000);
+      }
+
+      // Stripe returns people here after checkout. Anyone can type this address, so it reports
+      // what happens next and never confirms a place: only the confirmation email does that.
+      if (new URLSearchParams(location.search).get('checkout') === 'success') {
+        const status = document.querySelector('[data-return]');
+        status.textContent = 'Thank you. Once your payment is verified, we will email your confirmation. If you do not receive it, email hello@arrelladvisory.com. There is no need to pay again.';
+        status.hidden = false;
+        document.querySelector('#register').scrollIntoView();
+        status.focus({ preventScroll: true });
       }
 
       update();
