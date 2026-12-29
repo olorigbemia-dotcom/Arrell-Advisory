@@ -142,8 +142,6 @@
 .directing .register-options { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .directing .register-options .btn-primary { text-align: center; }
 .directing .register-options [hidden] { display: none !important; }
-.directing #register [data-attendee] { background: transparent; color: var(--aa-navy); border: 1px solid var(--aa-navy); }
-.directing #register [data-attendee]:hover { background: white; }
 .directing #register [data-return] { margin: 0 0 .5rem; padding: 1rem 1.2rem; background: white; border-left: 3px solid var(--gold-ink); }
 
 @media (max-width: 850px) {
@@ -173,27 +171,8 @@
   margin: 0 0 .35rem;
 }
 .directing [data-offer] .aa-price span { white-space: nowrap; }
-.directing [data-offer] [data-discount] { font-size: 1.35rem; line-height: 1.35; }
-.directing [data-offer] [data-promo] p { font-size: 1rem; line-height: 1.45; margin: .2rem 0; }
 .directing [data-offer] [hidden] { display: none !important; }
 
-.directing .offer-clock {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: .15rem .75rem;
-  margin: .25rem 0 0;
-  font-size: 1rem;
-}
-.directing .offer-clock [role="timer"] {
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.35;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.directing-hero [role="timer"] { color: #f0ce9c; }
-.directing #register [role="timer"] { color: var(--gold-ink); }
 .directing .tags, .directing .class-offer { font-variant-numeric: tabular-nums; }
   </style>
 </head>
@@ -219,16 +198,8 @@
           <span>10:00 AM CST</span>
           <span>Live Virtual Masterclass</span>
         </div>
-        <div class="class-offer" data-offer data-current="regular">
+        <div class="class-offer" data-offer>
           <p class="aa-price"><span>Masterclass value <b>$199</b></span> <span data-standard>Regular price <b>$99</b></span></p>
-          <div data-promo hidden>
-            <strong data-discount>$49 · 24-hour attendee offer</strong>
-            <p>Exclusively for attendees of The AI-Powered Thought Leader on December 29.</p>
-          </div>
-          <div class="offer-clock" data-promo hidden>
-            <span>Offer ends in</span>
-            <span role="timer" aria-live="off"></span>
-          </div>
         </div>
         <a class="btn-primary" href="#register" data-hero-link>Register Now</a>
       </div>
@@ -337,21 +308,12 @@
           </div>
         </div>
         <div>
-          <div data-offer data-current="regular">
+          <div data-offer>
             <p class="aa-price"><span>Masterclass value <b>$199</b></span> <span data-standard>Regular price <b>$99</b></span></p>
-            <div data-promo hidden>
-              <strong data-discount>$49 · 24-hour attendee offer</strong>
-              <p>Exclusively for attendees of The AI-Powered Thought Leader on December 29.</p>
-            </div>
-            <div class="offer-clock" data-promo hidden>
-              <span>Offer ends in</span>
-              <span role="timer" aria-live="off"></span>
-            </div>
           </div>
           <p data-return role="status" tabindex="-1" hidden></p>
           <div class="register-options">
             <a class="btn-primary" data-checkout href="https://buy.stripe.com/7sY8wJghF7kD1SV3CX2Fa03">Register Now for $99</a>
-            <a class="btn-primary" data-attendee hidden href="https://buy.stripe.com/eVq7sF5D10Wf557flF2Fa04">Attendee Offer: Register for $49</a>
           </div>
           <a class="btn-primary" hidden data-ended href="/ai-ready-leaders/#workshops">Explore workshops</a>
         </div>
@@ -362,58 +324,22 @@
   <script src="/ai-ready-leaders/leaders.js" defer></script>
   <script id="masterclass-registration">
     (() => {
-      // When the attendee invitation opens, the $49 option leaves this page. Keep this the same
-      // as on the invitation page. Empty means $49 does not show here.
-      const opens = '2026-12-29T15:00:00-06:00';
-      const ends = Date.parse(opens);
       const starts = Date.parse(document.querySelector('.directing-hero .tags time').dateTime);
       const button = document.querySelector('[data-checkout]');
-      const attendee = document.querySelector('[data-attendee]');
       const hero = document.querySelector('[data-hero-link]');
-      const offers = document.querySelectorAll('[data-offer]');
-      const counters = document.querySelectorAll('.offer-clock [role="timer"]');
-      const pad = value => String(value).padStart(2, '0');
       let timer;
-      let lastState;
 
-      function render(state) {
-        const closed = state === 'closed';
-        const active = state === 'offer';
-        offers.forEach(panel => {
-          panel.hidden = closed;
-          panel.dataset.current = state;
-          panel.querySelectorAll('[data-promo]').forEach(node => { node.hidden = !active; });
-        });
-
-        button.hidden = closed;
-        attendee.hidden = !active;
-        hero.href = closed ? '/ai-ready-leaders/#workshops' : '#register';
-        hero.textContent = closed ? 'Explore workshops' : active ? 'See registration options' : 'Register Now';
-        document.querySelector('[data-ended]').hidden = !closed;
-      }
-
+      // Registration closes when the workshop starts.
       function update() {
         clearTimeout(timer);
-        const now = Date.now();
-        const state = now >= starts ? 'closed' : now < ends ? 'offer' : 'regular';
-        if (state !== lastState) {
-          render(state);
-          lastState = state;
-        }
-        if (state === 'closed') return;
-        if (state === 'regular') {
-          timer = setTimeout(update, Math.min(starts - now, 86400000));
-          return;
-        }
-
-        // Both counters use the same fixed end, including after tab suspension.
-        const remaining = ends - now;
-        const seconds = Math.ceil(remaining / 1000);
-        const hours = pad(Math.floor(seconds / 3600));
-        const minutes = pad(Math.floor(seconds / 60) % 60);
-        const display = `${hours}h ${minutes}m ${pad(seconds % 60)}s`;
-        counters.forEach(counter => { counter.textContent = display; });
-        timer = setTimeout(update, remaining % 1000 || 1000);
+        const remaining = starts - Date.now();
+        const closed = remaining <= 0;
+        document.querySelectorAll('[data-offer]').forEach(panel => { panel.hidden = closed; });
+        button.hidden = closed;
+        document.querySelector('[data-ended]').hidden = !closed;
+        hero.href = closed ? '/ai-ready-leaders/#workshops' : '#register';
+        hero.textContent = closed ? 'Explore workshops' : 'Register Now';
+        if (!closed) timer = setTimeout(update, Math.min(remaining, 86400000));
       }
 
       // Stripe returns people here after checkout. Anyone can type this address, so it never
@@ -429,11 +355,11 @@
       update();
       window.addEventListener('pageshow', update);
       document.addEventListener('visibilitychange', update);
-      // A tab left asleep past a deadline must not open an option that has ended.
-      [button, attendee].forEach(link => link.addEventListener('click', event => {
+      // A tab left asleep past the start must not open the checkout.
+      button.addEventListener('click', event => {
         update();
-        if (link.hidden) event.preventDefault();
-      }));
+        if (button.hidden) event.preventDefault();
+      });
     })();
   </script>
 </body>
