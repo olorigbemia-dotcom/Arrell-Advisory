@@ -276,6 +276,7 @@ test('implementation changes stay within the authorized website wording and navi
     'tests/december-registration.test.cjs',
     'tests/photography.test.cjs',
     'tests/registration-api.test.cjs',
+    'tests/art-of-directing-ai.test.cjs',
     // Phone layout fix: compact cookie banner on small screens.
     'scripts.js',
     // The small business overview, its links and the public workshop series.
