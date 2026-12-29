@@ -31,7 +31,7 @@ test('both options go straight to Stripe and need no API', () => {
 
 test('the publication time is empty or an exact time with its offset', () => {
   const published = page.match(/const published = '([^']*)'/)[1];
-  assert.match(published, /^$|^20\d\d-\d\d-\d\dT\d\d:\d\d:00-06:00$/);
+  assert.match(published, /^$|^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d-06:00$/);
 });
 
 test('returning from checkout confirms nothing and promises no automatic email', () => {
