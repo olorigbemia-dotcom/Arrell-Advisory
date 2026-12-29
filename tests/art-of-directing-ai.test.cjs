@@ -1,5 +1,5 @@
-/* The January 16 masterclass checkout. This repository is public, so the check
- * that matters most is that the private attendee checkout is not in it. */
+/* The January 16 masterclass checkout. Both links are public by the owner's
+ * decision of December 29, 2026; the $49 one shows for 24 hours only. */
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const fs = require('node:fs');
@@ -8,28 +8,33 @@ const { execFileSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
 const page = fs.readFileSync(path.join(root, 'ai-ready-leaders/art-of-directing-ai/index.html'), 'utf8');
-const PUBLIC = 'https://buy.stripe.com/7sY8wJghF7kD1SV3CX2Fa03';
+const REGULAR = 'https://buy.stripe.com/7sY8wJghF7kD1SV3CX2Fa03';
+const ATTENDEE = 'https://buy.stripe.com/eVq7sF5D10Wf557flF2Fa04';
 
-test('the only Stripe checkout anywhere in this repository is the public $99 one', () => {
+test('no Stripe checkout but the two live ones, no test link and no key is in this repository', () => {
   const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: root, encoding: 'utf8' })
     .split('\n').filter(f => /\.(html|js|cjs|json|css|md|xml|txt)$/.test(f) && fs.existsSync(path.join(root, f)));
   for (const file of files) {
     const source = fs.readFileSync(path.join(root, file), 'utf8');
     for (const [url] of source.matchAll(/https:\/\/(?:buy|book|checkout)\.stripe\.com\/[\w-]+/g)) {
-      assert.equal(url, PUBLIC, `${file} exposes another Stripe checkout`);
+      assert.ok([REGULAR, ATTENDEE].includes(url), `${file} exposes another Stripe checkout`);
     }
     assert.ok(!/\b(?:[sr]k_(?:live|test)|whsec)_\w{8,}|\bprice_1\w{8,}/.test(source), `${file} holds a Stripe key or price id`);
   }
 });
 
-test('the $99 checkout opens only from the published site, and email remains without it', () => {
-  assert.ok(page.includes(`const checkout = live ? '${PUBLIC}' : '';`));
-  assert.ok(page.includes("/^(www\\.)?arrelladvisory\\.com$/.test(location.hostname)"));
-  assert.match(page, /data-checkout href="mailto:hello@arrelladvisory\.com/);
+test('both options go straight to Stripe and need no API', () => {
+  assert.ok(page.includes(`data-checkout href="${REGULAR}">Register Now for $99</a>`));
+  assert.ok(page.includes(`data-attendee hidden href="${ATTENDEE}">`), 'the $49 option must start hidden');
+  assert.doesNotMatch(page, /fetch\(|\/api\/|api\.arrelladvisory/);
 });
 
-test('returning from checkout never claims a confirmed place', () => {
+test('the publication time is empty or an exact time with its offset', () => {
+  const published = page.match(/const published = '([^']*)'/)[1];
+  assert.match(published, /^$|^20\d\d-\d\d-\d\dT\d\d:\d\d:00-06:00$/);
+});
+
+test('returning from checkout confirms nothing and promises no automatic email', () => {
   const message = page.match(/status\.textContent = '([^']+)'/)[1];
-  assert.match(message, /Once your payment is verified/);
-  assert.doesNotMatch(message, /is confirmed|are registered|are confirmed/i);
+  assert.doesNotMatch(message, /confirm|registered|automatic/i);
 });
