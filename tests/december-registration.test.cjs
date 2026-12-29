@@ -10,7 +10,6 @@ const root = path.resolve(__dirname, '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 
 const PAGES = [
-  { slug: 'ai-powered-thought-leader', closes: '2026-12-29T20:00:00Z' },
   { slug: 'linkedin-profile-discovery', closes: '2026-12-15T20:00:00Z' }
 ];
 const pagePath = slug => `ai-ready-leaders/${slug}/index.html`;
@@ -198,9 +197,6 @@ test('the AIUSI integration and account are untouched by this work', () => {
 
 test('the December catalogue and detail pages agree on the revised dates and CST start time', () => {
   const schedule = [
-    /* Rescheduled from 11 to 29 December 2026. The session itself, its
-       title, content and start time are unchanged. */
-    { slug: 'ai-powered-thought-leader', date: '2026-12-29', label: 'Tuesday, December 29, 2026', time: '1:00–2:00 p.m. CST' },
     { slug: 'linkedin-profile-discovery', date: '2026-12-15', label: 'Tuesday, December 15, 2026', time: '1:00–2:00 p.m. CST' },
     { slug: 'ai-for-linkedin', date: '2026-12-23', label: 'Wednesday, December 23, 2026', time: '1:00–4:00 p.m. CST' }
   ];
@@ -219,6 +215,25 @@ test('the December catalogue and detail pages agree on the revised dates and CST
   for (const { slug, closes } of PAGES) {
     assert.equal(handler.WORKSHOPS[slug].closesAt, Date.parse(closes), `${slug}: server and form cutoffs differ`);
   }
+});
+
+test('the December 29 workshop is listed as past and offers no registration', () => {
+  const catalogue = read('ai-ready-leaders/index.html');
+  const link = '/ai-ready-leaders/ai-powered-thought-leader/';
+  const split = catalogue.indexOf('id="past-workshops"');
+  assert(split !== -1, 'past workshops list missing');
+  assert(!catalogue.slice(0, split).includes(link), 'still listed as upcoming');
+  const card = catalogue.slice(split).match(/<article\b[\s\S]*?<\/article>/)[0];
+  assert(card.includes(link) && card.includes('Tuesday, December 29, 2026'));
+  assert(card.includes('Registration closed'));
+  // registration.js hides dated data-workshop cards once their day passes.
+  assert(!/\bdata-workshop\b|\bdata-date=|\shidden\b/.test(card), 'the past card would be hidden');
+  const html = read(pagePath('ai-powered-thought-leader'));
+  assert(!/<form\b|data-arl-|registration\.js|arl-register\.js|href="#register"/.test(html),
+    'the page still offers registration');
+  assert(html.includes('This workshop has concluded.'));
+  const handler = require(path.join(root, 'api/register.js'));
+  assert.equal(handler.WORKSHOPS['ai-powered-thought-leader'].closesAt, Date.parse('2026-12-29T20:00:00Z'));
 });
 
 test('the LinkedIn workshop keeps its existing checkout journey during presentation changes', () => {
